@@ -353,14 +353,6 @@ form {
   color: #d98275;
 }
 
-.logged-in {
-  margin: 4px 0 10px;
-  padding: 22px 18px;
-  background: #0c1913;
-  border: 1px solid #24453a;
-  border-radius: 12px;
-}
-
 .welcome-text {
   margin: 0 0 16px;
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
@@ -370,6 +362,10 @@ form {
 
 .welcome-name {
   color: #d2ae72;
+}
+
+.home-card .welcome-text {
+  margin-top: 26px;
 }
 
 .logout-button {
@@ -390,6 +386,46 @@ form {
 .logout-button:hover {
   background: #d2ae72;
   color: #14241f;
+}
+
+.members-title {
+  margin: 20px 0 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  color: #7fa893;
+}
+
+.members-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 170px;
+  overflow-y: auto;
+  text-align: start;
+}
+
+.members-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 2px;
+  border-bottom: 1px solid #24453a;
+  font-size: 13px;
+}
+
+.members-list li:last-child {
+  border-bottom: none;
+}
+
+.member-name {
+  color: #e9f0ea;
+}
+
+.member-email {
+  color: #8faea0;
+  font-size: 12px;
 }
 
 .signin-text {
@@ -492,7 +528,8 @@ form {
 .lang-ar .field > label,
 .lang-ar .mode-tabs button,
 .lang-ar .create-button,
-.lang-ar .logout-button {
+.lang-ar .logout-button,
+.lang-ar .members-title {
   letter-spacing: 0;
   padding-inline-start: 0;
 }

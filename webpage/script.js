@@ -28,8 +28,6 @@ const translations = {
     errConfirm: "Passwords do not match",
     errTerms: "Please accept the Terms and Privacy Policy",
     errPasswordRequired: "Please enter your password",
-    helloPrefix: "Hello",
-    logoutButton: "LOG OUT",
     errEmailTaken: "This email is already registered",
     errInvalidLogin: "Wrong email or password",
     errInvalidInput: "Please check your details (password must be at least 8 characters)",
@@ -62,8 +60,6 @@ const translations = {
     errConfirm: "รหัสผ่านไม่ตรงกัน",
     errTerms: "กรุณายอมรับข้อกำหนดการใช้บริการ",
     errPasswordRequired: "กรุณากรอกรหัสผ่าน",
-    helloPrefix: "สวัสดี",
-    logoutButton: "ออกจากระบบ",
     errEmailTaken: "อีเมลนี้ถูกใช้สมัครแล้ว",
     errInvalidLogin: "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
     errInvalidInput: "กรุณาตรวจข้อมูลอีกครั้ง (รหัสผ่านอย่างน้อย 8 ตัวอักษร)",
@@ -96,8 +92,6 @@ const translations = {
     errConfirm: "كلمتا المرور غير متطابقتين",
     errTerms: "الرجاء الموافقة على الشروط",
     errPasswordRequired: "الرجاء إدخال كلمة المرور",
-    helloPrefix: "مرحبًا",
-    logoutButton: "تسجيل الخروج",
     errEmailTaken: "هذا البريد الإلكتروني مسجل بالفعل",
     errInvalidLogin: "البريد الإلكتروني أو كلمة المرور غير صحيحة",
     errInvalidInput: "تحقق من بياناتك (كلمة المرور 8 أحرف على الأقل)",
@@ -117,12 +111,8 @@ const signinButton = document.getElementById("signin-button");
 const formMessage = document.getElementById("form-message");
 const formTitle = document.getElementById("form-title");
 const formSubtitle = document.getElementById("form-subtitle");
-const loggedIn = document.getElementById("logged-in");
-const welcomeName = document.getElementById("welcome-name");
-const logoutButton = document.getElementById("logout-button");
-const modeTabs = document.querySelector(".mode-tabs");
-const signinText = document.querySelector(".signin-text");
 const TOKEN_KEY = "alfaris_token";
+const LANG_KEY = "alfaris_lang";
 
 function setButtonLabels() {
   createButton.textContent = translations[currentLang].createButton;
@@ -147,26 +137,8 @@ function apiErrorText(code) {
   return t.errServer;
 }
 
-function showLoggedIn(name) {
-  welcomeName.textContent = name;
-  formTitle.classList.add("hidden");
-  formSubtitle.classList.add("hidden");
-  modeTabs.classList.add("hidden");
-  signupForm.classList.add("hidden");
-  loginForm.classList.add("hidden");
-  signinText.classList.add("hidden");
-  loggedIn.classList.remove("hidden");
-  clearFormMessage();
-}
-
-function showForms() {
-  formTitle.classList.remove("hidden");
-  formSubtitle.classList.remove("hidden");
-  modeTabs.classList.remove("hidden");
-  signinText.classList.remove("hidden");
-  loggedIn.classList.add("hidden");
-  signupForm.classList.toggle("hidden", mode !== "signup");
-  loginForm.classList.toggle("hidden", mode === "signup");
+function goHome() {
+  window.location.replace("home.html");
 }
 
 function updateModeTexts() {
@@ -182,6 +154,7 @@ function updateModeTexts() {
 
 function setLang(lang) {
   currentLang = lang;
+  localStorage.setItem(LANG_KEY, lang);
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = translations[lang][el.dataset.i18n];
   });
@@ -336,7 +309,7 @@ signupForm.addEventListener("submit", async (event) => {
 
     if (response.ok) {
       localStorage.setItem(TOKEN_KEY, data.token);
-      showLoggedIn(data.user.fullname);
+      goHome();
     } else {
       showFormMessage(apiErrorText(data.error), true);
     }
@@ -384,7 +357,7 @@ loginForm.addEventListener("submit", async (event) => {
 
     if (response.ok) {
       localStorage.setItem(TOKEN_KEY, data.token);
-      showLoggedIn(data.user.fullname);
+      goHome();
     } else {
       showFormMessage(apiErrorText(data.error), true);
     }
@@ -396,33 +369,21 @@ loginForm.addEventListener("submit", async (event) => {
   }
 });
 
-logoutButton.addEventListener("click", async () => {
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (token) {
-    await fetch("/api/logout", { method: "POST", headers: { Authorization: "Bearer " + token } }).catch(() => {});
-  }
-  localStorage.removeItem(TOKEN_KEY);
-  clearAllErrors();
-  clearFormMessage();
-  showForms();
-});
-
 async function checkSession() {
   const token = localStorage.getItem(TOKEN_KEY);
   if (!token) return;
   try {
     const response = await fetch("/api/me", { headers: { Authorization: "Bearer " + token } });
-    if (!response.ok) {
+    if (response.ok) {
+      goHome();
+    } else {
       localStorage.removeItem(TOKEN_KEY);
-      return;
     }
-    const data = await response.json();
-    showLoggedIn(data.user.fullname);
   } catch {}
 }
 
-setLang("en");
-setMode("signup");
+setLang(localStorage.getItem(LANG_KEY) || "en");
+setMode(new URLSearchParams(window.location.search).get("mode") === "login" ? "login" : "signup");
 checkSession();
 
 const sparklesLayer = document.getElementById("sparkles");

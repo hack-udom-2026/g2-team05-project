@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AL-FARIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sparkles" id="sparkles"></div>
+  <main class="signup-card home-card" id="home-card">
+    <div class="lang-switch">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="th">TH</button>
+      <button type="button" data-lang="ar">العربية</button>
+    </div>
+
+    <div class="logo">
+      <div class="logo-glow"></div>
+      <div class="logo-rays"></div>
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AL-FARIS logo">
+        <circle cx="60" cy="60" r="56" stroke="#D2AE72" stroke-width="2"/>
+        <circle cx="60" cy="60" r="50.5" stroke="#D2AE72" stroke-opacity="0.35" stroke-width="0.8"/>
+        <g transform="translate(60 60) scale(1.25) translate(-60 -60)">
+          <path d="M56.8 30.2 A30 30 0 1 0 88.8 68.6 A25 25 0 1 1 56.8 30.2 Z" fill="#D2AE72"/>
+        </g>
+      </svg>
+    </div>
+
+    <h1 class="site-name">AL-FARIS</h1>
+    <p class="site-subtitle" data-i18n="subtitle">STUDYING ARABIC AND HADITH</p>
+
+    <p class="welcome-text"><span data-i18n="welcomePrefix">Welcome</span> <span class="welcome-name" id="welcome-name"></span></p>
+
+    <button type="button" class="logout-button" id="logout-button" data-i18n="logoutButton">LOG OUT</button>
+
+    <h3 class="members-title" data-i18n="membersTitle">MEMBERS</h3>
+    <ul class="members-list" id="members-list"></ul>
+  </main>
+
+  <script src="home.js"></script>
+</body>
+</html>
