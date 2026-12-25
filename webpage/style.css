@@ -182,7 +182,7 @@ body {
   padding: 10px 6px;
   border-radius: 9px;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.3s, color 0.3s;
 }
 
 .mode-tabs button:hover {
@@ -369,6 +369,26 @@ form {
   display: none;
 }
 
+.soft-in {
+  animation: soft-in 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.signup-card.resizing {
+  overflow: hidden;
+  transition: height 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes soft-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .sparkles {
   position: fixed;
   inset: 0;
@@ -414,8 +434,13 @@ form {
 @media (prefers-reduced-motion: reduce) {
   .sparkle,
   .logo-glow,
-  .logo-rays {
+  .logo-rays,
+  .soft-in {
     animation: none;
+  }
+
+  .signup-card.resizing {
+    transition: none;
   }
 }
 

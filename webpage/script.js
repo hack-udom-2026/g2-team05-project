@@ -95,6 +95,7 @@ const translations = {
 
 let currentLang = "en";
 let mode = "signup";
+let heightTimer = null;
 
 const card = document.getElementById("signup-card");
 const signupForm = document.getElementById("signup-form");
@@ -114,6 +115,11 @@ function updateModeTexts() {
   const t = translations[currentLang];
   formTitle.textContent = mode === "signup" ? t.formTitle : t.loginTitle;
   formSubtitle.textContent = mode === "signup" ? t.formSubtitle : t.loginSubtitle;
+  [formTitle, formSubtitle].forEach((el) => {
+    el.classList.remove("soft-in");
+    void el.offsetWidth;
+    el.classList.add("soft-in");
+  });
 }
 
 function setLang(lang) {
@@ -134,8 +140,11 @@ function setLang(lang) {
 }
 
 function setMode(newMode) {
+  if (newMode === mode) return;
   mode = newMode;
   const isSignup = mode === "signup";
+  const startHeight = card.offsetHeight;
+
   signupForm.classList.toggle("hidden", !isSignup);
   loginForm.classList.toggle("hidden", isSignup);
   document.getElementById("tab-create").classList.toggle("active", isSignup);
@@ -145,6 +154,27 @@ function setMode(newMode) {
   clearAllErrors();
   formMessage.classList.remove("show");
   updateModeTexts();
+
+  [isSignup ? signupForm : loginForm, document.getElementById(isSignup ? "signup-hint" : "login-hint")].forEach((el) => {
+    el.classList.remove("soft-in");
+    void el.offsetWidth;
+    el.classList.add("soft-in");
+  });
+
+  // การ์ดค่อย ๆ ปรับความสูงตามฟอร์มใหม่ ไม่กระตุก
+  card.classList.remove("resizing");
+  card.style.height = "";
+  const endHeight = card.offsetHeight;
+  card.style.height = startHeight + "px";
+  card.classList.add("resizing");
+  void card.offsetWidth;
+  card.style.height = endHeight + "px";
+
+  clearTimeout(heightTimer);
+  heightTimer = setTimeout(() => {
+    card.classList.remove("resizing");
+    card.style.height = "";
+  }, 700);
 }
 
 document.querySelectorAll(".lang-switch button").forEach((button) => {
