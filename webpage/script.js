@@ -32,8 +32,6 @@ const translations = {
     errInvalidLogin: "Wrong email or password",
     errInvalidInput: "Please check your details (password must be at least 8 characters)",
     errServer: "Something went wrong, please try again",
-    welcomePrefix: "Welcome",
-    continueButton: "CONTINUE",
   },
   th: {
     subtitle: "เรียนภาษาอาหรับและหะดีษ",
@@ -66,8 +64,6 @@ const translations = {
     errInvalidLogin: "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
     errInvalidInput: "กรุณาตรวจข้อมูลอีกครั้ง (รหัสผ่านอย่างน้อย 8 ตัวอักษร)",
     errServer: "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง",
-    welcomePrefix: "ยินดีต้อนรับ",
-    continueButton: "เข้าสู่เว็บไซต์",
   },
   ar: {
     subtitle: "دراسة العربية والحديث",
@@ -100,8 +96,6 @@ const translations = {
     errInvalidLogin: "البريد الإلكتروني أو كلمة المرور غير صحيحة",
     errInvalidInput: "تحقق من بياناتك (كلمة المرور 8 أحرف على الأقل)",
     errServer: "حدث خطأ ما، حاول مرة أخرى",
-    welcomePrefix: "مرحبًا بك",
-    continueButton: "متابعة",
   },
 };
 
@@ -119,6 +113,32 @@ const formTitle = document.getElementById("form-title");
 const formSubtitle = document.getElementById("form-subtitle");
 const TOKEN_KEY = "alfaris_token";
 const LANG_KEY = "alfaris_lang";
+
+// ธีมเว็บ: ตามระบบ → สว่าง → มืด (กดปุ่มไอคอนมุมซ้ายบนเพื่อสลับ)
+const THEME_KEY = "alfaris_theme";
+const themeOrder = ["system", "light", "dark"];
+const themeTitles = { system: "ธีม: ตามระบบ", light: "ธีม: สว่าง", dark: "ธีม: มืด" };
+const themeIcons = {
+  system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>',
+  light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+  dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>',
+};
+let currentTheme = localStorage.getItem(THEME_KEY) || "system";
+
+function applyTheme() {
+  document.documentElement.dataset.theme = currentTheme;
+  const themeButton = document.getElementById("theme-button");
+  themeButton.innerHTML = themeIcons[currentTheme];
+  themeButton.title = themeTitles[currentTheme];
+}
+
+document.getElementById("theme-button").addEventListener("click", () => {
+  currentTheme = themeOrder[(themeOrder.indexOf(currentTheme) + 1) % themeOrder.length];
+  localStorage.setItem(THEME_KEY, currentTheme);
+  applyTheme();
+});
+
+applyTheme();
 
 function setButtonLabels() {
   createButton.textContent = translations[currentLang].createButton;
@@ -146,25 +166,6 @@ function apiErrorText(code) {
 function goHome() {
   window.location.replace("home.html");
 }
-
-// สมัครสำเร็จ: ยังไม่พาไปหน้าหลัก แต่โชว์ "ยินดีต้อนรับ + ชื่อ" บนหน้านี้ก่อน
-function showWelcome(fullname) {
-  formTitle.classList.add("hidden");
-  formSubtitle.classList.add("hidden");
-  document.querySelector(".mode-tabs").classList.add("hidden");
-  signupForm.classList.add("hidden");
-  loginForm.classList.add("hidden");
-  document.getElementById("signup-hint").classList.add("hidden");
-  document.getElementById("login-hint").classList.add("hidden");
-  clearAllErrors();
-  clearFormMessage();
-  document.getElementById("welcome-name").textContent = fullname;
-  const block = document.getElementById("welcome-block");
-  block.classList.remove("hidden");
-  block.classList.add("soft-in");
-}
-
-document.getElementById("continue-button").addEventListener("click", goHome);
 
 function updateModeTexts() {
   const t = translations[currentLang];
@@ -334,7 +335,7 @@ signupForm.addEventListener("submit", async (event) => {
 
     if (response.ok) {
       localStorage.setItem(TOKEN_KEY, data.token);
-      showWelcome(data.user.fullname);
+      goHome();
     } else {
       showFormMessage(apiErrorText(data.error), true);
     }

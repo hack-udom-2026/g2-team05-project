@@ -1,4 +1,99 @@
-/* CSS: หน้าตา สี ขนาด ตำแหน่ง */
+/* CSS: หน้าตา สี ขนาด ตำแหน่ง (รองรับธีมมืด / สว่าง / ตามระบบ) */
+
+/* ค่าสีธีมมืด (ค่าเริ่มต้น) */
+:root {
+  color-scheme: dark;
+  --page-bg: #08110e;
+  --page-bg-top: #0d1d16;
+  --card-bg: #14241f;
+  --card-bg-deep: #0c1913;
+  --card-border: #24453a;
+  --text-strong: #e9f0ea;
+  --text-soft: #a9c2b4;
+  --text-muted: #8faea0;
+  --text-label: #7fa893;
+  --gold: #d2ae72;
+  --gold-bright: #e2c186;
+  --gold-deep: #b8945a;
+  --gold-ink: #14241f;
+  --error-text: #d98275;
+  --error-border: #c96a5e;
+}
+
+/* ค่าสีธีมสว่าง: พื้นหน้าเว็บสว่าง แต่สีในกรอบเป็นเขียวเข้มตัดกับพื้นขาว (ใช้สีในการ์ดชุดเดียวกับธีมมืด) */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #f7f6f2;
+  --page-bg-top: #eeede7;
+}
+
+/* ข้อความ/ปุ่มที่อยู่บนพื้นหน้าเว็บโดยตรง (นอกการ์ด) ใช้สีเข้มในธีมสว่าง */
+:root[data-theme="light"] .home-page .site-name {
+  color: #22312a;
+}
+
+:root[data-theme="light"] .home-page .site-subtitle {
+  color: #8a6f3c;
+}
+
+:root[data-theme="light"] .section-title {
+  color: #5c6f63;
+}
+
+:root[data-theme="light"] .search-empty {
+  color: #5c6f63;
+}
+
+:root[data-theme="light"] .home-topbar .lang-switch button,
+:root[data-theme="light"] .home-topbar .icon-button {
+  color: #3f4f45;
+  border-color: rgba(63, 79, 69, 0.4);
+}
+
+:root[data-theme="light"] .home-topbar .lang-switch button:hover,
+:root[data-theme="light"] .home-topbar .lang-switch button.active,
+:root[data-theme="light"] .home-topbar .icon-button:hover {
+  color: #8a6f3c;
+  border-color: #b8945a;
+}
+
+/* ตามระบบ: ใช้ธีมสว่างเมื่อเครื่องตั้งค่าไว้ */
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    color-scheme: light;
+    --page-bg: #f7f6f2;
+    --page-bg-top: #eeede7;
+  }
+
+  :root[data-theme="system"] .home-page .site-name {
+    color: #22312a;
+  }
+
+  :root[data-theme="system"] .home-page .site-subtitle {
+    color: #8a6f3c;
+  }
+
+  :root[data-theme="system"] .section-title {
+    color: #5c6f63;
+  }
+
+  :root[data-theme="system"] .search-empty {
+    color: #5c6f63;
+  }
+
+  :root[data-theme="system"] .home-topbar .lang-switch button,
+  :root[data-theme="system"] .home-topbar .icon-button {
+    color: #3f4f45;
+    border-color: rgba(63, 79, 69, 0.4);
+  }
+
+  :root[data-theme="system"] .home-topbar .lang-switch button:hover,
+  :root[data-theme="system"] .home-topbar .lang-switch button.active,
+  :root[data-theme="system"] .home-topbar .icon-button:hover {
+    color: #8a6f3c;
+    border-color: #b8945a;
+  }
+}
 
 * {
   box-sizing: border-box;
@@ -12,11 +107,11 @@ body {
   justify-content: center;
   padding: 24px 16px;
   font-family: "Inter", "Noto Sans Thai", "Amiri", sans-serif;
-  color: #e9f0ea;
-  background-color: #08110e;
+  color: var(--text-strong);
+  background-color: var(--page-bg);
   background-image:
     radial-gradient(120% 55% at 50% 0%, rgba(210, 174, 114, 0.08) 0%, rgba(210, 174, 114, 0) 60%),
-    linear-gradient(180deg, #0d1d16 0%, #08110e 45%);
+    linear-gradient(180deg, var(--page-bg-top) 0%, var(--page-bg) 45%);
   background-repeat: no-repeat;
 }
 
@@ -25,8 +120,8 @@ body {
   z-index: 1;
   width: 100%;
   max-width: 420px;
-  background: #14241f;
-  border: 1px solid #24453a;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
   border-radius: 20px;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
   padding: 42px 36px 30px;
@@ -46,9 +141,9 @@ body {
 }
 
 .lang-switch button {
-  border: 1px solid #24453a;
+  border: 1px solid var(--card-border);
   background: transparent;
-  color: #7fa893;
+  color: var(--text-label);
   font-family: inherit;
   font-size: 12px;
   padding: 4px 10px;
@@ -58,13 +153,46 @@ body {
 }
 
 .lang-switch button:hover {
-  color: #d2ae72;
-  border-color: #3a6353;
+  color: var(--gold);
+  border-color: var(--gold);
 }
 
 .lang-switch button.active {
-  color: #d2ae72;
-  border-color: #d2ae72;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* ปุ่มไอคอนเล็ก (สลับธีม / ค้นหา) */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 27px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-label);
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.icon-button:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.icon-button svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.signup-card .icon-button {
+  position: absolute;
+  top: 16px;
+  inset-inline-start: 16px;
 }
 
 .logo {
@@ -135,7 +263,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.35em;
   padding-inline-start: 0.35em;
-  color: #e9f0ea;
+  color: var(--text-strong);
 }
 
 .site-subtitle {
@@ -143,7 +271,7 @@ body {
   font-size: 10px;
   letter-spacing: 0.32em;
   padding-inline-start: 0.32em;
-  color: #d2ae72;
+  color: var(--gold);
 }
 
 .form-title {
@@ -151,20 +279,20 @@ body {
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
   font-size: 27px;
   font-weight: 600;
-  color: #e9f0ea;
+  color: var(--text-strong);
 }
 
 .form-subtitle {
   margin: 6px 0 24px;
   font-size: 13.5px;
-  color: #8faea0;
+  color: var(--text-muted);
 }
 
 .mode-tabs {
   display: flex;
   gap: 4px;
-  background: #0c1913;
-  border: 1px solid #24453a;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--card-border);
   border-radius: 12px;
   padding: 4px;
   margin: 0 0 22px;
@@ -174,7 +302,7 @@ body {
   flex: 1;
   border: none;
   background: transparent;
-  color: #7fa893;
+  color: var(--text-label);
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -186,12 +314,12 @@ body {
 }
 
 .mode-tabs button:hover {
-  color: #d2ae72;
+  color: var(--gold);
 }
 
 .mode-tabs button.active {
-  background: #d2ae72;
-  color: #14241f;
+  background: var(--gold);
+  color: var(--gold-ink);
 }
 
 form {
@@ -207,7 +335,7 @@ form {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 1.6px;
-  color: #7fa893;
+  color: var(--text-label);
   margin-bottom: 7px;
 }
 
@@ -217,10 +345,10 @@ form {
 
 .field input:not([type="checkbox"]) {
   width: 100%;
-  background: #0c1913;
-  border: 1px solid #24453a;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--card-border);
   border-radius: 10px;
-  color: #e9f0ea;
+  color: var(--text-strong);
   font-family: inherit;
   font-size: 15px;
   padding: 12px 14px;
@@ -229,12 +357,12 @@ form {
 
 .field input:not([type="checkbox"]):focus {
   outline: none;
-  border-color: #d2ae72;
+  border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(210, 174, 114, 0.15);
 }
 
 .field.invalid input:not([type="checkbox"]) {
-  border-color: #c96a5e;
+  border-color: var(--error-border);
 }
 
 .field.invalid input:not([type="checkbox"]):focus {
@@ -250,19 +378,19 @@ form {
   align-items: center;
   background: none;
   border: none;
-  color: #7fa893;
+  color: var(--text-label);
   cursor: pointer;
   padding: 6px;
 }
 
 .eye-button:hover {
-  color: #d2ae72;
+  color: var(--gold);
 }
 
 .error {
   display: none;
   font-size: 12px;
-  color: #d98275;
+  color: var(--error-text);
   margin-top: 6px;
 }
 
@@ -276,11 +404,11 @@ form {
   gap: 10px;
   cursor: pointer;
   font-size: 13px;
-  color: #a9c2b4;
+  color: var(--text-soft);
 }
 
 .terms input {
-  accent-color: #d2ae72;
+  accent-color: var(--gold);
   width: 16px;
   height: 16px;
   margin: 1px 0 0;
@@ -293,8 +421,8 @@ form {
 
 .create-button {
   width: 100%;
-  background: #d2ae72;
-  color: #14241f;
+  background: var(--gold);
+  color: var(--gold-ink);
   border: none;
   border-radius: 10px;
   padding: 14px;
@@ -311,7 +439,7 @@ form {
 }
 
 .create-button:hover {
-  background: #e2c186;
+  background: var(--gold-bright);
 }
 
 .create-button:active {
@@ -327,7 +455,7 @@ form {
   width: 15px;
   height: 15px;
   border: 2px solid rgba(20, 36, 31, 0.35);
-  border-top-color: #14241f;
+  border-top-color: var(--gold-ink);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -342,7 +470,7 @@ form {
   display: none;
   margin: 14px 0 0;
   font-size: 13px;
-  color: #d2ae72;
+  color: var(--gold);
 }
 
 .form-message.show {
@@ -350,33 +478,25 @@ form {
 }
 
 .form-message.error {
-  color: #d98275;
+  color: var(--error-text);
 }
 
 .welcome-text {
   margin: 0 0 16px;
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
   font-size: 22px;
-  color: #e9f0ea;
+  color: var(--text-strong);
 }
 
 .welcome-name {
-  color: #d2ae72;
-}
-
-.welcome-block {
-  margin-top: 22px;
-}
-
-.home-card .welcome-text {
-  margin-top: 26px;
+  color: var(--gold);
 }
 
 .logout-button {
   width: 100%;
   background: transparent;
-  color: #d2ae72;
-  border: 1px solid #d2ae72;
+  color: var(--gold);
+  border: 1px solid var(--gold);
   border-radius: 10px;
   padding: 12px;
   font-family: inherit;
@@ -388,8 +508,8 @@ form {
 }
 
 .logout-button:hover {
-  background: #d2ae72;
-  color: #14241f;
+  background: var(--gold);
+  color: var(--gold-ink);
 }
 
 .members-title {
@@ -397,7 +517,7 @@ form {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 1.6px;
-  color: #7fa893;
+  color: var(--text-label);
 }
 
 .members-list {
@@ -415,7 +535,7 @@ form {
   align-items: baseline;
   gap: 10px;
   padding: 8px 2px;
-  border-bottom: 1px solid #24453a;
+  border-bottom: 1px solid var(--card-border);
   font-size: 13px;
 }
 
@@ -424,22 +544,22 @@ form {
 }
 
 .member-name {
-  color: #e9f0ea;
+  color: var(--text-strong);
 }
 
 .member-email {
-  color: #8faea0;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
 .signin-text {
   margin: 22px 0 0;
   font-size: 13px;
-  color: #8faea0;
+  color: var(--text-muted);
 }
 
 .signin-text a {
-  color: #d2ae72;
+  color: var(--gold);
   text-decoration: none;
   font-weight: 500;
 }
@@ -483,7 +603,7 @@ form {
 .sparkle {
   position: absolute;
   bottom: -12px;
-  background: #d2ae72;
+  background: var(--gold);
   clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
   filter: drop-shadow(0 0 4px rgba(210, 174, 114, 0.9));
   opacity: var(--o, 0.5);
@@ -549,5 +669,1077 @@ form {
 
   .form-title {
     font-size: 24px;
+  }
+}
+
+/* ===== หน้าหลักเต็มจอ: หัวเว็บ + แท็บ + แถบเมนูด้านล่าง ===== */
+
+body.home-body {
+  display: block;
+  padding: 0;
+}
+
+.home-page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px 24px 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-topbar {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-page .lang-switch {
+  position: static;
+}
+
+.home-header {
+  text-align: center;
+  margin-top: 26px;
+}
+
+.home-header .logo svg {
+  width: 68px;
+  height: 68px;
+}
+
+.home-header .logo-glow {
+  width: 130px;
+  height: 130px;
+}
+
+.home-header .logo-rays {
+  width: 165px;
+  height: 165px;
+}
+
+.home-header .site-name {
+  font-size: 40px;
+}
+
+.tab-panels {
+  width: 100%;
+  max-width: 900px;
+  margin-top: 34px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: soft-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.section-title {
+  margin: 24px 2px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  color: var(--text-label);
+  text-align: start;
+}
+
+.tab-panel .section-title:first-child {
+  margin-top: 12px;
+}
+
+.content-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: start;
+}
+
+button.content-card {
+  width: 100%;
+  font-family: inherit;
+  color: var(--text-strong);
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: var(--gold);
+  border: 1px solid rgba(210, 174, 114, 0.45);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  display: block;
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.card-text {
+  display: block;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.card-cta {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: var(--gold);
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.category-card {
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.12s;
+}
+
+.category-card:hover {
+  border-color: var(--gold);
+}
+
+.category-card:active {
+  transform: translateY(1px);
+}
+
+.sub-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.sub-list li {
+  position: relative;
+  padding-inline-start: 16px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+
+.sub-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(210, 174, 114, 0.55);
+}
+
+.lesson-icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.vocab-card {
+  text-align: center;
+  padding: 18px 12px;
+}
+
+.vocab-ar {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 26px;
+  line-height: 1.5;
+  color: var(--gold);
+  direction: rtl;
+}
+
+.vocab-translit {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.vocab-meaning {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--text-strong);
+}
+
+.lesson-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.lesson-list li {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-align: start;
+}
+
+.lesson-list h4 {
+  margin: 0 0 5px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.lesson-list p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.hadith-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.hadith-card {
+  padding: 18px;
+}
+
+.hadith-ar {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 19px;
+  line-height: 2.1;
+  color: var(--text-strong);
+  direction: rtl;
+  text-align: right;
+}
+
+.hadith-source {
+  margin: 10px 0 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--gold);
+}
+
+.hadith-translation {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-strong);
+}
+
+.hadith-note {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--card-border);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.tab-panels .members-list {
+  max-height: none;
+  overflow: visible;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.tab-panels .members-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+/* การ์ดต้อนรับ (ครีมอบอุ่น ใช้สีคงที่ทุกธีม) */
+.welcome-card {
+  background: linear-gradient(135deg, rgba(234, 226, 205, 0.96), rgba(222, 208, 178, 0.92));
+  border: 1px solid rgba(210, 174, 114, 0.5);
+  padding: 20px;
+}
+
+.welcome-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.welcome-avatar {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #14241f;
+  border: 1px solid #d2ae72;
+  color: #e2c186;
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-salam {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 17px;
+  color: #8a6f3c;
+}
+
+.welcome-name {
+  margin: 2px 0 0;
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #14241f;
+}
+
+.welcome-date {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #5c6f63;
+}
+
+.welcome-card .logout-button {
+  margin-top: 16px;
+  width: 100%;
+  color: #3f4f45;
+  border-color: rgba(63, 79, 69, 0.55);
+}
+
+.welcome-card .logout-button:hover {
+  background: #14241f;
+  border-color: #14241f;
+  color: #e2c186;
+}
+
+/* เนื้อหาประจำวัน */
+.daily-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.daily-card {
+  width: 100%;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+.daily-card:hover {
+  border-color: var(--gold);
+}
+
+.daily-ar {
+  margin: 4px 0 0;
+  font-family: "Amiri", serif;
+  font-size: 20px;
+  line-height: 2;
+  color: var(--text-strong);
+  direction: rtl;
+  text-align: right;
+}
+
+.daily-translit {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.daily-translation {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.daily-source {
+  margin: 8px 0 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--gold);
+}
+
+.daily-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: var(--gold);
+}
+
+.daily-arrow {
+  font-size: 10px;
+  transition: transform 0.3s;
+}
+
+.daily-card.open .daily-arrow {
+  transform: rotate(180deg);
+}
+
+.daily-detail {
+  display: none;
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--card-border);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.daily-card.open .daily-detail {
+  display: block;
+  animation: soft-in 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* บทเรียนแนะนำ */
+.rec-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.rec-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rec-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.rec-title {
+  display: block;
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.rec-desc {
+  display: block;
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.rec-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.row-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--gold);
+  border: 1px solid rgba(210, 174, 114, 0.5);
+}
+
+.row-badge.popular {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-color: var(--gold);
+}
+
+.row-badge.new {
+  color: var(--text-label);
+  border-color: rgba(127, 168, 147, 0.55);
+}
+
+.row-time {
+  font-size: 11px;
+  color: var(--text-label);
+}
+
+.rec-go {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  background: var(--gold);
+  color: var(--gold-ink);
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.rec-go:hover {
+  background: var(--gold-bright);
+}
+
+/* ความก้าวหน้าการเรียน */
+.progress-card {
+  padding: 18px;
+}
+
+.progress-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.progress-big {
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.progress-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
+  transition: width 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.progress-label {
+  width: 74px;
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: var(--text-label);
+}
+
+.progress-row .bar {
+  flex: 1;
+}
+
+.progress-pct {
+  width: 36px;
+  flex-shrink: 0;
+  text-align: end;
+  font-size: 11.5px;
+  color: var(--gold);
+}
+
+.current-lesson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--card-border);
+}
+
+.current-label {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--gold);
+}
+
+.current-lesson-title {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-strong);
+}
+
+.resume-button {
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.resume-button:hover {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+/* ฟังก์ชันเพิ่มเติม */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.feature-tile {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 14px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-label);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.feature-tile svg {
+  width: 20px;
+  height: 20px;
+}
+
+.feature-tile:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.feature-tile.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(210, 174, 114, 0.1);
+}
+
+.feature-count {
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.feature-drawer {
+  display: none;
+  margin-top: 10px;
+  padding: 6px 16px;
+}
+
+.feature-drawer.open {
+  display: block;
+  animation: soft-in 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.drawer-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 13px;
+  margin: 0;
+}
+
+.drawer-row:last-child {
+  border-bottom: none;
+}
+
+.drawer-main {
+  color: var(--text-strong);
+}
+
+.drawer-ar {
+  font-family: "Amiri", serif;
+  font-size: 17px;
+  color: var(--gold);
+  margin-inline-end: 8px;
+}
+
+.drawer-sub {
+  color: var(--text-label);
+  font-size: 11.5px;
+  flex-shrink: 0;
+}
+
+/* ตัวอักษรอาหรับ */
+.alphabet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 10px;
+}
+
+.alphabet-card {
+  text-align: center;
+  padding: 14px 6px 12px;
+}
+
+.alphabet-letter {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 30px;
+  line-height: 1.3;
+  color: var(--gold);
+}
+
+.alphabet-name {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* หมวดหมู่หะดีษ */
+.cat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cat-row h4 {
+  margin: 0;
+}
+
+.cat-count {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold);
+  border: 1px solid rgba(210, 174, 114, 0.45);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* เมนูนำทางลอยกึ่งกลางด้านล่าง (Floating Bottom Navigation) */
+.float-nav {
+  position: fixed;
+  bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  z-index: 30;
+}
+
+.float-nav button {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(32, 32, 36, 0.78);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.float-nav button svg {
+  width: 24px;
+  height: 24px;
+}
+
+.float-nav button:hover {
+  background: rgba(44, 44, 50, 0.88);
+  color: #ffffff;
+}
+
+.float-nav button:active {
+  transform: scale(0.92);
+}
+
+.float-nav button.active {
+  background: rgba(245, 245, 247, 0.95);
+  color: #202024;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+
+/* แถบ Home Indicator สไตล์ iPhone */
+.home-indicator {
+  position: fixed;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 134px;
+  height: 5px;
+  border-radius: 999px;
+  background: #8e8e93;
+  opacity: 0.6;
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* หน้าค้นหา */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 4px 14px;
+}
+
+.search-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--text-label);
+  flex-shrink: 0;
+}
+
+#search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 15px;
+  padding: 11px 0;
+}
+
+#search-input:focus {
+  outline: none;
+}
+
+.search-results {
+  display: grid;
+  gap: 10px;
+}
+
+.search-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.12s;
+}
+
+.search-result:hover {
+  border-color: var(--gold);
+}
+
+.search-result:active {
+  transform: translateY(1px);
+}
+
+.result-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--gold);
+  border: 1px solid rgba(210, 174, 114, 0.45);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.result-main {
+  font-size: 14px;
+  color: var(--text-strong);
+  text-align: start;
+}
+
+.result-ar {
+  font-family: "Amiri", serif;
+  font-size: 17px;
+  color: var(--gold);
+}
+
+.result-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: start;
+}
+
+.result-view {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--gold);
+}
+
+.search-empty {
+  margin: 0;
+  padding: 26px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* หน้าโปรไฟล์ */
+.profile-card {
+  text-align: center;
+  padding: 28px 18px;
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 30px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-name {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.profile-email {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.profile-since {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-label);
+}
+
+.profile-card .logout-button {
+  margin-top: 20px;
+  width: auto;
+  padding: 10px 28px;
+}
+
+.lang-ar .section-title,
+.lang-ar .card-tag,
+.lang-ar .card-cta,
+.lang-ar .hadith-source,
+.lang-ar .daily-source,
+.lang-ar .daily-more,
+.lang-ar .row-badge,
+.lang-ar .current-label,
+.lang-ar .progress-label,
+.lang-ar .feature-tile,
+.lang-ar .resume-button,
+.lang-ar .cat-count,
+.lang-ar .result-tag,
+.lang-ar .result-view {
+  letter-spacing: 0;
+}
+
+@media (max-width: 480px) {
+  .home-page {
+    padding: 16px 16px 145px;
+  }
+
+  .float-nav {
+    gap: 12px;
+  }
+
+  .float-nav button {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+
+  .home-header {
+    margin-top: 18px;
+  }
+
+  .home-header .logo svg {
+    width: 56px;
+    height: 56px;
+  }
+
+  .home-header .site-name {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 400px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel.active {
+    animation: none;
   }
 }

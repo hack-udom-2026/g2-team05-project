@@ -2,44 +2,249 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AL-FARIS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home-body">
   <div class="sparkles" id="sparkles"></div>
-  <main class="signup-card home-card" id="home-card">
-    <div class="lang-switch">
-      <button type="button" data-lang="en" class="active">EN</button>
-      <button type="button" data-lang="th">TH</button>
-      <button type="button" data-lang="ar">العربية</button>
+
+  <main class="home-page" id="home-card">
+    <div class="home-topbar">
+      <div class="lang-switch">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="th">TH</button>
+        <button type="button" data-lang="ar">العربية</button>
+      </div>
+      <button type="button" class="icon-button" data-goto="search" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button type="button" class="icon-button" id="theme-button" aria-label="switch theme"></button>
     </div>
 
-    <div class="logo">
-      <div class="logo-glow"></div>
-      <div class="logo-rays"></div>
-      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AL-FARIS logo">
-        <circle cx="60" cy="60" r="56" stroke="#D2AE72" stroke-width="2"/>
-        <circle cx="60" cy="60" r="50.5" stroke="#D2AE72" stroke-opacity="0.35" stroke-width="0.8"/>
-        <g transform="translate(60 60) scale(1.25) translate(-60 -60)">
-          <path d="M56.8 30.2 A30 30 0 1 0 88.8 68.6 A25 25 0 1 1 56.8 30.2 Z" fill="#D2AE72"/>
-        </g>
-      </svg>
+    <header class="home-header">
+      <div class="logo">
+        <div class="logo-glow"></div>
+        <div class="logo-rays"></div>
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AL-FARIS logo">
+          <defs>
+            <filter id="moon-glow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="8"/>
+            </filter>
+          </defs>
+          <circle cx="60" cy="60" r="56" stroke="#D2AE72" stroke-width="2"/>
+          <circle cx="60" cy="60" r="50.5" stroke="#D2AE72" stroke-opacity="0.35" stroke-width="0.8"/>
+          <g transform="rotate(-20 60 60)">
+            <path class="moon-halo" d="M72.5 26.2 A36 36 0 1 0 72.5 93.8 A36 36 0 0 1 72.5 26.2 Z" fill="#D2AE72" filter="url(#moon-glow)"/>
+            <path d="M72.5 26.2 A36 36 0 1 0 72.5 93.8 A36 36 0 0 1 72.5 26.2 Z" fill="#D2AE72"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="site-name">AL-FARIS</h1>
+      <p class="site-subtitle" data-i18n="subtitle">STUDYING ARABIC AND AL-HADITH</p>
+    </header>
+
+    <div class="tab-panels">
+      <!-- แท็บหน้าหลัก -->
+      <section class="tab-panel active" id="panel-home">
+        <div class="content-card welcome-card">
+          <div class="welcome-row">
+            <div class="welcome-avatar" id="welcome-avatar"></div>
+            <div>
+              <p class="welcome-salam">السلام عليكم</p>
+              <h3 class="welcome-name" id="welcome-name"></h3>
+              <p class="welcome-date" id="welcome-date"></p>
+            </div>
+          </div>
+          <button type="button" class="logout-button" id="logout-button" data-i18n="logoutButton">LOG OUT</button>
+        </div>
+
+        <h2 class="section-title" data-i18n="dailyTitle">DAILY INSPIRATION</h2>
+        <div class="daily-stack">
+          <div class="content-card daily-card" id="daily-ayah-card">
+            <span class="card-tag" data-i18n="ayahTag">AYAH OF THE DAY</span>
+            <p class="daily-ar" id="ayah-ar"></p>
+            <p class="daily-translation" id="ayah-translation"></p>
+            <p class="daily-source" id="ayah-source"></p>
+            <span class="daily-more"><span data-i18n="readMore">READ MORE</span><span class="daily-arrow">▾</span></span>
+            <p class="daily-detail" id="ayah-detail"></p>
+          </div>
+          <div class="content-card daily-card" id="daily-hadith-card">
+            <span class="card-tag" data-i18n="hadithTag">HADITH OF THE DAY</span>
+            <p class="daily-ar" id="dhadith-ar"></p>
+            <p class="daily-translation" id="dhadith-translation"></p>
+            <p class="daily-source" id="dhadith-source"></p>
+            <span class="daily-more"><span data-i18n="readMore">READ MORE</span><span class="daily-arrow">▾</span></span>
+            <p class="daily-detail" id="dhadith-detail"></p>
+          </div>
+          <div class="content-card daily-card" id="daily-word-card">
+            <span class="card-tag" data-i18n="wordTag">WORD OF THE DAY</span>
+            <p class="daily-ar" id="dword-ar"></p>
+            <p class="daily-translit" id="dword-translit"></p>
+            <p class="daily-translation" id="dword-meaning"></p>
+            <span class="daily-more"><span data-i18n="readMore">READ MORE</span><span class="daily-arrow">▾</span></span>
+            <p class="daily-detail" id="dword-detail"></p>
+          </div>
+        </div>
+
+        <h2 class="section-title" data-i18n="categoriesTitle">LEARNING CATEGORIES</h2>
+        <div class="category-grid">
+          <button type="button" class="content-card category-card" data-goto="arabic">
+            <svg class="lesson-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            <span class="card-title" data-i18n="catArabicTitle">ARABIC LEARNING</span>
+            <ul class="sub-list">
+              <li data-i18n="subLetters">Arabic alphabet</li>
+              <li data-i18n="subVocab">Vocabulary</li>
+              <li data-i18n="subGrammar">Grammar</li>
+              <li data-i18n="subReading">Reading &amp; writing</li>
+              <li data-i18n="subExercises">Exercises</li>
+            </ul>
+            <span class="card-cta" data-i18n="startCta">START LEARNING →</span>
+          </button>
+          <button type="button" class="content-card category-card" data-goto="hadith">
+            <svg class="lesson-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="card-title" data-i18n="catHadithTitle">HADITH LEARNING</span>
+            <ul class="sub-list">
+              <li data-i18n="subHadithAr">Hadith in Arabic</li>
+              <li data-i18n="subHadithTh">Thai translation</li>
+              <li data-i18n="subHadithNote">Hadith explanation</li>
+              <li data-i18n="subHadithCat">Hadith categories</li>
+              <li data-i18n="subHadithQuiz">Knowledge test</li>
+            </ul>
+            <span class="card-cta" data-i18n="startCta">START LEARNING →</span>
+          </button>
+        </div>
+
+        <h2 class="section-title" data-i18n="recTitle">RECOMMENDED LESSONS</h2>
+        <div class="rec-stack" id="recommended-list"></div>
+
+        <h2 class="section-title" data-i18n="progressTitle">MY LEARNING PROGRESS</h2>
+        <div class="content-card progress-card">
+          <div class="progress-top">
+            <span class="progress-big" id="progress-big">42%</span>
+            <p class="progress-note" id="progress-note"></p>
+          </div>
+          <div class="progress-row">
+            <span class="progress-label" data-i18n="progressOverall">OVERALL</span>
+            <div class="bar"><div class="bar-fill" id="bar-overall"></div></div>
+            <span class="progress-pct" id="pct-overall"></span>
+          </div>
+          <div class="progress-row">
+            <span class="progress-label" data-i18n="progressArabic">ARABIC</span>
+            <div class="bar"><div class="bar-fill" id="bar-arabic"></div></div>
+            <span class="progress-pct" id="pct-arabic"></span>
+          </div>
+          <div class="progress-row">
+            <span class="progress-label" data-i18n="progressHadith">HADITH</span>
+            <div class="bar"><div class="bar-fill" id="bar-hadith"></div></div>
+            <span class="progress-pct" id="pct-hadith"></span>
+          </div>
+          <div class="current-lesson">
+            <div>
+              <span class="current-label" data-i18n="continueTitle">CONTINUE LEARNING</span>
+              <p class="current-lesson-title" id="current-lesson-title"></p>
+            </div>
+            <button type="button" class="resume-button" data-goto="arabic" data-i18n="resumeCta">RESUME</button>
+          </div>
+        </div>
+
+        <h2 class="section-title" data-i18n="featuresTitle">MORE FEATURES</h2>
+        <div class="feature-grid">
+          <button type="button" class="feature-tile" data-feature="quiz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+            <span data-i18n="featureQuiz">QUIZ</span>
+            <span class="feature-count">4</span>
+          </button>
+          <button type="button" class="feature-tile" data-feature="vocab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+            <span data-i18n="featureVocab">VOCABULARY</span>
+            <span class="feature-count">12</span>
+          </button>
+          <button type="button" class="feature-tile" data-feature="bookmarks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            <span data-i18n="featureBookmarks">BOOKMARKS</span>
+            <span class="feature-count">2</span>
+          </button>
+          <button type="button" class="feature-tile" data-feature="history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span data-i18n="featureHistory">HISTORY</span>
+            <span class="feature-count">5</span>
+          </button>
+        </div>
+        <div class="content-card feature-drawer" id="feature-drawer"></div>
+
+        <h2 class="section-title" data-i18n="membersTitle">MEMBERS</h2>
+        <ul class="members-list" id="members-list"></ul>
+      </section>
+
+      <!-- แท็บเรียนอาหรับ -->
+      <section class="tab-panel" id="panel-arabic">
+        <h2 class="section-title" data-i18n="lettersTitle">ARABIC ALPHABET</h2>
+        <div class="alphabet-grid" id="alphabet-list"></div>
+        <h2 class="section-title" data-i18n="vocabTitle">VOCABULARY</h2>
+        <div class="vocab-grid" id="vocab-list"></div>
+        <h2 class="section-title" data-i18n="grammarTitle">GRAMMAR</h2>
+        <ul class="lesson-list" id="grammar-list"></ul>
+        <h2 class="section-title" data-i18n="readingTitle">READING &amp; WRITING</h2>
+        <ul class="lesson-list" id="reading-list"></ul>
+        <h2 class="section-title" data-i18n="exerciseTitle">EXERCISES</h2>
+        <ul class="lesson-list" id="exercise-list"></ul>
+      </section>
+
+      <!-- แท็บเรียนหะดีษ -->
+      <section class="tab-panel" id="panel-hadith">
+        <h2 class="section-title" data-i18n="hadithTitle">SELECTED HADITH</h2>
+        <div class="hadith-stack" id="hadith-list"></div>
+        <h2 class="section-title" data-i18n="hadithCatTitle">HADITH CATEGORIES</h2>
+        <ul class="lesson-list" id="hadith-cat-list"></ul>
+        <h2 class="section-title" data-i18n="hadithQuizTitle">KNOWLEDGE TEST</h2>
+        <ul class="lesson-list" id="hadith-quiz-list"></ul>
+      </section>
+
+      <!-- แท็บค้นหา -->
+      <section class="tab-panel" id="panel-search">
+        <div class="content-card search-card">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="search-input" placeholder="Search..." autocomplete="off">
+          </div>
+        </div>
+        <h2 class="section-title" data-i18n="searchResultsTitle">RESULTS</h2>
+        <div class="search-results" id="search-results"></div>
+      </section>
+
+      <!-- แท็บโปรไฟล์ -->
+      <section class="tab-panel" id="panel-profile">
+        <div class="content-card profile-card">
+          <div class="profile-avatar" id="profile-avatar"></div>
+          <h3 class="profile-name" id="profile-name"></h3>
+          <p class="profile-email" id="profile-email"></p>
+          <p class="profile-since"><span data-i18n="memberSince">Member since</span> <span id="profile-since"></span></p>
+          <button type="button" class="logout-button" id="profile-logout-button" data-i18n="logoutButton">LOG OUT</button>
+        </div>
+      </section>
     </div>
-
-    <h1 class="site-name">AL-FARIS</h1>
-    <p class="site-subtitle" data-i18n="subtitle">STUDYING ARABIC AND HADITH</p>
-
-    <p class="welcome-text"><span data-i18n="welcomePrefix">Welcome</span> <span class="welcome-name" id="welcome-name"></span></p>
-
-    <button type="button" class="logout-button" id="logout-button" data-i18n="logoutButton">LOG OUT</button>
-
-    <h3 class="members-title" data-i18n="membersTitle">MEMBERS</h3>
-    <ul class="members-list" id="members-list"></ul>
   </main>
+
+  <nav class="float-nav" aria-label="main navigation">
+    <button type="button" data-nav="home" class="active" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+    </button>
+    <button type="button" data-nav="arabic" aria-label="Arabic learning">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+    </button>
+    <button type="button" data-nav="hadith" aria-label="Hadith learning">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    </button>
+    <button type="button" data-nav="profile" aria-label="Profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+  </nav>
+  <div class="home-indicator" aria-hidden="true"></div>
 
   <script src="home.js"></script>
 </body>
