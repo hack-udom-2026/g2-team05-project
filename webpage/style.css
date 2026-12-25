@@ -1,10 +1,11 @@
 /* CSS: หน้าตา สี ขนาด ตำแหน่ง (รองรับธีมมืด / สว่าง / ตามระบบ) */
 
-/* ค่าสีธีมมืด (ค่าเริ่มต้น) */
+/* ค่าสีธีมมืด (ค่าเริ่มต้น): กลางจออ่อนกว่า → ไล่เข้มออกไปขอบ */
 :root {
   color-scheme: dark;
-  --page-bg: #08110e;
-  --page-bg-top: #0d1d16;
+  --page-bg: #070f0c;
+  --page-bg-center: #163a2e;
+  --fade-end: 68%;
   --card-bg: #14241f;
   --card-bg-deep: #0c1913;
   --card-border: #24453a;
@@ -20,34 +21,35 @@
   --error-border: #c96a5e;
 }
 
-/* ค่าสีธีมสว่าง: พื้นหน้าเว็บสว่าง แต่สีในกรอบเป็นเขียวเข้มตัดกับพื้นขาว (ใช้สีในการ์ดชุดเดียวกับธีมมืด) */
+/* ค่าสีธีมสว่าง: กลางจอเขียวเข้ม → ไล่อ่อนออกไปขอบจนเป็นเขียวอ่อน */
 :root[data-theme="light"] {
   color-scheme: light;
-  --page-bg: #f7f6f2;
-  --page-bg-top: #eeede7;
+  --page-bg: #d7e6d5;
+  --page-bg-center: #1b4433;
+  --fade-end: 62%;
 }
 
-/* ข้อความ/ปุ่มที่อยู่บนพื้นหน้าเว็บโดยตรง (นอกการ์ด) ใช้สีเข้มในธีมสว่าง */
+/* ข้อความ/ปุ่มที่อยู่บนพื้นหลังโดยตรง (นอกการ์ด) ใช้สีอ่อนเพราะกลางจอเป็นเขียวเข้ม */
 :root[data-theme="light"] .home-page .site-name {
-  color: #22312a;
+  color: #f5f4ef;
 }
 
 :root[data-theme="light"] .home-page .site-subtitle {
-  color: #8a6f3c;
+  color: #d2ae72;
 }
 
 :root[data-theme="light"] .section-title {
-  color: #5c6f63;
+  color: #a9c2b4;
 }
 
 :root[data-theme="light"] .search-empty {
-  color: #5c6f63;
+  color: #a9c2b4;
 }
 
 :root[data-theme="light"] .home-topbar .lang-switch button,
 :root[data-theme="light"] .home-topbar .icon-button {
-  color: #3f4f45;
-  border-color: rgba(63, 79, 69, 0.4);
+  color: #22312a;
+  border-color: rgba(34, 49, 42, 0.45);
 }
 
 :root[data-theme="light"] .home-topbar .lang-switch button:hover,
@@ -61,30 +63,31 @@
 @media (prefers-color-scheme: light) {
   :root[data-theme="system"] {
     color-scheme: light;
-    --page-bg: #f7f6f2;
-    --page-bg-top: #eeede7;
+    --page-bg: #d7e6d5;
+    --page-bg-center: #1b4433;
+    --fade-end: 62%;
   }
 
   :root[data-theme="system"] .home-page .site-name {
-    color: #22312a;
+    color: #f5f4ef;
   }
 
   :root[data-theme="system"] .home-page .site-subtitle {
-    color: #8a6f3c;
+    color: #d2ae72;
   }
 
   :root[data-theme="system"] .section-title {
-    color: #5c6f63;
+    color: #a9c2b4;
   }
 
   :root[data-theme="system"] .search-empty {
-    color: #5c6f63;
+    color: #a9c2b4;
   }
 
   :root[data-theme="system"] .home-topbar .lang-switch button,
   :root[data-theme="system"] .home-topbar .icon-button {
-    color: #3f4f45;
-    border-color: rgba(63, 79, 69, 0.4);
+    color: #22312a;
+    border-color: rgba(34, 49, 42, 0.45);
   }
 
   :root[data-theme="system"] .home-topbar .lang-switch button:hover,
@@ -109,10 +112,18 @@ body {
   font-family: "Inter", "Noto Sans Thai", "Amiri", sans-serif;
   color: var(--text-strong);
   background-color: var(--page-bg);
+}
+
+/* พื้นหลังไล่เฉดจากกลางจอ (ติดกับจอ ไม่เลื่อนตามเนื้อหา) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
     radial-gradient(120% 55% at 50% 0%, rgba(210, 174, 114, 0.08) 0%, rgba(210, 174, 114, 0) 60%),
-    linear-gradient(180deg, var(--page-bg-top) 0%, var(--page-bg) 45%);
-  background-repeat: no-repeat;
+    radial-gradient(circle at 50% 40%, var(--page-bg-center) 0%, var(--page-bg) var(--fade-end, 68%));
 }
 
 .signup-card {
@@ -451,13 +462,18 @@ form {
   cursor: wait;
 }
 
+/* ตัวหมุนคือจันทร์เสี้ยว (หมุนรอบตัวเองระหว่างโหลด) */
 .spinner {
-  width: 15px;
-  height: 15px;
-  border: 2px solid rgba(20, 36, 31, 0.35);
-  border-top-color: var(--gold-ink);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  animation: spin 0.9s linear infinite;
+}
+
+.spinner svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 @keyframes spin {
@@ -638,7 +654,8 @@ form {
   .sparkle,
   .logo-glow,
   .logo-rays,
-  .soft-in {
+  .soft-in,
+  .streak-badge svg {
     animation: none;
   }
 
@@ -693,9 +710,38 @@ body.home-body {
 .home-topbar {
   width: 100%;
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
   gap: 10px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* รูปโปรไฟล์มุมขวาบน (กดแล้วไปหน้าข้อมูลผู้ใช้) */
+.avatar-button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.avatar-button:hover {
+  box-shadow: 0 0 0 3px rgba(210, 174, 114, 0.25);
 }
 
 .home-page .lang-switch {
@@ -705,6 +751,52 @@ body.home-body {
 .home-header {
   text-align: center;
   margin-top: 26px;
+}
+
+/* โลโก้เล็กชิดซ้าย เฉพาะตอนอยู่แท็บข้อมูลผู้ใช้ */
+.home-header.compact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+.home-header.compact .logo {
+  margin-bottom: 0;
+}
+
+.home-header.compact .logo svg {
+  width: 38px;
+  height: 38px;
+}
+
+.home-header.compact .logo-glow {
+  width: 76px;
+  height: 76px;
+}
+
+.home-header.compact .logo-rays {
+  width: 96px;
+  height: 96px;
+}
+
+.home-header.compact .header-text {
+  text-align: start;
+}
+
+.home-header.compact .site-name {
+  font-size: 20px;
+  letter-spacing: 0.22em;
+  padding-inline-start: 0.22em;
+}
+
+.home-header.compact .site-subtitle {
+  margin-top: 2px;
+  font-size: 8.5px;
+  letter-spacing: 0.24em;
+  padding-inline-start: 0.24em;
 }
 
 .home-header .logo svg {
@@ -742,16 +834,68 @@ body.home-body {
 }
 
 .section-title {
-  margin: 24px 2px 10px;
+  margin: 26px 2px 10px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.8px;
   color: var(--text-label);
   text-align: start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.tab-panel .section-title:first-child {
-  margin-top: 12px;
+.section-title::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.tab-panel .section-title:first-child,
+.welcome-card + .section-title {
+  margin-top: 14px;
+}
+
+/* จัดวางหน้าหลักสไตล์โมเดิร์นแบบ Bento Grid (ยกเว้นการ์ดต้อนรับที่อยู่เต็มความกว้าง) */
+.duo-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.duo-col {
+  display: grid;
+  align-content: start;
+}
+
+.word-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 820px) {
+  .daily-stack {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .daily-stack .word-card {
+    grid-column: 1 / -1;
+  }
+
+  .rec-stack {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .duo-grid {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .duo-col .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .content-card {
@@ -997,6 +1141,49 @@ button.content-card {
   gap: 14px;
 }
 
+.welcome-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* สถานะ streak: ลูกไฟเปล่า ๆ ไม่มีกรอบ + จำนวนวัน (1-2 วันสีเทา, 3 วันขึ้นไปสีส้ม) */
+.streak-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #7d7d82;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.streak-badge svg {
+  width: 24px;
+  height: 24px;
+  color: #9a9aa0;
+}
+
+.streak-badge.hot {
+  color: #c96a2f;
+}
+
+.streak-badge.hot svg {
+  color: #c96a2f;
+  filter: drop-shadow(0 0 7px rgba(201, 106, 47, 0.55));
+  animation: flame-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes flame-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(0.94);
+  }
+}
+
 .welcome-avatar {
   flex-shrink: 0;
   width: 54px;
@@ -1138,8 +1325,9 @@ button.content-card {
 
 .rec-row {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .rec-info {
@@ -1200,6 +1388,7 @@ button.content-card {
 
 .rec-go {
   flex-shrink: 0;
+  margin-top: 2px;
   display: inline-flex;
   align-items: center;
   background: var(--gold);
@@ -1695,7 +1884,9 @@ button.content-card {
 .lang-ar .resume-button,
 .lang-ar .cat-count,
 .lang-ar .result-tag,
-.lang-ar .result-view {
+.lang-ar .result-view,
+.lang-ar .photo-pick,
+.lang-ar .photo-remove {
   letter-spacing: 0;
 }
 
@@ -1723,6 +1914,25 @@ button.content-card {
     height: 56px;
   }
 
+  .home-header.compact .logo svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .home-header.compact .logo-glow {
+    width: 64px;
+    height: 64px;
+  }
+
+  .home-header.compact .logo-rays {
+    width: 82px;
+    height: 82px;
+  }
+
+  .home-header.compact .site-name {
+    font-size: 17px;
+  }
+
   .home-header .site-name {
     font-size: 30px;
   }
@@ -1741,5 +1951,1680 @@ button.content-card {
 @media (prefers-reduced-motion: reduce) {
   .tab-panel.active {
     animation: none;
+  }
+}
+
+/* ===== หน้าโปรไฟล์สไตล์โซเชียล (ตามภาพอ้างอิง) ===== */
+#panel-profile {
+  position: relative;
+}
+
+.profile-page {
+  background: #fdfdfc;
+  border-radius: 24px;
+  overflow: hidden;
+  color: #1f1f24;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+.profile-cover {
+  position: relative;
+  height: 172px;
+}
+
+.profile-cover.emerald {
+  background: linear-gradient(135deg, #0d2b1f 0%, #1b4433 55%, #2e6b4f 100%);
+}
+
+.profile-cover.gold {
+  background: linear-gradient(135deg, #3a2c14 0%, #8a6f3c 55%, #d2ae72 100%);
+}
+
+.profile-cover.teal {
+  background: linear-gradient(135deg, #0f2e33 0%, #1f5a5e 55%, #3f8f8a 100%);
+}
+
+.profile-cover.violet {
+  background: linear-gradient(135deg, #241a38 0%, #4a3568 55%, #7a5fa8 100%);
+}
+
+.profile-cover.rose {
+  background: linear-gradient(135deg, #3a1f24 0%, #7a4a52 55%, #c98a8a 100%);
+}
+
+.cover-fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 62%;
+  background: linear-gradient(180deg, rgba(253, 253, 252, 0) 0%, rgba(253, 253, 252, 0.82) 72%, #fdfdfc 100%);
+  pointer-events: none;
+}
+
+.cover-actions {
+  position: absolute;
+  top: 14px;
+  inset-inline: 14px;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.glass-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  color: #1f1f24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.glass-btn:active {
+  transform: scale(0.88);
+}
+
+.glass-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.points-p {
+  font-weight: 800;
+  font-size: 15px;
+  color: #0a7cff;
+}
+
+.glass-badge {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #0a7cff;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-change {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-end: 14px;
+  z-index: 2;
+}
+
+.profile-body {
+  position: relative;
+  padding: 0 22px 24px;
+}
+
+.profile-info {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: -30px;
+}
+
+.profile-id {
+  flex: 1;
+  min-width: 0;
+  padding-top: 14px;
+}
+
+.profile-username {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #141419;
+  overflow-wrap: break-word;
+}
+
+.level-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #0a7cff;
+  border: 1px solid rgba(10, 124, 255, 0.4);
+  padding: 2.5px 9px;
+  border-radius: 7px;
+}
+
+.profile-handle {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #8a8a92;
+  overflow-wrap: break-word;
+}
+
+.profile-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile-avatar-big {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  border: 4px solid #fdfdfc;
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 40px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+.profile-avatar-big.gold {
+  background: #14241f;
+  color: #e2c186;
+}
+
+.profile-avatar-big.blue {
+  background: #10233a;
+  color: #7ab6ff;
+}
+
+.profile-avatar-big.green {
+  background: #10241a;
+  color: #8fe2ae;
+}
+
+.profile-avatar-big.rose {
+  background: #2a1620;
+  color: #ff9db8;
+}
+
+.avatar-plus {
+  position: absolute;
+  bottom: 2px;
+  inset-inline-end: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  border: 2.5px solid #fdfdfc;
+  background: #0a7cff;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.avatar-plus:hover {
+  background: #3b93ff;
+}
+
+.avatar-plus:active {
+  transform: scale(0.88);
+}
+
+.avatar-plus svg {
+  width: 13px;
+  height: 13px;
+}
+
+.profile-stats {
+  display: flex;
+  margin-top: 20px;
+  border-top: 1px solid #ececf0;
+  padding-top: 16px;
+}
+
+.stat-box {
+  flex: 1;
+  text-align: center;
+  border-inline-end: 1px solid #ececf0;
+}
+
+.stat-box:last-child {
+  border-inline-end: none;
+}
+
+.stat-num {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  color: #141419;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  letter-spacing: 1.2px;
+  color: #8a8a92;
+}
+
+.profile-bio {
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #3c3c44;
+  white-space: pre-line;
+}
+
+.profile-bio.empty {
+  color: #b3b3ba;
+  font-style: italic;
+}
+
+/* แผงป๊อปอัป (แก้ไขโปรไฟล์ / เลือกปก) */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(8, 17, 14, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.sheet.hidden,
+.dropdown.hidden {
+  display: none;
+}
+
+.sheet-card {
+  width: min(92vw, 400px);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 22px;
+  text-align: start;
+  animation: soft-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.sheet-title {
+  margin: 0 0 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--gold);
+}
+
+.sheet-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--text-label);
+}
+
+.sheet-card input[type="text"],
+.sheet-card textarea {
+  width: 100%;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 14.5px;
+  padding: 11px 13px;
+  margin-bottom: 14px;
+}
+
+.sheet-card textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.sheet-card input:focus,
+.sheet-card textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.color-row {
+  display: flex;
+  gap: 12px;
+  margin: 2px 0 18px;
+}
+
+/* แถวเลือกรูปโปรไฟล์จากเครื่อง: รูปตัวอย่าง + ปุ่มเลือกไฟล์ + ปุ่มลบรูป */
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 2px 0 16px;
+}
+
+.photo-preview {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 28px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+}
+
+.photo-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.photo-pick,
+.photo-remove {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.photo-pick {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+.photo-pick:hover {
+  background: var(--gold-bright);
+}
+
+.photo-remove {
+  background: transparent;
+  color: var(--error-text);
+  border-color: var(--error-border);
+}
+
+.photo-remove:hover {
+  background: rgba(201, 106, 94, 0.12);
+}
+
+.color-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s, border-color 0.2s;
+}
+
+.color-dot.gold {
+  background: linear-gradient(135deg, #e2c186, #8a6f3c);
+}
+
+.color-dot.blue {
+  background: linear-gradient(135deg, #7ab6ff, #0a7cff);
+}
+
+.color-dot.green {
+  background: linear-gradient(135deg, #8fe2ae, #3fae6a);
+}
+
+.color-dot.rose {
+  background: linear-gradient(135deg, #ff9db8, #e06a8a);
+}
+
+.color-dot.selected {
+  border-color: var(--gold);
+  transform: scale(1.14);
+}
+
+.cover-options {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+
+.cover-option {
+  height: 64px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s, border-color 0.2s;
+}
+
+.cover-option.emerald {
+  background: linear-gradient(135deg, #0d2b1f 0%, #1b4433 55%, #2e6b4f 100%);
+}
+
+.cover-option.gold {
+  background: linear-gradient(135deg, #3a2c14 0%, #8a6f3c 55%, #d2ae72 100%);
+}
+
+.cover-option.teal {
+  background: linear-gradient(135deg, #0f2e33 0%, #1f5a5e 55%, #3f8f8a 100%);
+}
+
+.cover-option.violet {
+  background: linear-gradient(135deg, #241a38 0%, #4a3568 55%, #7a5fa8 100%);
+}
+
+.cover-option.rose {
+  background: linear-gradient(135deg, #3a1f24 0%, #7a4a52 55%, #c98a8a 100%);
+}
+
+.cover-option.selected {
+  border-color: var(--gold);
+  transform: scale(1.05);
+}
+
+.sheet-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.sheet-cancel,
+.sheet-save {
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.sheet-cancel {
+  background: transparent;
+  border: 1px solid var(--card-border);
+  color: var(--text-muted);
+}
+
+.sheet-save {
+  background: #0a7cff;
+  border: none;
+  color: #fff;
+}
+
+.sheet-save:hover {
+  background: #3b93ff;
+}
+
+.sheet-save:active {
+  transform: scale(0.95);
+}
+
+/* ดรอปดาวน์การแจ้งเตือน + เมนู */
+.dropdown {
+  position: absolute;
+  top: 56px;
+  inset-inline-end: 0;
+  width: min(320px, 100%);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 8px;
+  z-index: 50;
+  animation: soft-in 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.notif-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 13px;
+  color: var(--text-strong);
+}
+
+.notif-row:last-child {
+  border-bottom: none;
+}
+
+.notif-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(10, 124, 255, 0.16);
+  color: #3b93ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.notif-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.notif-empty {
+  margin: 0;
+  padding: 18px 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* ปุ่มติดตาม / ถูกใจ ในรายการสมาชิก */
+.member-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.member-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-label);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 6px 13px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.member-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.member-btn:active {
+  transform: scale(0.93);
+}
+
+.member-btn.following {
+  background: #0a7cff;
+  border-color: #0a7cff;
+  color: #fff;
+}
+
+.member-btn.liked {
+  background: #e06a8a;
+  border-color: #e06a8a;
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .profile-cover {
+    height: 150px;
+  }
+
+  .cover-actions {
+    gap: 6px;
+  }
+
+  .glass-btn {
+    width: 35px;
+    height: 35px;
+  }
+
+  .profile-avatar-big {
+    width: 76px;
+    height: 76px;
+    font-size: 35px;
+  }
+
+  .stat-num {
+    font-size: 19px;
+  }
+}
+
+/* ===== สีหลักของเว็บ (Accent) ตามที่ผู้ใช้เลือกในหน้าตั้งค่า ===== */
+:root[data-accent="blue"] {
+  --gold: #2f8fe6;
+  --gold-bright: #6ab2ff;
+  --gold-deep: #1d6fd8;
+}
+
+:root[data-accent="green"] {
+  --gold: #3fae6a;
+  --gold-bright: #6fd598;
+  --gold-deep: #2a8a50;
+}
+
+:root[data-accent="rose"] {
+  --gold: #e06a8a;
+  --gold-bright: #ff9db8;
+  --gold-deep: #c24d6c;
+}
+
+/* ขนาดตัวอักษรตามที่ผู้ใช้เลือก */
+:root[data-font="small"] body {
+  zoom: 0.95;
+}
+
+:root[data-font="large"] body {
+  zoom: 1.12;
+}
+
+/* ===== เมนูผู้ใช้ (User Menu) ===== */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: start;
+  background: transparent;
+  border: none;
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu-item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-label);
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+
+.menu-item:hover {
+  background: rgba(210, 174, 114, 0.14);
+  color: var(--gold);
+}
+
+.menu-item:hover svg {
+  color: var(--gold);
+}
+
+.menu-item.danger {
+  color: var(--error-text);
+}
+
+.menu-item.danger svg {
+  color: var(--error-text);
+}
+
+.menu-item.danger:hover {
+  background: rgba(201, 106, 94, 0.14);
+  color: var(--error-border);
+}
+
+.user-menu-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 42px 10px 14px;
+}
+
+.user-menu-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 21px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.user-menu-id {
+  min-width: 0;
+}
+
+.user-menu-name {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+  overflow-wrap: break-word;
+}
+
+.user-menu-handle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--gold);
+}
+
+.user-menu-email {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  overflow-wrap: break-word;
+}
+
+.user-menu-status {
+  margin: 5px 0 0;
+  font-size: 11px;
+  color: var(--text-label);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3fae6a;
+  box-shadow: 0 0 6px rgba(63, 174, 106, 0.8);
+}
+
+.user-menu-divider {
+  height: 1px;
+  background: var(--card-border);
+  margin: 4px 8px;
+}
+
+/* เมนูผู้ใช้รายการเยอะ: จำกัดความสูงแล้วเลื่อนดูได้ */
+.user-menu {
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+}
+
+/* ปุ่มปิดเมนู (X มุมขวาบน) */
+.menu-close {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-label);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu-close:hover {
+  background: rgba(210, 174, 114, 0.14);
+  color: var(--gold);
+}
+
+.menu-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* รายการเมนูที่ตรงกับหน้า/หมวดที่ใช้งานอยู่ */
+.menu-item.active {
+  color: var(--gold);
+  background: rgba(210, 174, 114, 0.12);
+}
+
+.menu-item.active svg {
+  color: var(--gold);
+}
+
+/* ===== หน้าตั้งค่าผู้ใช้ (User Settings) ===== */
+.settings-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.settings-back {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-label);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.settings-back:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.settings-back svg {
+  width: 17px;
+  height: 17px;
+}
+
+.settings-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.settings-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.settings-user-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 27px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.settings-user-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-strong);
+  overflow-wrap: break-word;
+}
+
+.settings-user-handle {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--gold);
+}
+
+.settings-user-email {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow-wrap: break-word;
+}
+
+.settings-nav {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.settings-chip {
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-label);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.settings-chip:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.settings-chip.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+
+.settings-section {
+  display: none;
+}
+
+.settings-section.active {
+  display: grid;
+  gap: 12px;
+  animation: soft-in 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.settings-label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--text-label);
+}
+
+.settings-label:first-child {
+  margin-top: 0;
+}
+
+.settings-input {
+  width: 100%;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 14.5px;
+  padding: 11px 13px;
+  transition: border-color 0.2s;
+}
+
+.settings-input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+textarea.settings-input {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.username-wrap {
+  position: relative;
+}
+
+.at-sign {
+  position: absolute;
+  inset-inline-start: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.username-wrap .settings-input {
+  padding-inline-start: 32px;
+}
+
+.settings-static {
+  margin: 0;
+  background: var(--card-bg-deep);
+  border: 1px dashed var(--card-border);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 14px;
+  color: var(--text-soft);
+  overflow-wrap: break-word;
+}
+
+.settings-save {
+  margin-top: 16px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  border: none;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.settings-save:hover {
+  background: var(--gold-bright);
+}
+
+.settings-save:active {
+  transform: translateY(1px);
+}
+
+.settings-save:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.settings-save.ghost {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.settings-save.ghost:hover {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+.settings-save.danger {
+  background: var(--error-border);
+  color: #fff;
+}
+
+.settings-save.danger:hover {
+  background: #b55a4e;
+}
+
+.settings-msg {
+  margin: 10px 0 0;
+  min-height: 18px;
+  font-size: 12.5px;
+  color: var(--gold);
+}
+
+.settings-msg.error {
+  color: var(--error-text);
+}
+
+.settings-card-title {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: var(--gold);
+}
+
+.settings-card-title.danger {
+  color: var(--error-text);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 13.5px;
+  color: var(--text-strong);
+}
+
+.settings-row:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.settings-value {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: end;
+}
+
+.cover-preview {
+  width: 96px;
+  height: 56px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0d2b1f 0%, #1b4433 55%, #2e6b4f 100%);
+  border: 1px solid var(--card-border);
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* แถบวัดความแข็งแรงของรหัสผ่าน */
+.strength {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.strength span {
+  height: 4px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--card-border);
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.strength.weak span.on {
+  background: var(--error-border);
+  border-color: var(--error-border);
+}
+
+.strength.fair span.on {
+  background: #d2ae72;
+  border-color: #d2ae72;
+}
+
+.strength.good span.on {
+  background: #3fae6a;
+  border-color: #3fae6a;
+}
+
+.strength.strong span.on {
+  background: #2e6b4f;
+  border-color: #2e6b4f;
+}
+
+.strength-label {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: var(--text-label);
+}
+
+/* รายการอุปกรณ์ / ประวัติการเข้าสู่ระบบ */
+.device-list {
+  display: grid;
+}
+
+.device-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.device-row:last-child {
+  border-bottom: none;
+}
+
+.device-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.device-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.device-time {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.device-badge {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--gold);
+  border: 1px solid rgba(210, 174, 114, 0.5);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.device-empty {
+  margin: 0;
+  padding: 12px 0 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.soon-badge {
+  flex-shrink: 0;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--text-label);
+  border: 1px dashed var(--card-border);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.content-card.dim .settings-row {
+  color: var(--text-muted);
+}
+
+/* สวิตช์เปิด/ปิด (Toggle Switch) */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--card-border);
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-label);
+  transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1), background 0.25s;
+}
+
+.switch input:checked + .switch-track {
+  background: rgba(210, 174, 114, 0.25);
+  border-color: var(--gold);
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(20px);
+  background: var(--gold);
+}
+
+[dir="rtl"] .switch input:checked + .switch-track::after {
+  transform: translateX(-20px);
+}
+
+.switch input:focus-visible + .switch-track {
+  box-shadow: 0 0 0 3px rgba(210, 174, 114, 0.2);
+}
+
+/* หน้าตา: ธีม / สี / ขนาดอักษร */
+.theme-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.theme-card {
+  border: 1px solid var(--card-border);
+  background: var(--card-bg-deep);
+  border-radius: 12px;
+  padding: 12px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text-soft);
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.theme-card:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.theme-card.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(210, 174, 114, 0.15);
+}
+
+.theme-swatch {
+  width: 100%;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.theme-swatch.light {
+  background: linear-gradient(135deg, #f5f4ef, #d7e6d5);
+}
+
+.theme-swatch.dark {
+  background: linear-gradient(135deg, #070f0c, #163a2e);
+}
+
+.theme-swatch.system {
+  background: linear-gradient(90deg, #f5f4ef 50%, #070f0c 50%);
+}
+
+.accent-row {
+  display: flex;
+  gap: 14px;
+}
+
+.accent-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s, border-color 0.2s;
+}
+
+.accent-dot.gold {
+  background: linear-gradient(135deg, #e2c186, #8a6f3c);
+}
+
+.accent-dot.blue {
+  background: linear-gradient(135deg, #6ab2ff, #1d6fd8);
+}
+
+.accent-dot.green {
+  background: linear-gradient(135deg, #6fd598, #2a8a50);
+}
+
+.accent-dot.rose {
+  background: linear-gradient(135deg, #ff9db8, #c24d6c);
+}
+
+.accent-dot.active {
+  border-color: var(--text-strong);
+  transform: scale(1.14);
+}
+
+.font-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.font-btn {
+  border: 1px solid var(--card-border);
+  background: var(--card-bg-deep);
+  border-radius: 10px;
+  padding: 10px 6px;
+  font-family: inherit;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.font-btn:nth-child(1) {
+  font-size: 11px;
+}
+
+.font-btn:nth-child(2) {
+  font-size: 13px;
+}
+
+.font-btn:nth-child(3) {
+  font-size: 15px;
+}
+
+.font-btn:hover,
+.font-btn.active {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ภาษา */
+.lang-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.lang-card {
+  border: 1px solid var(--card-border);
+  background: var(--card-bg-deep);
+  border-radius: 12px;
+  padding: 14px 8px;
+  font-family: inherit;
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  transition: border-color 0.2s;
+}
+
+.lang-card:hover,
+.lang-card.active {
+  border-color: var(--gold);
+}
+
+.lang-native {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.lang-card.active .lang-native {
+  color: var(--gold);
+}
+
+.lang-sub {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+/* หัวข้อช่วยเหลือแบบย่อ-ขยาย */
+.help-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--card-border);
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  padding: 13px 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.help-toggle:last-of-type {
+  border-bottom: none;
+}
+
+.help-toggle:hover {
+  color: var(--gold);
+}
+
+.help-toggle svg {
+  width: 15px;
+  height: 15px;
+  color: var(--text-label);
+  transition: transform 0.3s;
+}
+
+.help-toggle.open svg {
+  transform: rotate(180deg);
+}
+
+.help-body {
+  display: none;
+  margin: 0;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  white-space: pre-line;
+}
+
+.help-body.open {
+  display: block;
+  animation: soft-in 0.35s ease both;
+}
+
+.help-body:last-child {
+  border-bottom: none;
+}
+
+.help-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.help-link:hover {
+  color: var(--gold);
+}
+
+.help-link:last-of-type {
+  border-bottom: none;
+}
+
+.version-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--card-border);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.version-row span:last-child {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* โซนอันตราย (ลบบัญชี) */
+.danger-card {
+  border-color: rgba(201, 106, 94, 0.4);
+}
+
+.danger-desc {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--error-text);
+}
+
+/* ข้อความแจ้งเตือนลอย (toast) */
+#app-toast {
+  position: fixed;
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  margin: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 20px;
+  z-index: 80;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+#app-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.lang-ar .settings-chip,
+.lang-ar .settings-card-title,
+.lang-ar .settings-label,
+.lang-ar .settings-save,
+.lang-ar .device-badge,
+.lang-ar .soon-badge,
+.lang-ar .help-toggle {
+  letter-spacing: 0;
+}
+
+@media (max-width: 480px) {
+  .theme-row,
+  .lang-row {
+    gap: 8px;
+  }
+
+  .cover-preview {
+    width: 84px;
+    height: 50px;
+  }
+
+  .settings-user-avatar {
+    width: 50px;
+    height: 50px;
+    font-size: 23px;
+  }
+}
+
+/* บนมือถือ: เมนูผู้ใช้กลายเป็นแผง Bottom Sheet เลื่อนขึ้นจากด้านล่าง */
+@media (max-width: 480px) {
+  .user-menu {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    inset-inline: 0;
+    width: 100%;
+    max-height: 86vh;
+    border-radius: 24px 24px 0 0;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    animation: sheet-up 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .user-menu::before {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--card-border);
+    margin: 8px auto 2px;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
   }
 }

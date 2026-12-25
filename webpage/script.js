@@ -281,6 +281,10 @@ document.querySelectorAll(".eye-button").forEach((button) => {
   });
 });
 
+// ตัวหมุนรูปจันทร์เสี้ยว ใช้ในปุ่มตอนกำลังโหลด
+const moonSpinner =
+  '<span class="spinner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" fill="currentColor"/></svg></span>';
+
 signupForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const t = translations[currentLang];
@@ -323,7 +327,7 @@ signupForm.addEventListener("submit", async (event) => {
   if (!valid) return;
 
   createButton.disabled = true;
-  createButton.innerHTML = '<span class="spinner"></span>' + t.creating;
+  createButton.innerHTML = moonSpinner + t.creating;
 
   try {
     const response = await fetch("/api/signup", {
@@ -371,7 +375,7 @@ loginForm.addEventListener("submit", async (event) => {
   if (!valid) return;
 
   signinButton.disabled = true;
-  signinButton.innerHTML = '<span class="spinner"></span>' + t.signinLoading;
+  signinButton.innerHTML = moonSpinner + t.signinLoading;
 
   try {
     const response = await fetch("/api/login", {

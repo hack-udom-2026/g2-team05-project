@@ -4,53 +4,129 @@ import { httpServerHandler } from "cloudflare:node";
 import { env } from "cloudflare:workers";
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: "512kb" }));
 
-app.get("/api/items", async (req, res) => {
-  await ready();
+const COVER_PRESETS = ["emerald", "gold", "teal", "violet", "rose"];
+const AVATAR_COLORS = ["gold", "blue", "green", "rose"];
+const ACCENTS = ["gold", "blue", "green", "rose"];
+const THEMES = ["system", "light", "dark"];
+const FONTS = ["small", "normal", "large"];
+const LANGS = ["en", "th", "ar"];
 
-  const token = readToken(req);
-  const session = token
-    ? await env.DB.prepare("SELECT user_id FROM sessions WHERE token = ?").bind(token).first()
-    : null;
+// ค่าตั้งค่าเริ่มต้นของผู้ใช้ (แจ้งเตือน / หน้าตา / ภาษา / ความเป็นส่วนตัว)
+const DEFAULT_SETTINGS = {
+  notify_web: true,
+  notify_email: false,
+  notify_news: true,
+  notify_events: true,
+  notify_account: true,
+  theme: "system",
+  accent: "gold",
+  font: "normal",
+  lang: null,
+  privacy_show_email: true,
+  privacy_data: true,
+};
 
-  if (!session) {
-    return res.status(401).json({ error: "no_session" });
+// รับเฉพาะคีย์ที่รู้จักและค่าที่ถูกชนิดเท่านั้น (กันการแก้ไขโดยไม่ได้รับอนุญาต)
+function cleanSettings(input) {
+  const raw = input && typeof input === "object" && !Array.isArray(input) ? input : {};
+  const out = {};
+  for (const key of ["notify_web", "notify_email", "notify_news", "notify_events", "notify_account", "privacy_show_email", "privacy_data"]) {
+    if (typeof raw[key] === "boolean") out[key] = raw[key];
   }
+  if (THEMES.includes(raw.theme)) out.theme = raw.theme;
+  if (ACCENTS.includes(raw.accent)) out.accent = raw.accent;
+  if (FONTS.includes(raw.font)) out.font = raw.font;
+  if (LANGS.includes(raw.lang)) out.lang = raw.lang;
+  return out;
+}
 
-  const items = await env.DB.prepare("SELECT id, fullname, email, created_at FROM users ORDER BY id").all();
-  res.json(items.results);
-});
+function mergeSettings(raw) {
+  let parsed = {};
+  try {
+    parsed = JSON.parse(raw || "{}");
+  } catch {}
+  return { ...DEFAULT_SETTINGS, ...cleanSettings(parsed) };
+}
 
-// ระบบสมาชิก: สมัคร / เข้าสู่ระบบ / ออกจากระบบ (เก็บรหัสผ่านเป็น hash เท่านั้น ไม่เก็บรหัสจริง)
+function userAgent(req) {
+  return String(req.headers["user-agent"] || "").slice(0, 300);
+}
 
-const PBKDF2_ITERATIONS = 100000;
+async function recordLogin(userId, ua) {
+  await env.DB.prepare("INSERT INTO login_events (user_id, user_agent) VALUES (?, ?)").bind(userId, ua).run();
+}
 
 let tablesReady = null;
 
 function ready() {
   if (!tablesReady) {
-    tablesReady = Promise.all([
-      env.DB.prepare(
+    tablesReady = (async () => {
+      await env.DB.prepare(
         `CREATE TABLE IF NOT EXISTS users (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           email TEXT NOT NULL UNIQUE,
           fullname TEXT NOT NULL,
           password_hash TEXT NOT NULL,
+          bio TEXT,
+          username TEXT,
+          cover TEXT,
+          avatar_color TEXT,
+          avatar_url TEXT,
+          cover_url TEXT,
+          settings TEXT,
+          status TEXT NOT NULL DEFAULT 'active',
+          points INTEGER NOT NULL DEFAULT 0,
+          last_point_day TEXT,
           created_at TEXT NOT NULL DEFAULT (datetime('now'))
         )`
-      ).run(),
-      env.DB.prepare(
+      ).run();
+      await env.DB.prepare(
         `CREATE TABLE IF NOT EXISTS sessions (
           token TEXT PRIMARY KEY,
           user_id INTEGER NOT NULL,
+          user_agent TEXT,
           created_at TEXT NOT NULL DEFAULT (datetime('now'))
         )`
-      ).run(),
-    ]);
+      ).run();
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS login_events (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          user_id INTEGER NOT NULL,
+          user_agent TEXT,
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS follows (
+          follower_id INTEGER NOT NULL,
+          followee_id INTEGER NOT NULL,
+          created_at TEXT NOT NULL DEFAULT (datetime('now')),
+          PRIMARY KEY (follower_id, followee_id)
+        )`
+      ).run();
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS likes (
+          user_id INTEGER NOT NULL,
+          target_id INTEGER NOT NULL,
+          created_at TEXT NOT NULL DEFAULT (datetime('now')),
+          PRIMARY KEY (user_id, target_id)
+        )`
+      ).run();
+      // ฐานข้อมูลเดิมที่สร้างไว้ก่อนหน้า: เติมคอลัมน์ใหม่ให้ (ถ้ามีอยู่แล้วจะข้ามไปเอง)
+      for (const column of ["bio TEXT", "username TEXT", "cover TEXT", "avatar_color TEXT", "avatar_url TEXT", "cover_url TEXT", "settings TEXT", "points INTEGER NOT NULL DEFAULT 0", "last_point_day TEXT"]) {
+        await env.DB.prepare(`ALTER TABLE users ADD COLUMN ${column}`).run().catch(() => {});
+      }
+      await env.DB.prepare(`ALTER TABLE sessions ADD COLUMN user_agent TEXT`).run().catch(() => {});
+      // สถานะบัญชีมี default อยู่แล้วในตารางใหม่ แต่ตารางเดิมต้องเติมแบบระบุค่า
+      await env.DB.prepare(`ALTER TABLE users ADD COLUMN status TEXT NOT NULL DEFAULT 'active'`).run().catch(() => {});
+    })();
   }
   return tablesReady;
 }
+
+const PBKDF2_ITERATIONS = 100000;
 
 function toHex(buffer) {
   return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -80,12 +156,48 @@ function readToken(req) {
   return auth.startsWith("Bearer ") ? auth.slice(7) : "";
 }
 
+async function readSession(req) {
+  await ready();
+  const token = readToken(req);
+  return token
+    ? env.DB.prepare("SELECT user_id FROM sessions WHERE token = ?").bind(token).first()
+    : null;
+}
+
+function requireSession(res) {
+  res.status(401).json({ error: "no_session" });
+}
+
+// รายชื่อสมาชิก (พร้อมสถานะติดตาม/ถูกใจของผู้ใช้ปัจจุบัน)
+app.get("/api/items", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+
+  const items = await env.DB.prepare(
+    `SELECT u.id, u.fullname, u.email, u.username, u.settings, u.created_at, u.points,
+      EXISTS(SELECT 1 FROM follows f WHERE f.follower_id = ? AND f.followee_id = u.id) AS followed,
+      EXISTS(SELECT 1 FROM likes l WHERE l.user_id = ? AND l.target_id = u.id) AS liked
+     FROM users u ORDER BY u.id`
+  ).bind(session.user_id, session.user_id).all();
+  // ผู้ใช้ที่ปิด "แสดงอีเมล" ไว้ → ไม่ส่งอีเมลออกไปให้คนอื่นเห็น
+  const rows = items.results.map((row) => {
+    const settings = mergeSettings(row.settings);
+    delete row.settings;
+    if (!settings.privacy_show_email) row.email = "";
+    return row;
+  });
+  res.json(rows);
+});
+
+// ระบบสมาชิก: สมัคร / เข้าสู่ระบบ / ออกจากระบบ (เก็บรหัสผ่านเป็น hash เท่านั้น ไม่เก็บรหัสจริง)
+
 app.post("/api/signup", async (req, res) => {
   await ready();
 
   const fullname = (req.body?.fullname || "").trim();
   const email = (req.body?.email || "").trim().toLowerCase();
   const password = req.body?.password || "";
+  const ua = userAgent(req);
 
   if (fullname === "" || !email.includes("@") || password.length < 8) {
     return res.status(400).json({ error: "invalid_input" });
@@ -101,7 +213,7 @@ app.post("/api/signup", async (req, res) => {
   let user;
   try {
     user = await env.DB.prepare(
-      "INSERT INTO users (email, fullname, password_hash) VALUES (?, ?, ?) RETURNING id, email, fullname, created_at"
+      "INSERT INTO users (email, fullname, password_hash, points) VALUES (?, ?, ?, 50) RETURNING id, email, fullname, points, created_at"
     ).bind(email, fullname, passwordHash).first();
   } catch (err) {
     if (String(err).includes("UNIQUE")) {
@@ -111,7 +223,8 @@ app.post("/api/signup", async (req, res) => {
   }
 
   const token = randomToken();
-  await env.DB.prepare("INSERT INTO sessions (token, user_id) VALUES (?, ?)").bind(token, user.id).run();
+  await env.DB.prepare("INSERT INTO sessions (token, user_id, user_agent) VALUES (?, ?, ?)").bind(token, user.id, ua).run();
+  await recordLogin(user.id, ua);
 
   res.status(201).json({ user, token });
 });
@@ -121,6 +234,7 @@ app.post("/api/login", async (req, res) => {
 
   const email = (req.body?.email || "").trim().toLowerCase();
   const password = req.body?.password || "";
+  const ua = userAgent(req);
 
   const user = await env.DB.prepare(
     "SELECT id, email, fullname, created_at, password_hash FROM users WHERE email = ?"
@@ -131,7 +245,8 @@ app.post("/api/login", async (req, res) => {
   }
 
   const token = randomToken();
-  await env.DB.prepare("INSERT INTO sessions (token, user_id) VALUES (?, ?)").bind(token, user.id).run();
+  await env.DB.prepare("INSERT INTO sessions (token, user_id, user_agent) VALUES (?, ?, ?)").bind(token, user.id, ua).run();
+  await recordLogin(user.id, ua);
 
   res.json({ user: { id: user.id, email: user.email, fullname: user.fullname, created_at: user.created_at }, token });
 });
@@ -146,20 +261,319 @@ app.post("/api/logout", async (req, res) => {
   res.status(204).end();
 });
 
+// ข้อมูลผู้ใช้ที่ล็อกอินอยู่ + แต้มรายวัน (+10 แต้ม วันละครั้ง)
 app.get("/api/me", async (req, res) => {
-  await ready();
-
-  const token = readToken(req);
-  const user = token
+  const session = await readSession(req);
+  const user = session
     ? await env.DB.prepare(
-        "SELECT u.id, u.email, u.fullname, u.created_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
-      ).bind(token).first()
+        `SELECT u.id, u.email, u.fullname, u.username, u.created_at, u.bio, u.cover, u.cover_url, u.avatar_color, u.avatar_url, u.settings, u.status, u.points, u.last_point_day
+         FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?`
+      ).bind(readToken(req)).first()
     : null;
 
-  if (!user) {
-    return res.status(401).json({ error: "no_session" });
+  if (!user) return requireSession(res);
+
+  const today = new Date().toISOString().slice(0, 10);
+  if (user.last_point_day !== today) {
+    await env.DB.prepare("UPDATE users SET points = points + 10, last_point_day = ? WHERE id = ?").bind(today, user.id).run();
+    user.points = (user.points || 0) + 10;
   }
+  delete user.last_point_day;
+  user.settings = mergeSettings(user.settings);
+
   res.json({ user });
+});
+
+// แก้ไขโปรไฟล์: ชื่อ / แนะนำตัว / ภาพปก / สีรูปโปรไฟล์ (ไม่ส่งค่าใดก็คงค่าเดิมไว้)
+app.put("/api/profile", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+
+  const fullname = req.body?.fullname !== undefined ? String(req.body.fullname).trim().slice(0, 60) : null;
+  const bio = req.body?.bio !== undefined ? String(req.body.bio).trim().slice(0, 200) : null;
+  const cover = req.body?.cover !== undefined ? String(req.body.cover) : null;
+  const avatarColor = req.body?.avatar_color !== undefined ? String(req.body.avatar_color) : null;
+  const avatarUrl = req.body?.avatar_url !== undefined ? String(req.body.avatar_url) : null;
+  const coverUrl = req.body?.cover_url !== undefined ? String(req.body.cover_url) : null;
+  let username = null;
+  if (req.body?.username !== undefined) {
+    username = String(req.body.username).trim().toLowerCase();
+    if (username === "") username = null;
+    else if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+      return res.status(400).json({ error: "invalid_username" });
+    }
+  }
+
+  if (fullname === "" ) {
+    return res.status(400).json({ error: "invalid_input" });
+  }
+  if (cover && !COVER_PRESETS.includes(cover)) {
+    return res.status(400).json({ error: "invalid_cover" });
+  }
+  if (avatarColor && !AVATAR_COLORS.includes(avatarColor)) {
+    return res.status(400).json({ error: "invalid_color" });
+  }
+  if (avatarUrl && !avatarUrl.startsWith("data:image/")) {
+    return res.status(400).json({ error: "invalid_photo" });
+  }
+  if (avatarUrl.length > 400000) {
+    return res.status(400).json({ error: "photo_too_big" });
+  }
+  if (coverUrl && !coverUrl.startsWith("data:image/")) {
+    return res.status(400).json({ error: "invalid_photo" });
+  }
+  if (coverUrl.length > 400000) {
+    return res.status(400).json({ error: "photo_too_big" });
+  }
+  if (username) {
+    const taken = await env.DB.prepare("SELECT id FROM users WHERE username = ? AND id != ?").bind(username, session.user_id).first();
+    if (taken) {
+      return res.status(409).json({ error: "username_taken" });
+    }
+  }
+
+  const user = await env.DB.prepare(
+    `UPDATE users SET fullname = COALESCE(?, fullname), bio = COALESCE(?, bio), cover = COALESCE(?, cover), avatar_color = COALESCE(?, avatar_color), avatar_url = COALESCE(?, avatar_url), cover_url = COALESCE(?, cover_url), username = COALESCE(?, username)
+     WHERE id = ? RETURNING id, email, fullname, username, bio, cover, cover_url, avatar_color, avatar_url, settings, status, points, created_at`
+  ).bind(fullname, bio, cover, avatarColor, avatarUrl, coverUrl, username, session.user_id).first();
+  user.settings = mergeSettings(user.settings);
+
+  res.json({ user });
+});
+
+// สถิติของผู้ใช้: ติดตามอยู่ / ผู้ติดตาม / ถูกใจ / แต้มสะสม
+app.get("/api/stats", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+  const id = session.user_id;
+
+  const following = await env.DB.prepare("SELECT COUNT(*) AS c FROM follows WHERE follower_id = ?").bind(id).first();
+  const followers = await env.DB.prepare("SELECT COUNT(*) AS c FROM follows WHERE followee_id = ?").bind(id).first();
+  const likes = await env.DB.prepare("SELECT COUNT(*) AS c FROM likes WHERE target_id = ?").bind(id).first();
+  const me = await env.DB.prepare("SELECT points FROM users WHERE id = ?").bind(id).first();
+
+  res.json({
+    following: following.c,
+    followers: followers.c,
+    likes: likes.c,
+    points: me ? me.points : 0,
+  });
+});
+
+// ติดตาม / ถูกใจ สมาชิกคนอื่น
+async function socialTarget(req, res) {
+  const session = await readSession(req);
+  if (!session) {
+    requireSession(res);
+    return null;
+  }
+  const targetId = Number(req.params.id);
+  if (!Number.isInteger(targetId) || targetId === session.user_id) {
+    res.status(400).json({ error: "invalid_target" });
+    return null;
+  }
+  const target = await env.DB.prepare("SELECT id FROM users WHERE id = ?").bind(targetId).first();
+  if (!target) {
+    res.status(404).json({ error: "not_found" });
+    return null;
+  }
+  return { me: session.user_id, target: targetId };
+}
+
+app.post("/api/follow/:id", async (req, res) => {
+  const pair = await socialTarget(req, res);
+  if (!pair) return;
+  await env.DB.prepare("INSERT INTO follows (follower_id, followee_id) VALUES (?, ?)").bind(pair.me, pair.target).run().catch(() => {});
+  res.status(201).json({ ok: true });
+});
+
+app.delete("/api/follow/:id", async (req, res) => {
+  const pair = await socialTarget(req, res);
+  if (!pair) return;
+  await env.DB.prepare("DELETE FROM follows WHERE follower_id = ? AND followee_id = ?").bind(pair.me, pair.target).run();
+  res.json({ ok: true });
+});
+
+app.post("/api/like/:id", async (req, res) => {
+  const pair = await socialTarget(req, res);
+  if (!pair) return;
+  await env.DB.prepare("INSERT INTO likes (user_id, target_id) VALUES (?, ?)").bind(pair.me, pair.target).run().catch(() => {});
+  res.status(201).json({ ok: true });
+});
+
+app.delete("/api/like/:id", async (req, res) => {
+  const pair = await socialTarget(req, res);
+  if (!pair) return;
+  await env.DB.prepare("DELETE FROM likes WHERE user_id = ? AND target_id = ?").bind(pair.me, pair.target).run();
+  res.json({ ok: true });
+});
+
+// การแจ้งเตือน: ใครติดตาม/ถูกใจเราล่าสุด
+app.get("/api/notifications", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+  const id = session.user_id;
+
+  const events = await env.DB.prepare(
+    `SELECT name, type, at FROM (
+       SELECT u.fullname AS name, 'follow' AS type, f.created_at AS at FROM follows f JOIN users u ON u.id = f.follower_id WHERE f.followee_id = ?
+       UNION ALL
+       SELECT u.fullname AS name, 'like' AS type, l.created_at AS at FROM likes l JOIN users u ON u.id = l.user_id WHERE l.target_id = ?
+     ) ORDER BY at DESC LIMIT 8`
+  ).bind(id, id).all();
+
+  res.json({ events: events.results, count: events.results.length });
+});
+
+// ===== ระบบตั้งค่าผู้ใช้ (User Settings) =====
+
+// บันทึกการตั้งค่า (แจ้งเตือน / หน้าตา / ภาษา / ความเป็นส่วนตัว) — ส่งมาเฉพาะคีย์ที่จะแก้ก็ได้
+app.put("/api/settings", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+
+  const current = await env.DB.prepare("SELECT settings FROM users WHERE id = ?").bind(session.user_id).first();
+  const merged = { ...mergeSettings(current?.settings), ...cleanSettings(req.body) };
+  await env.DB.prepare("UPDATE users SET settings = ? WHERE id = ?").bind(JSON.stringify(merged), session.user_id).run();
+
+  res.json({ settings: merged });
+});
+
+// เปลี่ยนรหัสผ่าน: ต้องยืนยันรหัสเดิม + รหัสใหม่ต้องแข็งแรงพอ (มีตัวอักษรและตัวเลข ยาว 8 ขึ้นไป)
+app.put("/api/password", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+
+  const currentPassword = String(req.body?.current_password || "");
+  const newPassword = String(req.body?.new_password || "");
+
+  const row = await env.DB.prepare("SELECT password_hash FROM users WHERE id = ?").bind(session.user_id).first();
+  if (!row || !(await verifyPassword(currentPassword, row.password_hash))) {
+    return res.status(401).json({ error: "wrong_password" });
+  }
+  if (newPassword.length < 8 || !/[a-zA-Z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
+    return res.status(400).json({ error: "weak_password" });
+  }
+
+  const passwordHash = await hashPassword(newPassword);
+  await env.DB.prepare("UPDATE users SET password_hash = ? WHERE id = ?").bind(passwordHash, session.user_id).run();
+  // ตัดเซสชันอื่นทิ้ง เหลือเฉพาะเครื่องที่เพิ่งเปลี่ยนรหัสผ่าน
+  await env.DB.prepare("DELETE FROM sessions WHERE user_id = ? AND token != ?").bind(session.user_id, readToken(req)).run();
+
+  res.json({ ok: true });
+});
+
+// อุปกรณ์ที่เข้าสู่ระบบอยู่ (ส่งแค่ข้อมูล ไม่ส่ง token)
+app.get("/api/sessions", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+
+  const rows = await env.DB.prepare(
+    "SELECT rowid AS id, user_agent, created_at, token = ? AS current FROM sessions WHERE user_id = ? ORDER BY created_at DESC"
+  ).bind(readToken(req), session.user_id).all();
+
+  res.json({ devices: rows.results });
+});
+
+// ออกจากระบบทุกอุปกรณ์ (ยกเว้นเครื่องที่กดอยู่)
+app.delete("/api/sessions", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+
+  await env.DB.prepare("DELETE FROM sessions WHERE user_id = ? AND token != ?").bind(session.user_id, readToken(req)).run();
+  res.json({ ok: true });
+});
+
+// ประวัติการเข้าสู่ระบบล่าสุด
+app.get("/api/logins", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+
+  const rows = await env.DB.prepare(
+    "SELECT user_agent, created_at FROM login_events WHERE user_id = ? ORDER BY id DESC LIMIT 10"
+  ).bind(session.user_id).all();
+
+  res.json({ events: rows.results });
+});
+
+// เปลี่ยนอีเมล: ต้องยืนยันรหัสผ่านก่อน
+app.put("/api/account/email", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+
+  const email = String(req.body?.email || "").trim().toLowerCase();
+  const password = String(req.body?.password || "");
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: "invalid_input" });
+  }
+  const row = await env.DB.prepare("SELECT password_hash, email FROM users WHERE id = ?").bind(session.user_id).first();
+  if (!row || !(await verifyPassword(password, row.password_hash))) {
+    return res.status(401).json({ error: "wrong_password" });
+  }
+  if (row.email !== email) {
+    const taken = await env.DB.prepare("SELECT id FROM users WHERE email = ? AND id != ?").bind(email, session.user_id).first();
+    if (taken) {
+      return res.status(409).json({ error: "email_taken" });
+    }
+  }
+
+  const user = await env.DB.prepare(
+    `UPDATE users SET email = ? WHERE id = ?
+     RETURNING id, email, fullname, username, bio, cover, cover_url, avatar_color, avatar_url, settings, status, points, created_at`
+  ).bind(email, session.user_id).first();
+  user.settings = mergeSettings(user.settings);
+
+  res.json({ user });
+});
+
+// ดาวน์โหลดข้อมูลส่วนตัว (ไม่มีรหัสผ่านและ token ปนออกมา)
+app.get("/api/account/data", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+  const id = session.user_id;
+
+  const user = await env.DB.prepare(
+    "SELECT id, email, fullname, username, bio, cover, cover_url, avatar_color, avatar_url, settings, status, points, created_at FROM users WHERE id = ?"
+  ).bind(id).first();
+  const follows = await env.DB.prepare(
+    `SELECT f.created_at, u.fullname AS followed_name FROM follows f JOIN users u ON u.id = f.followee_id WHERE f.follower_id = ?`
+  ).bind(id).all();
+  const likes = await env.DB.prepare(
+    `SELECT l.created_at, u.fullname AS liked_name FROM likes l JOIN users u ON u.id = l.target_id WHERE l.user_id = ?`
+  ).bind(id).all();
+  const logins = await env.DB.prepare(
+    "SELECT user_agent, created_at FROM login_events WHERE user_id = ? ORDER BY id DESC LIMIT 50"
+  ).bind(id).all();
+
+  res.json({
+    exported_at: new Date().toISOString(),
+    user,
+    follows: follows.results,
+    likes: likes.results,
+    login_history: logins.results,
+  });
+});
+
+// ลบบัญชีถาวร: ยืนยันรหัสผ่านที่เซิร์ฟเวอร์ทุกครั้ง (ฝั่งหน้าเว็บมีการยืนยันหลายชั้นก่อนส่ง)
+app.delete("/api/account", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+
+  const password = String(req.body?.password || "");
+  const row = await env.DB.prepare("SELECT password_hash FROM users WHERE id = ?").bind(session.user_id).first();
+  if (!row || !(await verifyPassword(password, row.password_hash))) {
+    return res.status(401).json({ error: "wrong_password" });
+  }
+
+  const id = session.user_id;
+  await env.DB.prepare("DELETE FROM likes WHERE user_id = ? OR target_id = ?").bind(id, id).run();
+  await env.DB.prepare("DELETE FROM follows WHERE follower_id = ? OR followee_id = ?").bind(id, id).run();
+  await env.DB.prepare("DELETE FROM login_events WHERE user_id = ?").bind(id).run();
+  await env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id).run();
+  await env.DB.prepare("DELETE FROM users WHERE id = ?").bind(id).run();
+
+  res.json({ ok: true });
 });
 
 createServer(app).listen(8080);

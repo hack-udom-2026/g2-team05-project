@@ -6,11 +6,46 @@ CREATE TABLE IF NOT EXISTS users (
   email TEXT NOT NULL UNIQUE,
   fullname TEXT NOT NULL,
   password_hash TEXT NOT NULL,
+  bio TEXT,
+  username TEXT,
+  cover TEXT,
+  avatar_color TEXT,
+  avatar_url TEXT,
+  cover_url TEXT,
+  settings TEXT,
+  status TEXT NOT NULL DEFAULT 'active',
+  points INTEGER NOT NULL DEFAULT 0,
+  last_point_day TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE TABLE IF NOT EXISTS sessions (
   token TEXT PRIMARY KEY,
   user_id INTEGER NOT NULL,
+  user_agent TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- ประวัติการเข้าสู่ระบบ (อุปกรณ์ + เวลา)
+CREATE TABLE IF NOT EXISTS login_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  user_agent TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- ใครติดตามใคร (following / followers)
+CREATE TABLE IF NOT EXISTS follows (
+  follower_id INTEGER NOT NULL,
+  followee_id INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (follower_id, followee_id)
+);
+
+-- ใครกดถูกใจใคร (likes)
+CREATE TABLE IF NOT EXISTS likes (
+  user_id INTEGER NOT NULL,
+  target_id INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (user_id, target_id)
 );
