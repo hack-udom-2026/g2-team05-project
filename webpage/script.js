@@ -28,8 +28,12 @@ const translations = {
     errConfirm: "Passwords do not match",
     errTerms: "Please accept the Terms and Privacy Policy",
     errPasswordRequired: "Please enter your password",
-    success: "Account created (temporary - nothing is saved yet)",
-    loginSuccess: "Signed in (temporary - nothing is saved yet)",
+    helloPrefix: "Hello",
+    logoutButton: "LOG OUT",
+    errEmailTaken: "This email is already registered",
+    errInvalidLogin: "Wrong email or password",
+    errInvalidInput: "Please check your details (password must be at least 8 characters)",
+    errServer: "Something went wrong, please try again",
   },
   th: {
     subtitle: "เรียนภาษาอาหรับและหะดีษ",
@@ -58,8 +62,12 @@ const translations = {
     errConfirm: "รหัสผ่านไม่ตรงกัน",
     errTerms: "กรุณายอมรับข้อกำหนดการใช้บริการ",
     errPasswordRequired: "กรุณากรอกรหัสผ่าน",
-    success: "สร้างบัญชีสำเร็จ (ชั่วคราว ยังไม่มีการบันทึกจริง)",
-    loginSuccess: "เข้าสู่ระบบแล้ว (ชั่วคราว ยังไม่มีการบันทึกจริง)",
+    helloPrefix: "สวัสดี",
+    logoutButton: "ออกจากระบบ",
+    errEmailTaken: "อีเมลนี้ถูกใช้สมัครแล้ว",
+    errInvalidLogin: "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
+    errInvalidInput: "กรุณาตรวจข้อมูลอีกครั้ง (รหัสผ่านอย่างน้อย 8 ตัวอักษร)",
+    errServer: "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง",
   },
   ar: {
     subtitle: "دراسة العربية والحديث",
@@ -88,8 +96,12 @@ const translations = {
     errConfirm: "كلمتا المرور غير متطابقتين",
     errTerms: "الرجاء الموافقة على الشروط",
     errPasswordRequired: "الرجاء إدخال كلمة المرور",
-    success: "تم إنشاء الحساب (مؤقتًا - لا يوجد حفظ فعلي بعد)",
-    loginSuccess: "تم تسجيل الدخول (مؤقتًا - لا يوجد حفظ فعلي بعد)",
+    helloPrefix: "مرحبًا",
+    logoutButton: "تسجيل الخروج",
+    errEmailTaken: "هذا البريد الإلكتروني مسجل بالفعل",
+    errInvalidLogin: "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    errInvalidInput: "تحقق من بياناتك (كلمة المرور 8 أحرف على الأقل)",
+    errServer: "حدث خطأ ما، حاول مرة أخرى",
   },
 };
 
@@ -105,10 +117,56 @@ const signinButton = document.getElementById("signin-button");
 const formMessage = document.getElementById("form-message");
 const formTitle = document.getElementById("form-title");
 const formSubtitle = document.getElementById("form-subtitle");
+const loggedIn = document.getElementById("logged-in");
+const welcomeName = document.getElementById("welcome-name");
+const logoutButton = document.getElementById("logout-button");
+const modeTabs = document.querySelector(".mode-tabs");
+const signinText = document.querySelector(".signin-text");
+const TOKEN_KEY = "alfaris_token";
 
 function setButtonLabels() {
   createButton.textContent = translations[currentLang].createButton;
   signinButton.textContent = translations[currentLang].signinButton;
+}
+
+function clearFormMessage() {
+  formMessage.classList.remove("show", "error");
+}
+
+function showFormMessage(text, isError) {
+  formMessage.textContent = text;
+  formMessage.classList.toggle("error", isError);
+  formMessage.classList.add("show");
+}
+
+function apiErrorText(code) {
+  const t = translations[currentLang];
+  if (code === "email_taken") return t.errEmailTaken;
+  if (code === "invalid_login") return t.errInvalidLogin;
+  if (code === "invalid_input") return t.errInvalidInput;
+  return t.errServer;
+}
+
+function showLoggedIn(name) {
+  welcomeName.textContent = name;
+  formTitle.classList.add("hidden");
+  formSubtitle.classList.add("hidden");
+  modeTabs.classList.add("hidden");
+  signupForm.classList.add("hidden");
+  loginForm.classList.add("hidden");
+  signinText.classList.add("hidden");
+  loggedIn.classList.remove("hidden");
+  clearFormMessage();
+}
+
+function showForms() {
+  formTitle.classList.remove("hidden");
+  formSubtitle.classList.remove("hidden");
+  modeTabs.classList.remove("hidden");
+  signinText.classList.remove("hidden");
+  loggedIn.classList.add("hidden");
+  signupForm.classList.toggle("hidden", mode !== "signup");
+  loginForm.classList.toggle("hidden", mode === "signup");
 }
 
 function updateModeTexts() {
@@ -134,7 +192,7 @@ function setLang(lang) {
     button.classList.toggle("active", button.dataset.lang === lang);
   });
   clearAllErrors();
-  formMessage.classList.remove("show");
+  clearFormMessage();
   setButtonLabels();
   updateModeTexts();
 }
@@ -152,7 +210,7 @@ function setMode(newMode) {
   document.getElementById("signup-hint").classList.toggle("hidden", !isSignup);
   document.getElementById("login-hint").classList.toggle("hidden", isSignup);
   clearAllErrors();
-  formMessage.classList.remove("show");
+  clearFormMessage();
   updateModeTexts();
 
   [isSignup ? signupForm : loginForm, document.getElementById(isSignup ? "signup-hint" : "login-hint")].forEach((el) => {
@@ -224,11 +282,11 @@ document.querySelectorAll(".eye-button").forEach((button) => {
   });
 });
 
-signupForm.addEventListener("submit", (event) => {
+signupForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const t = translations[currentLang];
   clearAllErrors();
-  formMessage.classList.remove("show");
+  clearFormMessage();
 
   let valid = true;
 
@@ -268,19 +326,33 @@ signupForm.addEventListener("submit", (event) => {
   createButton.disabled = true;
   createButton.innerHTML = '<span class="spinner"></span>' + t.creating;
 
-  setTimeout(() => {
+  try {
+    const response = await fetch("/api/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fullname, email, password }),
+    });
+    const data = await response.json();
+
+    if (response.ok) {
+      localStorage.setItem(TOKEN_KEY, data.token);
+      showLoggedIn(data.user.fullname);
+    } else {
+      showFormMessage(apiErrorText(data.error), true);
+    }
+  } catch {
+    showFormMessage(t.errServer, true);
+  } finally {
     createButton.disabled = false;
     setButtonLabels();
-    formMessage.textContent = t.success;
-    formMessage.classList.add("show");
-  }, 900);
+  }
 });
 
-loginForm.addEventListener("submit", (event) => {
+loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const t = translations[currentLang];
   clearAllErrors();
-  formMessage.classList.remove("show");
+  clearFormMessage();
 
   let valid = true;
 
@@ -302,16 +374,56 @@ loginForm.addEventListener("submit", (event) => {
   signinButton.disabled = true;
   signinButton.innerHTML = '<span class="spinner"></span>' + t.signinLoading;
 
-  setTimeout(() => {
+  try {
+    const response = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await response.json();
+
+    if (response.ok) {
+      localStorage.setItem(TOKEN_KEY, data.token);
+      showLoggedIn(data.user.fullname);
+    } else {
+      showFormMessage(apiErrorText(data.error), true);
+    }
+  } catch {
+    showFormMessage(t.errServer, true);
+  } finally {
     signinButton.disabled = false;
     setButtonLabels();
-    formMessage.textContent = t.loginSuccess;
-    formMessage.classList.add("show");
-  }, 900);
+  }
 });
+
+logoutButton.addEventListener("click", async () => {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) {
+    await fetch("/api/logout", { method: "POST", headers: { Authorization: "Bearer " + token } }).catch(() => {});
+  }
+  localStorage.removeItem(TOKEN_KEY);
+  clearAllErrors();
+  clearFormMessage();
+  showForms();
+});
+
+async function checkSession() {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) return;
+  try {
+    const response = await fetch("/api/me", { headers: { Authorization: "Bearer " + token } });
+    if (!response.ok) {
+      localStorage.removeItem(TOKEN_KEY);
+      return;
+    }
+    const data = await response.json();
+    showLoggedIn(data.user.fullname);
+  } catch {}
+}
 
 setLang("en");
 setMode("signup");
+checkSession();
 
 const sparklesLayer = document.getElementById("sparkles");
 const sparkleCount = 24;

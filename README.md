@@ -1,5 +1,48 @@
-# g2-team05-project
+# AL-FARIS
 
-เว็บออนไลน์ของเรา
+เว็บไซต์เรียนภาษาอาหรับและหะดีษ พร้อมระบบสมัครสมาชิก / เข้าสู่ระบบ / ออกจากระบบ
 
-https://hack-g2-team05-project.hack-udom-2026.workers.dev
+เว็บออนไลน์: https://hack-g2-team05-project.hack-udom-2026.workers.dev
+
+## เทคโนโลยี (ตามกฎโปรเจกต์)
+
+- หน้าเว็บ: HTML + CSS + JavaScript ธรรมดา อยู่ใน `webpage/`
+- หลังบ้าน: Express 5 ใน Cloudflare Worker อยู่ใน `api/index.js`
+- ฐานข้อมูล: Cloudflare D1 (SQLite) ผูกผ่าน binding ชื่อ `DB` ใน `wrangler.jsonc`
+- ไม่ใช้แพ็กเกจเพิ่ม ไม่ใช้ CDN ไม่ใช้บริการภายนอก — ไม่มี URL หรือ key ที่ต้องตั้งค่า และไม่มี service_role key
+
+## ระบบสมาชิกทำงานยังไง
+
+| ทำอะไร | เรียก API | ได้อะไร |
+|---|---|---|
+| สมัคร | `POST /api/signup` `{ fullname, email, password }` | 201 ได้ข้อมูลผู้ใช้ + token (เข้าสู่ระบบอัตโนมัติ) |
+| เข้าสู่ระบบ | `POST /api/login` `{ email, password }` | 200 ได้ token |
+| ดูข้อมูลตัวเอง | `GET /api/me` ใส่ header `Authorization: Bearer <token>` | 200 ข้อมูลของตัวเองเท่านั้น |
+| ออกจากระบบ | `POST /api/logout` ใส่ header `Authorization: Bearer <token>` | 204 |
+
+- รหัสผ่านไม่ถูกเก็บในตาราง — เก็บเฉพาะค่า hash (PBKDF2) อ่านกลับเป็นรหัสจริงไม่ได้
+- token ของแต่ละคนเก็บในตาราง `sessions` ผู้ใช้แต่ละคนเห็น/แก้ไขได้เฉพาะข้อมูลของตัวเอง
+- ตาราง `users` และ `sessions` ถูกสร้างอัตโนมัติเมื่อ API เริ่มทำงาน (โครงสร้างดูได้ที่ `database/setup.sql`)
+
+## วิธีตั้งค่าในเครื่อง
+
+1. `npm install`
+2. `npm run dev`
+3. เปิด `http://localhost:8787`
+
+D1 ตอนรันในเครื่องถูกสร้างให้อัตโนมัติ ไม่ต้องตั้งค่าหรือใส่ key อะไรเพิ่ม
+
+## วิธีทดสอบ
+
+1. ที่หน้าเว็บ กด CREATE ACCOUNT กรอกให้ครบ (รหัสผ่าน 8 ตัวขึ้นไป และติ๊กยอมรับข้อกำหนด) → ถ้าสำเร็จจะเห็น "สวัสดี (ชื่อ)" กับปุ่มออกจากระบบ
+2. กด "ออกจากระบบ" → กลับมาเป็นฟอร์มเหมือนเดิม
+3. กด SIGN IN ใส่อีเมล/รหัสผ่านที่เพิ่งสมัคร → เข้าสู่ระบบได้
+4. ลองสมัครอีเมลเดิมซ้ำ → ต้องเห็นข้อความ "อีเมลนี้ถูกใช้สมัครแล้ว"
+5. ลองเข้าสู่ระบบด้วยรหัสผ่านผิด → ต้องเห็นข้อความ "อีเมลหรือรหัสผ่านไม่ถูกต้อง"
+6. ทดสอบ API ตรง ๆ:
+
+   ```bash
+   curl -X POST http://localhost:8787/api/signup -H "Content-Type: application/json" -d '{"fullname":"ทดสอบ ระบบ","email":"test@example.com","password":"12345678"}'
+   ```
+
+7. ดูข้อมูลในฐานข้อมูล: ตอน `npm run dev` ค้างไว้ เปิด `http://localhost:8787/cdn-cgi/local/explorer/` แล้วดูตาราง `users` (คอลัมน์ `password_hash` จะเป็นข้อมูลยาว ๆ ไม่ใช่รหัสผ่านจริง)

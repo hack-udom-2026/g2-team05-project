@@ -349,6 +349,49 @@ form {
   display: block;
 }
 
+.form-message.error {
+  color: #d98275;
+}
+
+.logged-in {
+  margin: 4px 0 10px;
+  padding: 22px 18px;
+  background: #0c1913;
+  border: 1px solid #24453a;
+  border-radius: 12px;
+}
+
+.welcome-text {
+  margin: 0 0 16px;
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 22px;
+  color: #e9f0ea;
+}
+
+.welcome-name {
+  color: #d2ae72;
+}
+
+.logout-button {
+  width: 100%;
+  background: transparent;
+  color: #d2ae72;
+  border: 1px solid #d2ae72;
+  border-radius: 10px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.logout-button:hover {
+  background: #d2ae72;
+  color: #14241f;
+}
+
 .signin-text {
   margin: 22px 0 0;
   font-size: 13px;
@@ -448,7 +491,8 @@ form {
 .lang-ar .form-subtitle,
 .lang-ar .field > label,
 .lang-ar .mode-tabs button,
-.lang-ar .create-button {
+.lang-ar .create-button,
+.lang-ar .logout-button {
   letter-spacing: 0;
   padding-inline-start: 0;
 }
