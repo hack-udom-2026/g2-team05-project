@@ -1,13 +1,95 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>การบ้านของฉัน</title>
+  <title>AL-FARIS | Create your account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>การบ้านของฉัน</h1>
+  <div class="sparkles" id="sparkles"></div>
+  <main class="signup-card" id="signup-card">
+    <div class="lang-switch">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="th">TH</button>
+      <button type="button" data-lang="ar">العربية</button>
+    </div>
+
+    <div class="logo">
+      <div class="logo-glow"></div>
+      <div class="logo-rays"></div>
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AL-FARIS logo">
+        <circle cx="60" cy="60" r="56" stroke="#D2AE72" stroke-width="2"/>
+        <circle cx="60" cy="60" r="50.5" stroke="#D2AE72" stroke-opacity="0.35" stroke-width="0.8"/>
+        <g transform="translate(60 60) scale(1.25) translate(-60 -60)">
+          <path d="M56.8 30.2 A30 30 0 1 0 88.8 68.6 A25 25 0 1 1 56.8 30.2 Z" fill="#D2AE72"/>
+        </g>
+      </svg>
+    </div>
+
+    <h1 class="site-name">AL-FARIS</h1>
+    <p class="site-subtitle" data-i18n="subtitle">STUDYING ARABIC AND HADITH</p>
+
+    <h2 class="form-title" data-i18n="formTitle">Create your account</h2>
+    <p class="form-subtitle" data-i18n="formSubtitle">Begin your journey of learning</p>
+
+    <form id="signup-form" novalidate>
+      <div class="field" id="field-fullname">
+        <label for="fullname" data-i18n="labelName">FULL NAME</label>
+        <input type="text" id="fullname" autocomplete="name">
+        <span class="error"></span>
+      </div>
+
+      <div class="field" id="field-email">
+        <label for="email" data-i18n="labelEmail">EMAIL</label>
+        <input type="email" id="email" autocomplete="email">
+        <span class="error"></span>
+      </div>
+
+      <div class="field" id="field-password">
+        <label for="password" data-i18n="labelPassword">PASSWORD</label>
+        <div class="input-wrap">
+          <input type="password" id="password" autocomplete="new-password">
+          <button type="button" class="eye-button" data-target="password" aria-label="show or hide password">
+            <svg class="eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-closed hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
+          </button>
+        </div>
+        <span class="error"></span>
+      </div>
+
+      <div class="field" id="field-confirmpassword">
+        <label for="confirmpassword" data-i18n="labelConfirm">CONFIRM PASSWORD</label>
+        <div class="input-wrap">
+          <input type="password" id="confirmpassword" autocomplete="new-password">
+          <button type="button" class="eye-button" data-target="confirmpassword" aria-label="show or hide password">
+            <svg class="eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-closed hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
+          </button>
+        </div>
+        <span class="error"></span>
+      </div>
+
+      <div class="field terms-field" id="field-terms">
+        <label class="terms">
+          <input type="checkbox" id="terms">
+          <span data-i18n="termsText">I agree to the Terms and Privacy Policy</span>
+        </label>
+        <span class="error"></span>
+      </div>
+
+      <button type="submit" class="create-button" id="create-button">CREATE ACCOUNT</button>
+      <p class="form-message" id="form-message"></p>
+    </form>
+
+    <p class="signin-text">
+      <span data-i18n="signinPrefix">Already have an account?</span>
+      <a href="#" id="signin-link" data-i18n="signinLink">Sign in</a>
+    </p>
+  </main>
 
   <script src="script.js"></script>
 </body>

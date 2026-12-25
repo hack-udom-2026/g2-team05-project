@@ -1,4 +1,408 @@
 /* CSS: หน้าตา สี ขนาด ตำแหน่ง */
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: "Inter", "Noto Sans Thai", "Amiri", sans-serif;
+  color: #e9f0ea;
+  background-color: #08110e;
+  background-image:
+    radial-gradient(120% 55% at 50% 0%, rgba(210, 174, 114, 0.08) 0%, rgba(210, 174, 114, 0) 60%),
+    linear-gradient(180deg, #0d1d16 0%, #08110e 45%);
+  background-repeat: no-repeat;
+}
+
+.signup-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  background: #14241f;
+  border: 1px solid #24453a;
+  border-radius: 20px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  padding: 42px 36px 30px;
+  text-align: center;
+}
+
+.lang-ar {
+  font-family: "Amiri", "Noto Sans Thai", sans-serif;
+}
+
+.lang-switch {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  display: flex;
+  gap: 6px;
+}
+
+.lang-switch button {
+  border: 1px solid #24453a;
+  background: transparent;
+  color: #7fa893;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.lang-switch button:hover {
+  color: #d2ae72;
+  border-color: #3a6353;
+}
+
+.lang-switch button.active {
+  color: #d2ae72;
+  border-color: #d2ae72;
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.logo-glow,
+.logo-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.logo-glow {
+  width: 170px;
+  height: 170px;
+  background: radial-gradient(circle, rgba(210, 174, 114, 0.4) 0%, rgba(210, 174, 114, 0.12) 45%, transparent 70%);
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+.logo-rays {
+  width: 220px;
+  height: 220px;
+  background: repeating-conic-gradient(from 0deg, rgba(210, 174, 114, 0.16) 0deg 6deg, transparent 6deg 22deg);
+  -webkit-mask-image: radial-gradient(circle, black 18%, rgba(0, 0, 0, 0.5) 45%, transparent 68%);
+  mask-image: radial-gradient(circle, black 18%, rgba(0, 0, 0, 0.5) 45%, transparent 68%);
+  animation: rays-spin 60s linear infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes rays-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.logo svg {
+  width: 92px;
+  height: 92px;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.site-name {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  padding-inline-start: 0.35em;
+  color: #e9f0ea;
+}
+
+.site-subtitle {
+  margin: 6px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  padding-inline-start: 0.32em;
+  color: #d2ae72;
+}
+
+.form-title {
+  margin: 26px 0 0;
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 27px;
+  font-weight: 600;
+  color: #e9f0ea;
+}
+
+.form-subtitle {
+  margin: 6px 0 24px;
+  font-size: 13.5px;
+  color: #8faea0;
+}
+
+form {
+  text-align: start;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.field > label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  color: #7fa893;
+  margin-bottom: 7px;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.field input:not([type="checkbox"]) {
+  width: 100%;
+  background: #0c1913;
+  border: 1px solid #24453a;
+  border-radius: 10px;
+  color: #e9f0ea;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 12px 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:not([type="checkbox"]):focus {
+  outline: none;
+  border-color: #d2ae72;
+  box-shadow: 0 0 0 3px rgba(210, 174, 114, 0.15);
+}
+
+.field.invalid input:not([type="checkbox"]) {
+  border-color: #c96a5e;
+}
+
+.field.invalid input:not([type="checkbox"]):focus {
+  box-shadow: 0 0 0 3px rgba(201, 106, 94, 0.15);
+}
+
+.eye-button {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  color: #7fa893;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.eye-button:hover {
+  color: #d2ae72;
+}
+
+.error {
+  display: none;
+  font-size: 12px;
+  color: #d98275;
+  margin-top: 6px;
+}
+
+.field.invalid .error {
+  display: block;
+}
+
+.terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #a9c2b4;
+}
+
+.terms input {
+  accent-color: #d2ae72;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  flex-shrink: 0;
+}
+
+.terms-field {
+  margin: 18px 0 20px;
+}
+
+.create-button {
+  width: 100%;
+  background: #d2ae72;
+  color: #14241f;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.create-button:hover {
+  background: #e2c186;
+}
+
+.create-button:active {
+  transform: translateY(1px);
+}
+
+.create-button:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(20, 36, 31, 0.35);
+  border-top-color: #14241f;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.form-message {
+  display: none;
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: #d2ae72;
+}
+
+.form-message.show {
+  display: block;
+}
+
+.signin-text {
+  margin: 22px 0 0;
+  font-size: 13px;
+  color: #8faea0;
+}
+
+.signin-text a {
+  color: #d2ae72;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.signin-text a:hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none;
+}
+
+.sparkles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sparkle {
+  position: absolute;
+  bottom: -12px;
+  background: #d2ae72;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  filter: drop-shadow(0 0 4px rgba(210, 174, 114, 0.9));
+  opacity: var(--o, 0.5);
+  animation-name: float-up, twinkle;
+  animation-duration: var(--fd, 12s), var(--td, 2.2s);
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+  }
+  50% {
+    transform: translate(var(--sway, 10px), -55vh) scale(1);
+  }
+  100% {
+    transform: translate(0, -110vh) scale(0.8);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: calc(var(--o, 0.5) * 0.15);
+  }
+  50% {
+    opacity: var(--o, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle,
+  .logo-glow,
+  .logo-rays {
+    animation: none;
+  }
+}
+
+.lang-ar .site-subtitle,
+.lang-ar .form-subtitle,
+.lang-ar .field > label,
+.lang-ar .create-button {
+  letter-spacing: 0;
+  padding-inline-start: 0;
+}
+
+@media (max-width: 480px) {
+  .signup-card {
+    padding: 34px 22px 26px;
+  }
+
+  .site-name {
+    font-size: 29px;
+  }
+
+  .form-title {
+    font-size: 24px;
+  }
 }
