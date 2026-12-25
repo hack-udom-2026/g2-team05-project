@@ -32,6 +32,8 @@ const translations = {
     errInvalidLogin: "Wrong email or password",
     errInvalidInput: "Please check your details (password must be at least 8 characters)",
     errServer: "Something went wrong, please try again",
+    welcomePrefix: "Welcome",
+    continueButton: "CONTINUE",
   },
   th: {
     subtitle: "เรียนภาษาอาหรับและหะดีษ",
@@ -64,6 +66,8 @@ const translations = {
     errInvalidLogin: "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
     errInvalidInput: "กรุณาตรวจข้อมูลอีกครั้ง (รหัสผ่านอย่างน้อย 8 ตัวอักษร)",
     errServer: "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง",
+    welcomePrefix: "ยินดีต้อนรับ",
+    continueButton: "เข้าสู่เว็บไซต์",
   },
   ar: {
     subtitle: "دراسة العربية والحديث",
@@ -96,6 +100,8 @@ const translations = {
     errInvalidLogin: "البريد الإلكتروني أو كلمة المرور غير صحيحة",
     errInvalidInput: "تحقق من بياناتك (كلمة المرور 8 أحرف على الأقل)",
     errServer: "حدث خطأ ما، حاول مرة أخرى",
+    welcomePrefix: "مرحبًا بك",
+    continueButton: "متابعة",
   },
 };
 
@@ -140,6 +146,25 @@ function apiErrorText(code) {
 function goHome() {
   window.location.replace("home.html");
 }
+
+// สมัครสำเร็จ: ยังไม่พาไปหน้าหลัก แต่โชว์ "ยินดีต้อนรับ + ชื่อ" บนหน้านี้ก่อน
+function showWelcome(fullname) {
+  formTitle.classList.add("hidden");
+  formSubtitle.classList.add("hidden");
+  document.querySelector(".mode-tabs").classList.add("hidden");
+  signupForm.classList.add("hidden");
+  loginForm.classList.add("hidden");
+  document.getElementById("signup-hint").classList.add("hidden");
+  document.getElementById("login-hint").classList.add("hidden");
+  clearAllErrors();
+  clearFormMessage();
+  document.getElementById("welcome-name").textContent = fullname;
+  const block = document.getElementById("welcome-block");
+  block.classList.remove("hidden");
+  block.classList.add("soft-in");
+}
+
+document.getElementById("continue-button").addEventListener("click", goHome);
 
 function updateModeTexts() {
   const t = translations[currentLang];
@@ -309,7 +334,7 @@ signupForm.addEventListener("submit", async (event) => {
 
     if (response.ok) {
       localStorage.setItem(TOKEN_KEY, data.token);
-      goHome();
+      showWelcome(data.user.fullname);
     } else {
       showFormMessage(apiErrorText(data.error), true);
     }

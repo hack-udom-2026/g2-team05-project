@@ -364,6 +364,10 @@ form {
   color: #d2ae72;
 }
 
+.welcome-block {
+  margin-top: 22px;
+}
+
 .home-card .welcome-text {
   margin-top: 26px;
 }
