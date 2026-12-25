@@ -5,6 +5,10 @@ const translations = {
     subtitle: "STUDYING ARABIC AND HADITH",
     formTitle: "Create your account",
     formSubtitle: "Begin your journey of learning",
+    loginTitle: "Welcome back",
+    loginSubtitle: "Sign in to continue your journey",
+    tabSignin: "SIGN IN",
+    tabCreate: "CREATE ACCOUNT",
     labelName: "FULL NAME",
     labelEmail: "EMAIL",
     labelPassword: "PASSWORD",
@@ -12,19 +16,29 @@ const translations = {
     termsText: "I agree to the Terms and Privacy Policy",
     createButton: "CREATE ACCOUNT",
     creating: "CREATING...",
+    signinButton: "SIGN IN",
+    signinLoading: "SIGNING IN...",
     signinPrefix: "Already have an account?",
     signinLink: "Sign in",
+    createPrefix: "Don't have an account?",
+    createLink: "Create one",
     errName: "Please enter your full name",
     errEmail: "Please enter a valid email address",
     errPassword: "Password must be at least 8 characters",
     errConfirm: "Passwords do not match",
     errTerms: "Please accept the Terms and Privacy Policy",
+    errPasswordRequired: "Please enter your password",
     success: "Account created (temporary - nothing is saved yet)",
+    loginSuccess: "Signed in (temporary - nothing is saved yet)",
   },
   th: {
     subtitle: "เรียนภาษาอาหรับและหะดีษ",
     formTitle: "สร้างบัญชีของคุณ",
     formSubtitle: "เริ่มต้นการเรียนรู้ของคุณ",
+    loginTitle: "ยินดีต้อนรับกลับ",
+    loginSubtitle: "เข้าสู่ระบบเพื่อเรียนต่อ",
+    tabSignin: "เข้าสู่ระบบ",
+    tabCreate: "สร้างบัญชี",
     labelName: "ชื่อ-นามสกุล",
     labelEmail: "อีเมล",
     labelPassword: "รหัสผ่าน",
@@ -32,19 +46,29 @@ const translations = {
     termsText: "ฉันยอมรับข้อกำหนดการใช้บริการและนโยบายความเป็นส่วนตัว",
     createButton: "สร้างบัญชี",
     creating: "กำลังสร้างบัญชี...",
+    signinButton: "เข้าสู่ระบบ",
+    signinLoading: "กำลังเข้าสู่ระบบ...",
     signinPrefix: "มีบัญชีอยู่แล้ว?",
     signinLink: "เข้าสู่ระบบ",
+    createPrefix: "ยังไม่มีบัญชี?",
+    createLink: "สร้างบัญชี",
     errName: "กรุณากรอกชื่อ-นามสกุล",
     errEmail: "กรุณากรอกอีเมลให้ถูกต้อง",
     errPassword: "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร",
     errConfirm: "รหัสผ่านไม่ตรงกัน",
     errTerms: "กรุณายอมรับข้อกำหนดการใช้บริการ",
+    errPasswordRequired: "กรุณากรอกรหัสผ่าน",
     success: "สร้างบัญชีสำเร็จ (ชั่วคราว ยังไม่มีการบันทึกจริง)",
+    loginSuccess: "เข้าสู่ระบบแล้ว (ชั่วคราว ยังไม่มีการบันทึกจริง)",
   },
   ar: {
     subtitle: "دراسة العربية والحديث",
     formTitle: "أنشئ حسابك",
     formSubtitle: "ابدأ رحلة تعلّمك",
+    loginTitle: "مرحبًا بعودتك",
+    loginSubtitle: "سجّل الدخول لمواصلة رحلتك",
+    tabSignin: "تسجيل الدخول",
+    tabCreate: "إنشاء الحساب",
     labelName: "الاسم الكامل",
     labelEmail: "البريد الإلكتروني",
     labelPassword: "كلمة المرور",
@@ -52,26 +76,44 @@ const translations = {
     termsText: "أوافق على الشروط وسياسة الخصوصية",
     createButton: "إنشاء الحساب",
     creating: "جارٍ الإنشاء...",
+    signinButton: "تسجيل الدخول",
+    signinLoading: "جارٍ تسجيل الدخول...",
     signinPrefix: "لديك حساب بالفعل؟",
     signinLink: "تسجيل الدخول",
+    createPrefix: "ليس لديك حساب؟",
+    createLink: "أنشئ حسابًا",
     errName: "الرجاء إدخال الاسم الكامل",
     errEmail: "الرجاء إدخال بريد إلكتروني صحيح",
     errPassword: "كلمة المرور يجب أن تكون 8 أحرف على الأقل",
     errConfirm: "كلمتا المرور غير متطابقتين",
     errTerms: "الرجاء الموافقة على الشروط",
+    errPasswordRequired: "الرجاء إدخال كلمة المرور",
     success: "تم إنشاء الحساب (مؤقتًا - لا يوجد حفظ فعلي بعد)",
+    loginSuccess: "تم تسجيل الدخول (مؤقتًا - لا يوجد حفظ فعلي بعد)",
   },
 };
 
 let currentLang = "en";
+let mode = "signup";
 
 const card = document.getElementById("signup-card");
-const form = document.getElementById("signup-form");
+const signupForm = document.getElementById("signup-form");
+const loginForm = document.getElementById("login-form");
 const createButton = document.getElementById("create-button");
+const signinButton = document.getElementById("signin-button");
 const formMessage = document.getElementById("form-message");
+const formTitle = document.getElementById("form-title");
+const formSubtitle = document.getElementById("form-subtitle");
 
-function setButtonLabel() {
+function setButtonLabels() {
   createButton.textContent = translations[currentLang].createButton;
+  signinButton.textContent = translations[currentLang].signinButton;
+}
+
+function updateModeTexts() {
+  const t = translations[currentLang];
+  formTitle.textContent = mode === "signup" ? t.formTitle : t.loginTitle;
+  formSubtitle.textContent = mode === "signup" ? t.formSubtitle : t.loginSubtitle;
 }
 
 function setLang(lang) {
@@ -87,15 +129,39 @@ function setLang(lang) {
   });
   clearAllErrors();
   formMessage.classList.remove("show");
-  setButtonLabel();
+  setButtonLabels();
+  updateModeTexts();
+}
+
+function setMode(newMode) {
+  mode = newMode;
+  const isSignup = mode === "signup";
+  signupForm.classList.toggle("hidden", !isSignup);
+  loginForm.classList.toggle("hidden", isSignup);
+  document.getElementById("tab-create").classList.toggle("active", isSignup);
+  document.getElementById("tab-signin").classList.toggle("active", !isSignup);
+  document.getElementById("signup-hint").classList.toggle("hidden", !isSignup);
+  document.getElementById("login-hint").classList.toggle("hidden", isSignup);
+  clearAllErrors();
+  formMessage.classList.remove("show");
+  updateModeTexts();
 }
 
 document.querySelectorAll(".lang-switch button").forEach((button) => {
   button.addEventListener("click", () => setLang(button.dataset.lang));
 });
 
+document.getElementById("tab-signin").addEventListener("click", () => setMode("login"));
+document.getElementById("tab-create").addEventListener("click", () => setMode("signup"));
+
 document.getElementById("signin-link").addEventListener("click", (event) => {
   event.preventDefault();
+  setMode("login");
+});
+
+document.getElementById("create-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  setMode("signup");
 });
 
 function setError(fieldId, message) {
@@ -112,7 +178,7 @@ function clearAllErrors() {
   document.querySelectorAll(".field").forEach((field) => field.classList.remove("invalid"));
 }
 
-["fullname", "email", "password", "confirmpassword"].forEach((inputId) => {
+["fullname", "email", "password", "confirmpassword", "login-email", "login-password"].forEach((inputId) => {
   document.getElementById(inputId).addEventListener("input", () => clearError("field-" + inputId));
 });
 
@@ -128,7 +194,7 @@ document.querySelectorAll(".eye-button").forEach((button) => {
   });
 });
 
-form.addEventListener("submit", (event) => {
+signupForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const t = translations[currentLang];
   clearAllErrors();
@@ -174,13 +240,48 @@ form.addEventListener("submit", (event) => {
 
   setTimeout(() => {
     createButton.disabled = false;
-    setButtonLabel();
+    setButtonLabels();
     formMessage.textContent = t.success;
     formMessage.classList.add("show");
   }, 900);
 });
 
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const t = translations[currentLang];
+  clearAllErrors();
+  formMessage.classList.remove("show");
+
+  let valid = true;
+
+  const email = document.getElementById("login-email").value.trim();
+  const password = document.getElementById("login-password").value;
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setError("field-login-email", t.errEmail);
+    valid = false;
+  }
+
+  if (password === "") {
+    setError("field-login-password", t.errPasswordRequired);
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  signinButton.disabled = true;
+  signinButton.innerHTML = '<span class="spinner"></span>' + t.signinLoading;
+
+  setTimeout(() => {
+    signinButton.disabled = false;
+    setButtonLabels();
+    formMessage.textContent = t.loginSuccess;
+    formMessage.classList.add("show");
+  }, 900);
+});
+
 setLang("en");
+setMode("signup");
 
 const sparklesLayer = document.getElementById("sparkles");
 const sparkleCount = 24;
@@ -189,14 +290,14 @@ for (let i = 0; i < sparkleCount; i++) {
   const sparkle = document.createElement("span");
   sparkle.className = "sparkle";
   const size = 3 + Math.random() * 4;
-  const duration = 10 + Math.random() * 10;
+  const duration = 16 + Math.random() * 14;
   sparkle.style.left = Math.random() * 100 + "%";
   sparkle.style.width = size + "px";
   sparkle.style.height = size + "px";
   sparkle.style.setProperty("--fd", duration + "s");
-  sparkle.style.setProperty("--td", 1.6 + Math.random() * 1.8 + "s");
+  sparkle.style.setProperty("--td", 3 + Math.random() * 3 + "s");
   sparkle.style.setProperty("--o", 0.35 + Math.random() * 0.45);
-  sparkle.style.setProperty("--sway", Math.random() * 40 - 20 + "px");
+  sparkle.style.setProperty("--sway", Math.random() * 24 - 12 + "px");
   sparkle.style.animationDelay = -Math.random() * duration + "s";
   sparklesLayer.appendChild(sparkle);
 }
