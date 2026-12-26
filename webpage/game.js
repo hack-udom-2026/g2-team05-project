@@ -1,4 +1,4 @@
-// ===== แบบทดสอบจับคู่ฮะดีษ: ใช้ข้อมูลชุดเดียวกับคลังฮะดีษ (hadiths.json) =====
+// ===== แบบทดสอบจับคู่ฮะดีษ: ใช้ข้อมูลชุดเดียวกับคลังฮะดีษ (จาก /api/items) =====
 // คำแปลไทยฝั่งซ้าย ตัวบทอาหรับฝั่งขวา สลับลำดับสุ่มทั้งสองฝั่ง — รอบละ 5 คู่
 // ถูก +10 ผิด -2 (คะแนนไม่ติดลบ) / เล่นรอบต่อไปไม่ซ้ำข้อเดิมจนกว่าจะครบทุกบทของหมวด
 
@@ -316,7 +316,7 @@ document.querySelectorAll("#level-chips .hadith-chip").forEach((chip) => {
 async function load() {
   document.getElementById("best-score").textContent = bestScore();
   try {
-    const response = await fetch("hadiths.json");
+    const response = await fetch("/api/items");
     if (!response.ok) throw new Error();
     const data = await response.json();
     // เล่นได้เฉพาะฮะดีษที่มีตัวบทและคำแปลครบ

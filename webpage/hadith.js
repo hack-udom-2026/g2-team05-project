@@ -1,5 +1,5 @@
-// ===== คลังฮะดีษ: อ่านข้อมูลจาก hadiths.json แล้วแสดงเป็นการ์ด =====
-// ตัวบท คำแปล และแหล่งอ้างอิงทั้งหมดมาจากไฟล์ JSON เท่านั้น (ไม่แต่งเอง)
+// ===== คลังฮะดีษ: ขอข้อมูลจาก /api/items แล้วแสดงเป็นการ์ด =====
+// ตัวบท คำแปล และแหล่งอ้างอิงทั้งหมดมาจาก API เท่านั้น (ไม่แต่งเอง)
 // รายการที่ pending = true จะแสดงป้าย "รอตรวจสอบ"
 
 const MEM_KEY = "alfaris_memorized";
@@ -194,13 +194,14 @@ toggleBtn.addEventListener("click", () => {
 
 async function load() {
   try {
-    const response = await fetch("hadiths.json");
+    const response = await fetch("/api/items");
     if (!response.ok) throw new Error();
     const data = await response.json();
     hadiths = data.hadiths || [];
-    categories = data.categories || [];
+    categories = data.hadithCategories || [];
   } catch {
     hadiths = [];
+    categories = [];
   }
   document.getElementById("hadith-total").textContent = hadiths.length;
   // ป้ายหมวดบนปุ่มกรอง: ใส่จำนวนฮะดีษของแต่ละหมวด

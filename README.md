@@ -18,7 +18,7 @@ https://hack-g2-team05-project.hack-udom-2026.workers.dev
 | สมัคร | `POST /api/signup` `{ fullname, email, password }` | 201 ได้ข้อมูลผู้ใช้ + token (เข้าสู่ระบบอัตโนมัติ) |
 | เข้าสู่ระบบ | `POST /api/login` `{ email, password }` | 200 ได้ token |
 | ดูข้อมูลตัวเอง | `GET /api/me` ใส่ header `Authorization: Bearer <token>` | 200 ข้อมูลของตัวเองเท่านั้น |
-| ดูเนื้อหาการเรียนทั้งหมด | `GET /api/items` | 200 เนื้อหาบนหน้าเว็บทั้งหมด (`hadiths`, `hadithCategories`, `vocabCategories`, `words`, `lessons`) ไม่ต้องเข้าสู่ระบบ |
+| ดูเนื้อหาการเรียนทั้งหมด | `GET /api/items` | 200 เนื้อหาบนหน้าเว็บทั้งหมด (`hadiths`, `hadithCategories`, `vocabCategories`, `words`, `lessons`, `alQuiz`) ไม่ต้องเข้าสู่ระบบ — หน้าเว็บทุกหน้าขอรายการจากเส้นทางนี้ |
 | ดูรายการสมาชิก | `GET /api/members` ใส่ header `Authorization: Bearer <token>` | 200 รายการสมาชิกทั้งหมด (ต้องเข้าสู่ระบบก่อน) |
 | ออกจากระบบ | `POST /api/logout` ใส่ header `Authorization: Bearer <token>` | 204 |
 

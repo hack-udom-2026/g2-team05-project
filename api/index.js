@@ -5,6 +5,7 @@ import { env } from "cloudflare:workers";
 import hadithsData from "../webpage/hadiths.json";
 import vocabData from "../webpage/vocab.json";
 import wordsData from "../webpage/words.json";
+import alData from "../webpage/al.json";
 import lessonsData from "./lessons.json";
 
 const app = express();
@@ -180,6 +181,7 @@ app.get("/api/items", (req, res) => {
     vocabCategories: vocabData.categories,
     words: wordsData.words,
     lessons: lessonsData,
+    alQuiz: alData.items,
   });
 });
 

@@ -653,174 +653,18 @@ const featureData = {
   ],
 };
 
-const lessonsData = {
-  alphabet: [
-    { letter: "ا", name: { en: "Alif", th: "อะลิฟ", ar: "أَلِف" } },
-    { letter: "ب", name: { en: "Ba", th: "บา", ar: "باء" } },
-    { letter: "ت", name: { en: "Ta", th: "ตา", ar: "تاء" } },
-    { letter: "ث", name: { en: "Tha", th: "ซา", ar: "ثاء" } },
-    { letter: "ج", name: { en: "Jim", th: "จีม", ar: "جيم" } },
-    { letter: "ح", name: { en: "Ha", th: "ฮอ", ar: "حاء" } },
-    { letter: "خ", name: { en: "Kha", th: "คอ", ar: "خاء" } },
-    { letter: "د", name: { en: "Dal", th: "ดาล", ar: "دال" } },
-    { letter: "ذ", name: { en: "Dhal", th: "ซาล", ar: "ذال" } },
-    { letter: "ر", name: { en: "Ra", th: "รอ", ar: "راء" } },
-    { letter: "ز", name: { en: "Zay", th: "ซัย", ar: "زاي" } },
-    { letter: "س", name: { en: "Sin", th: "ซีน", ar: "سين" } },
-    { letter: "ش", name: { en: "Shin", th: "ชีน", ar: "شين" } },
-    { letter: "ص", name: { en: "Sad", th: "ซอด", ar: "صاد" } },
-    { letter: "ض", name: { en: "Dad", th: "ดอด", ar: "ضاد" } },
-    { letter: "ط", name: { en: "Ta", th: "ตอ", ar: "طاء" } },
-    { letter: "ظ", name: { en: "Za", th: "โซ", ar: "ظاء" } },
-    { letter: "ع", name: { en: "Ayn", th: "อัยน์", ar: "عين" } },
-    { letter: "غ", name: { en: "Ghayn", th: "ไกน์", ar: "غين" } },
-    { letter: "ف", name: { en: "Fa", th: "ฟา", ar: "فاء" } },
-    { letter: "ق", name: { en: "Qaf", th: "กอฟ", ar: "قاف" } },
-    { letter: "ك", name: { en: "Kaf", th: "กาฟ", ar: "كاف" } },
-    { letter: "ل", name: { en: "Lam", th: "ลาม", ar: "لام" } },
-    { letter: "م", name: { en: "Mim", th: "มีม", ar: "ميم" } },
-    { letter: "ن", name: { en: "Nun", th: "นูน", ar: "نون" } },
-    { letter: "ه", name: { en: "Ha", th: "ฮา", ar: "هاء" } },
-    { letter: "و", name: { en: "Waw", th: "วาว", ar: "واو" } },
-    { letter: "ي", name: { en: "Ya", th: "ยา", ar: "ياء" } },
-  ],
-  diacritics: [
-    {
-      title: { ar: "الحَرَكَاتُ الْقَصِيرَةُ", th: "สระสั้น" },
-      layout: "grid",
-      items: [
-        { sym: "َ", name: { ar: "فَتْحَةٌ", th: "ฟัตฮะฮ์" }, note: "เสียงสั้น \"อะ\" เช่น بَ (บะ)" },
-        { sym: "ِ", name: { ar: "كَسْرَةٌ", th: "กัสเราะฮ์" }, note: "เสียงสั้น \"อิ\" เช่น بِ (บิ)" },
-        { sym: "ُ", name: { ar: "ضَمَّةٌ", th: "ดัมมะฮ์" }, note: "เสียงสั้น \"อุ\" เช่น بُ (บุ)" },
-      ],
-    },
-    {
-      title: { ar: "الْمُدُودُ", th: "สระยาว (อัลมุดูด)" },
-      layout: "grid",
-      items: [
-        { sym: "ا", name: { ar: "أَلِفُ الْمَدِّ", th: "อะลิฟุลมัดดิ" }, note: "ฟัตฮะฮ์ยืดเป็น \"อา\" เช่น بَا (บา)" },
-        { sym: "ي", name: { ar: "يَاءُ الْمَدِّ", th: "ยาอุลมัดดิ" }, note: "กัสเราะฮ์ยืดเป็น \"อี\" เช่น بِي (บี)" },
-        { sym: "و", name: { ar: "وَاوُ الْمَدِّ", th: "เวาวุลมัดดิ" }, note: "ดัมมะฮ์ยืดเป็น \"อู\" เช่น بُو (บู)" },
-      ],
-    },
-    {
-      title: { ar: "عَلَامَاتٌ أُخْرَى", th: "สัญลักษณ์อื่น ๆ" },
-      layout: "rows",
-      items: [
-        { sym: "ْ", name: { ar: "سُكُونٌ", th: "ซูกูน" }, note: "ตัวสะกด ไม่ออกเสียงสระ เช่น بْ (บฺ)" },
-        { sym: "ّ", name: { ar: "شَدَّةٌ", th: "ชัดดะฮ์" }, note: "ออกเสียงตัวเดิมซ้ำสองครั้ง เช่น بّ (บบฺ)" },
-        { sym: "ً", name: { ar: "فَتْحَتَانِ", th: "ฟัตฮะตาน" }, note: "สองฟัตฮะฮ์ เสียง \"อัน\" เช่น بًا (บัน)" },
-        { sym: "ٍ", name: { ar: "كَسْرَتَانِ", th: "กัสเราะตาน" }, note: "สองกัสเราะฮ์ เสียง \"อิน\" เช่น بٍ (บิน)" },
-        { sym: "ٌ", name: { ar: "ضَمَّتَانِ", th: "ดัมมะตาน" }, note: "สองดัมมะฮ์ เสียง \"อุน\" เช่น بٌ (บุน)" },
-        { sym: "ٓ", name: { ar: "مَدَّةٌ", th: "มัดดะฮ์" }, note: "ยืดเสียง \"อา\" ให้ยาวพิเศษ เช่น قُرْآن (กุรอาน)" },
-        { sym: "ٰ", name: { ar: "أَلِفٌ خَنْجَرِيَّةٌ", th: "อะลิฟ คันญะรียะฮ์" }, note: "อะลิฟเล็กรูปกริช เสียง \"อา\" โดยไม่เขียนเต็มรูป เช่น هَٰذَا (ฮาซา)" },
-      ],
-    },
-  ],
-  diacriticsExamples: [
-    { ar: "بَ", th: "บะ" },
-    { ar: "بِ", th: "บิ" },
-    { ar: "بُ", th: "บุ" },
-    { ar: "بَا", th: "บา" },
-    { ar: "بِي", th: "บี" },
-    { ar: "بُو", th: "บู" },
-    { ar: "بْ", th: "บฺ" },
-    { ar: "بّ", th: "บบฺ" },
-    { ar: "بًا", th: "บัน" },
-  ],
-  vocab: [
-    { ar: "مَرْحَبًا", translit: "marḥaban", meaning: { en: "Hello", th: "สวัสดี", ar: "تحية" } },
-    { ar: "شُكْرًا", translit: "shukran", meaning: { en: "Thank you", th: "ขอบคุณ", ar: "شُكر" } },
-    { ar: "كِتَاب", translit: "kitāb", meaning: { en: "Book", th: "หนังสือ", ar: "مُصنَّف للقراءة" } },
-    { ar: "عِلْم", translit: "ʿilm", meaning: { en: "Knowledge", th: "ความรู้", ar: "معرفة" } },
-  ],
-  grammar: [
-    {
-      title: { en: "The definite article ال", th: "คำนำหน้านามเฉพาะ ال", ar: "أداة التعريف ال" },
-      desc: { en: "ال makes a noun definite, like \"the\" in English.", th: "al- เติมหน้าคำนามเพื่อบอกว่าเป็นนามเฉพาะ เหมือน the ในภาษาอังกฤษ", ar: "ال تُلحق بالاسم لتجعله معرفة." },
-    },
-    {
-      title: { en: "Word order: verb first", th: "ลำดับประโยค: กริยามาก่อน", ar: "الفعل في أول الجملة" },
-      desc: { en: "A basic sentence starts with the verb, then the subject, then the object.", th: "ประโยคพื้นฐานเริ่มด้วยกริยา ตามด้วยประธานและกรรม", ar: "تبدأ الجملة بالفعل ثم الفاعل ثم المفعول به." },
-    },
-    {
-      title: { en: "Possession with إضافة", th: "ความเป็นเจ้าของแบบอิฎอฟะฮ์", ar: "الإضافة" },
-      desc: { en: "Two nouns joined together, like كِتَابُ الله \"the book of Allah\".", th: "นำคำนามสองคำมาต่อกัน เช่น كِتَابُ الله \"หนังสือของอัลลอฮ์\"", ar: "إلحاق اسم باسم آخر للدلالة على الملكية." },
-    },
-  ],
-  reading: [
-    {
-      title: { en: "Harakat: the short vowels", th: "ฮาระกะฮ์: สระสั้น", ar: "الحركات: الحركات القصيرة" },
-      desc: { en: "Fatha, kasra and damma change the sound of a letter.", th: "ฟัตฮะฮ์ กัสระฮ์ และ ดัมมะฮ์ เปลี่ยนเสียงของตัวอักษร", ar: "الفتحة والكسرة والضمة تغيّر صوت الحرف." },
-    },
-    {
-      title: { en: "Sukun: the still letter", th: "ซุกูน: ตัวสะกด", ar: "السكون" },
-      desc: { en: "A letter with sukun has no vowel and joins the next sound.", th: "ตัวอักษรที่มีซุกูนไม่มีสระ จะไปเชื่อมกับเสียงถัดไป", ar: "الحرف الساكن بلا حركة يُوصل بالذي بعده." },
-    },
-    {
-      title: { en: "Tanwin: the double vowels", th: "ตันวีน: สระคู่", ar: "التنوين" },
-      desc: { en: "The double marks at the end of words, like كِتَابًا.", th: "เครื่องหมายสระคู่ท้ายคำ เช่น كِتَابًا", ar: "علامات مزدوجة في آخر الكلمة مثل كتابًا." },
-    },
-  ],
-  exercises: [
-    {
-      title: { en: "Match the words", th: "จับคู่คำศัพท์", ar: "طابق الكلمات" },
-      desc: { en: "Match each Arabic word with its meaning.", th: "จับคู่คำภาษาอาหรับกับความหมายให้ถูกต้อง", ar: "اربط كل كلمة عربية بمعناها." },
-      href: "vocab-game.html",
-      cta: { en: "Start playing", th: "เริ่มเล่น", ar: "ابدأ اللعب" },
-    },
-    {
-      title: { en: "Fill in ال", th: "เติมคำว่า ال", ar: "أكمل أداة التعريف" },
-      desc: { en: "Add ال to the nouns in short sentences.", th: "เติม al- ให้กับคำนามในประโยคสั้น ๆ", ar: "أضف ال إلى الأسماء في الجمل القصيرة." },
-      href: "al.html",
-      cta: { en: "Start playing", th: "เริ่มเล่น", ar: "ابدأ اللعب" },
-    },
-    {
-      title: { en: "Reading practice", th: "ฝึกอ่านออกเสียง", ar: "تدريب على القراءة" },
-      desc: { en: "Read short phrases aloud with correct pronunciation.", th: "อ่านวลีสั้น ๆ ออกเสียงให้ถูกต้อง", ar: "اقرأ العبارات القصيرة بلفظ صحيح." },
-    },
-  ],
-  hadith: [
-    {
-      ar: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
-      source: { en: "SAHIH AL-BUKHARI NO. 1", th: "เศาะเฮียะฮ์ อัลบุคอรี หมายเลข 1", ar: "صحيح البخاري ١" },
-      translation: { en: "Actions are judged only by intentions.", th: "แท้จริงการงานทั้งหลายย่อมขึ้นอยู่กับเจตนา", ar: "إنما يُقبل العمل بحسب النية." },
-      note: { en: "Every good deed starts with a sincere intention.", th: "การงานดีทุกอย่างเริ่มจากเจตนาที่บริสุทธิ์", ar: "ابدأ كل عمل بنية صادقة." },
-    },
-    {
-      ar: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ",
-      source: { en: "SAHIH MUSLIM NO. 2699", th: "เศาะเฮียะฮ์ มุสลิม หมายเลข 2699", ar: "صحيح مسلم ٢٦٩٩" },
-      translation: { en: "Whoever travels a path seeking knowledge, Allah will ease for him a path to Paradise.", th: "ผู้ใดดำเนินตามทางเพื่อแสวงหาความรู้ อัลลอฮ์จะทำให้ทางไปสู่สรวงสวรรค์ง่ายแก่เขา", ar: "من طلب العلم سهّل الله له طريقًا إلى الجنة." },
-      note: { en: "Learning Arabic and hadith is itself a path of reward.", th: "การเรียนภาษาอาหรับและหะดีษเป็นทางแห่งความดีอยู่ในตัว", ar: "طلب العلم باب من أبواب الخير." },
-    },
-  ],
-  hadithCategories: [
-    { cat: 1, title: { en: "Intention & Faith", th: "เจตนา ความศรัทธา และหลักการพื้นฐาน", ar: "النية والإيمان" }, count: { en: "10 hadith (1-10)", th: "10 หะดีษ (บทที่ 1-10)", ar: "١٠ أحاديث (١-١٠)" } },
-    { cat: 2, title: { en: "Manners & Morals", th: "มารยาท จริยธรรม และการขัดเกลาจิตใจ", ar: "الأخلاق والآداب" }, count: { en: "10 hadith (11-20)", th: "10 หะดีษ (บทที่ 11-20)", ar: "١٠ أحاديث (١١-٢٠)" } },
-    { cat: 3, title: { en: "Family & Kinship", th: "ครอบครัว บิดามารดา คู่ครอง และเครือญาติ", ar: "الأسرة والأرحام" }, count: { en: "10 hadith (21-30)", th: "10 หะดีษ (บทที่ 21-30)", ar: "١٠ أحاديث (٢١-٣٠)" } },
-    { cat: 4, title: { en: "Society & Neighbors", th: "สังคม เพื่อนบ้าน และการอยู่ร่วมกัน", ar: "المجتمع والجيران" }, count: { en: "10 hadith (31-40)", th: "10 หะดีษ (บทที่ 31-40)", ar: "١٠ أحاديث (٣١-٤٠)" } },
-    { cat: 5, title: { en: "Work & Trade", th: "การงาน การค้าขาย และทรัพย์สิน", ar: "العمل والتجارة" }, count: { en: "10 hadith (41-50)", th: "10 หะดีษ (บทที่ 41-50)", ar: "١٠ أحاديث (٤١-٥٠)" } },
-  ],
-  hadithQuiz: [
-    {
-      title: { en: "Match hadith to translation", th: "จับคู่หะดีษกับคำแปล", ar: "طابق الحديث بترجمته" },
-      desc: { en: "Match each Thai translation with its Arabic text. +10 for correct, -2 for wrong.", th: "จับคู่คำแปลไทยกับตัวบทอาหรับของแต่ละหะดีษ ถูก +10 ผิด -2", ar: "طابق كل ترجمة تايلاندية مع نصها العربي." },
-      href: "game.html",
-      cta: { en: "Start playing", th: "เริ่มเล่น", ar: "ابدأ اللعب" },
-    },
-    {
-      title: { en: "Guess the source", th: "ทายแหล่งอ้างอิง", ar: "حدد المصدر" },
-      desc: { en: "Which book is this hadith from?", th: "หะดีษนี้มาจากเล่มใด", ar: "من أي كتاب هذا الحديث؟" },
-      href: "source.html",
-      cta: { en: "Start playing", th: "เริ่มเล่น", ar: "ابدأ اللعب" },
-    },
-    {
-      title: { en: "Fill in the missing word", th: "ต่อคำที่หายไป", ar: "أكمل الكلمة الناقصة" },
-      desc: { en: "A word is missing from both the hadith and its Thai translation — pick the right one.", th: "มีคำหายไปทั้งในตัวบทอาหรับและคำแปลไทย เลือกคำที่ถูกต้องจาก 4 ตัวเลือก", ar: "كلمة مفقودة في الحديث وترجمته — اختر الصحيحة." },
-      href: "word.html",
-      cta: { en: "Start playing", th: "เริ่มเล่น", ar: "ابدأ اللعب" },
-    },
-  ],
+// เนื้อหาบทเรียน/แบบฝึก/หมวดฮะดีษ/แบบทดสอบ — โหลดจาก /api/items (คีย์ lessons) ตอนเปิดหน้า
+let lessonsData = {
+  alphabet: [],
+  diacritics: [],
+  diacriticsExamples: [],
+  vocab: [],
+  grammar: [],
+  reading: [],
+  exercises: [],
+  hadith: [],
+  hadithCategories: [],
+  hadithQuiz: [],
 };
 
 const TOKEN_KEY = "alfaris_token";
@@ -1110,29 +954,32 @@ document.querySelectorAll(".feature-tile").forEach((tile) => {
   });
 });
 
-// คลังข้อมูลสำหรับค้นหา (รวมทุกบทเรียนในเว็บไว้ในที่เดียว)
+// คลังข้อมูลสำหรับค้นหา (รวมทุกบทเรียนในเว็บไว้ในที่เดียว) — สร้างใหม่หลังโหลด /api/items
 const searchIndex = [];
 
-lessonsData.alphabet.forEach((item) => {
-  searchIndex.push({ tag: "tagAlphabet", tab: "arabic", ar: item.letter, main: item.name, hay: item.letter + " " + item.name.en + " " + item.name.th + " " + item.name.ar });
-});
-lessonsData.vocab.forEach((word) => {
-  searchIndex.push({ tag: "tagVocab", tab: "arabic", ar: word.ar, main: word.meaning, sub: { en: word.translit, th: word.translit, ar: word.translit }, hay: word.ar + " " + word.translit + " " + word.meaning.en + " " + word.meaning.th + " " + word.meaning.ar });
-});
-[["tagGrammar", lessonsData.grammar], ["tagReading", lessonsData.reading], ["tagExercise", lessonsData.exercises], ["tagQuiz", lessonsData.hadithQuiz]].forEach(([tag, rows]) => {
-  rows.forEach((row) => {
-    searchIndex.push({ tag, tab: "arabic", main: row.title, sub: row.desc, hay: row.title.en + " " + row.title.th + " " + row.title.ar + " " + row.desc.en + " " + row.desc.th + " " + row.desc.ar });
+function buildSearchIndex() {
+  searchIndex.length = 0;
+  lessonsData.alphabet.forEach((item) => {
+    searchIndex.push({ tag: "tagAlphabet", tab: "arabic", ar: item.letter, main: item.name, hay: item.letter + " " + item.name.en + " " + item.name.th + " " + item.name.ar });
   });
-});
-recommendedData.forEach((item) => {
-  searchIndex.push({ tag: "tagLesson", tab: item.goto, main: item.title, sub: item.desc, hay: item.title.en + " " + item.title.th + " " + item.title.ar + " " + item.desc.en + " " + item.desc.th + " " + item.desc.ar });
-});
-lessonsData.hadithCategories.forEach((category) => {
-  searchIndex.push({ tag: "tagCategory", tab: "hadith", main: category.title, sub: category.count, hay: category.title.en + " " + category.title.th + " " + category.title.ar });
-});
-lessonsData.hadith.forEach((hadith) => {
-  searchIndex.push({ tag: "tagHadith", tab: "hadith", ar: hadith.ar, main: hadith.translation, sub: hadith.source, hay: hadith.ar + " " + hadith.translation.en + " " + hadith.translation.th + " " + hadith.translation.ar + " " + hadith.source.en + " " + hadith.source.th });
-});
+  lessonsData.vocab.forEach((word) => {
+    searchIndex.push({ tag: "tagVocab", tab: "arabic", ar: word.ar, main: word.meaning, sub: { en: word.translit, th: word.translit, ar: word.translit }, hay: word.ar + " " + word.translit + " " + word.meaning.en + " " + word.meaning.th + " " + word.meaning.ar });
+  });
+  [["tagGrammar", lessonsData.grammar], ["tagReading", lessonsData.reading], ["tagExercise", lessonsData.exercises], ["tagQuiz", lessonsData.hadithQuiz]].forEach(([tag, rows]) => {
+    rows.forEach((row) => {
+      searchIndex.push({ tag, tab: "arabic", main: row.title, sub: row.desc, hay: row.title.en + " " + row.title.th + " " + row.title.ar + " " + row.desc.en + " " + row.desc.th + " " + row.desc.ar });
+    });
+  });
+  recommendedData.forEach((item) => {
+    searchIndex.push({ tag: "tagLesson", tab: item.goto, main: item.title, sub: item.desc, hay: item.title.en + " " + item.title.th + " " + item.title.ar + " " + item.desc.en + " " + item.desc.th + " " + item.desc.ar });
+  });
+  lessonsData.hadithCategories.forEach((category) => {
+    searchIndex.push({ tag: "tagCategory", tab: "hadith", main: category.title, sub: category.count, hay: category.title.en + " " + category.title.th + " " + category.title.ar });
+  });
+  lessonsData.hadith.forEach((hadith) => {
+    searchIndex.push({ tag: "tagHadith", tab: "hadith", ar: hadith.ar, main: hadith.translation, sub: hadith.source, hay: hadith.ar + " " + hadith.translation.en + " " + hadith.translation.th + " " + hadith.translation.ar + " " + hadith.source.en + " " + hadith.source.th });
+  });
+}
 
 function renderSearch(rawQuery) {
   const lang = currentLang;
@@ -2364,7 +2211,7 @@ async function loadMembers() {
   const token = localStorage.getItem(TOKEN_KEY);
   if (!token) return;
   try {
-    const response = await fetch("/api/items", { headers: { Authorization: "Bearer " + token } });
+    const response = await fetch("/api/members", { headers: { Authorization: "Bearer " + token } });
     if (!response.ok) return;
     const items = await response.json();
     const lang = currentLang;
@@ -2449,30 +2296,41 @@ for (let i = 0; i < sparkleCount; i++) {
 }
 
 // ===== พรีวิวคำศัพท์ 4 คำแรกบนหน้าแรก (ชุดเต็ม 180 คำอยู่ที่หน้า vocab.html) =====
-async function loadVocabPreview() {
+function renderVocabPreview(categories) {
   const wrap = document.getElementById("vocab-preview");
   if (!wrap) return;
-  try {
-    const response = await fetch("vocab.json");
-    if (!response.ok) throw new Error();
-    const data = await response.json();
-    const words = ((data.categories || [])[0] || { words: [] }).words.slice(0, 4);
-    wrap.innerHTML = "";
-    words.forEach((word) => {
-      const card = document.createElement("div");
-      card.className = "content-card vocab-card";
-      const ar = document.createElement("p");
-      ar.className = "vocab-ar";
-      ar.textContent = word.ar;
-      const meaning = document.createElement("p");
-      meaning.className = "vocab-meaning";
-      meaning.textContent = word.th;
-      card.append(ar, meaning);
-      wrap.appendChild(card);
-    });
-  } catch {
-    // โหลดข้อมูลไม่ได้ ปล่อยช่องนี้ว่างไว้
-  }
+  const words = ((categories || [])[0] || { words: [] }).words.slice(0, 4);
+  wrap.innerHTML = "";
+  words.forEach((word) => {
+    const card = document.createElement("div");
+    card.className = "content-card vocab-card";
+    const ar = document.createElement("p");
+    ar.className = "vocab-ar";
+    ar.textContent = word.ar;
+    const meaning = document.createElement("p");
+    meaning.className = "vocab-meaning";
+    meaning.textContent = word.th;
+    card.append(ar, meaning);
+    wrap.appendChild(card);
+  });
 }
 
-loadVocabPreview();
+// ===== โหลดรายการเนื้อหาทั้งหมดจาก /api/items (บทเรียน / แบบฝึก / คำศัพท์) =====
+async function loadItems() {
+  let vocabCategories = [];
+  try {
+    const response = await fetch("/api/items");
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    lessonsData = data.lessons || lessonsData;
+    vocabCategories = data.vocabCategories || [];
+  } catch {
+    // โหลดไม่ได้ ปล่อยรายการว่างไว้
+  }
+  buildSearchIndex();
+  renderContent();
+  renderSearch(searchInput.value);
+  renderVocabPreview(vocabCategories);
+}
+
+loadItems();

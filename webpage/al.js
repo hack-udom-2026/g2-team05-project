@@ -1,4 +1,4 @@
-// ===== แบบทดสอบเติมคำว่า ال: ใช้ข้อมูลโจทย์จาก al.json =====
+// ===== แบบทดสอบเติมคำว่า ال: ขอโจทย์จาก /api/items (คีย์ alQuiz) =====
 // ประโยคสั้น ๆ ที่เว้นช่องว่างหน้าคำนาม ให้เลือกคำที่เติม ال ได้ถูกต้องจาก 4 ตัวเลือก
 // ตัวเลือกผิดคือ ไม่เติม ال / อ่าน ล ไม่ถูกกฎ (จันทรคติ-สุริยคติ) / ใส่ همزة ผิดรูป — ตอบถูกได้ 1 คะแนน
 
@@ -207,10 +207,10 @@ document.querySelectorAll("#count-chips .hadith-chip").forEach((chip) => {
 
 async function load() {
   try {
-    const response = await fetch("al.json");
+    const response = await fetch("/api/items");
     if (!response.ok) throw new Error();
     const data = await response.json();
-    items = data.items || [];
+    items = data.alQuiz || [];
   } catch {
     items = [];
   }

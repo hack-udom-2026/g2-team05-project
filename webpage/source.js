@@ -1,4 +1,4 @@
-// ===== แบบทดสอบทายแหล่งอ้างอิงฮะดีษ: ใช้ข้อมูลชุดเดียวกับคลังฮะดีษ (hadiths.json) =====
+// ===== แบบทดสอบทายแหล่งอ้างอิงฮะดีษ: ใช้ข้อมูลชุดเดียวกับคลังฮะดีษ (จาก /api/items) =====
 // ดูตัวบทและคำแปล แล้วทายว่าใครเป็นผู้บันทึก — ทั้งคำตอบและตัวเลือกลวง
 // ดึงจากกลุ่มผู้บันทึกที่มีอยู่จริงในข้อมูลเท่านั้น (ไม่เติมหรือเดาเอง)
 
@@ -212,7 +212,7 @@ document.querySelectorAll("#count-chips .hadith-chip").forEach((chip) => {
 
 async function load() {
   try {
-    const response = await fetch("hadiths.json");
+    const response = await fetch("/api/items");
     if (!response.ok) throw new Error();
     const data = await response.json();
     // เล่นได้เฉพาะฮะดีษที่ข้อมูลครบและไม่ได้อยู่ในสถานะรอตรวจสอบ

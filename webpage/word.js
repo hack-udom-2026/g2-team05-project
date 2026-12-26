@@ -1,4 +1,4 @@
-// ===== แบบทดสอบต่อคำที่หายไป: ใช้ข้อมูล hadiths.json + words.json =====
+// ===== แบบทดสอบต่อคำที่หายไป: ใช้ข้อมูลจาก /api/items (hadiths + words) =====
 // ซ่อนคำหนึ่งคำไว้ทั้งในตัวบทอาหรับและคำแปลไทย แล้วให้เลือกคำที่หายไปจาก 4 ตัวเลือก
 // คำทุกคู่มาจากคำที่มีอยู่จริงในตัวบทของฮะดีษหมายเลขนั้น (ตรวจก่อนใช้ทุกครั้ง)
 
@@ -264,14 +264,13 @@ document.querySelectorAll("#count-chips .hadith-chip").forEach((chip) => {
 
 async function load() {
   try {
-    const [hRes, wRes] = await Promise.all([fetch("hadiths.json"), fetch("words.json")]);
-    if (!hRes.ok || !wRes.ok) throw new Error();
-    const hData = await hRes.json();
-    const wData = await wRes.json();
+    const response = await fetch("/api/items");
+    if (!response.ok) throw new Error();
+    const data = await response.json();
     hadithByNo = {};
-    (hData.hadiths || []).forEach((h) => (hadithByNo[h.no] = h));
+    (data.hadiths || []).forEach((h) => (hadithByNo[h.no] = h));
     // ใช้คู่คำเฉพาะที่คำอาหรับ/คำไทยมีอยู่จริงในฮะดีษหมายเลขนั้น (กันข้อมูลเพี้ยน)
-    pairs = (wData.words || []).filter((p) => {
+    pairs = (data.words || []).filter((p) => {
       const h = hadithByNo[p.no];
       return !!h && h.ar.includes(p.ar) && h.th.includes(p.th);
     });

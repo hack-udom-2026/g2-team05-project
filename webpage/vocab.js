@@ -1,4 +1,4 @@
-// ===== คลังคำศัพท์ภาษาอาหรับ: อ่าน vocab.json แล้วแสดงเป็นการ์ด 9 ใบ (หมวดละ 20 คำ) =====
+// ===== คลังคำศัพท์ภาษาอาหรับ: ขอข้อมูลจาก /api/items แล้วแสดงเป็นการ์ด 9 ใบ (หมวดละ 20 คำ) =====
 // ทุกคำมีเครื่องหมายสระ (التشكيل) และคำแปลภาษาไทย ตามข้อมูลในไฟล์เท่านั้น
 // กดหัวใจมุมขวาบนของแต่ละคำเพื่อบันทึกเป็นรายการโปรด (เก็บไว้ในเครื่องเหมือนระบบท่องจำฮะดีษ)
 
@@ -31,10 +31,10 @@ function makeFavButton(word) {
 
 async function load() {
   try {
-    const response = await fetch("vocab.json");
+    const response = await fetch("/api/items");
     if (!response.ok) throw new Error();
     const data = await response.json();
-    const categories = data.categories || [];
+    const categories = data.vocabCategories || [];
     document.getElementById("vocab-total").textContent = categories.reduce((sum, cat) => sum + cat.words.length, 0);
 
     wrap.innerHTML = "";
