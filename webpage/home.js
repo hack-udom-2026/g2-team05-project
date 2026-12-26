@@ -711,7 +711,7 @@ const tabOrder = ["home", "arabic", "hadith", "search", "profile", "settings"];
 
 function setTab(name, slideDir) {
   if (guestMode && (name === "profile" || name === "settings")) {
-    window.location.replace("index.html");
+    window.showSignupRequired();
     return;
   }
   if (slideDir === undefined) {
@@ -1061,6 +1061,10 @@ function renderDrawer(kind) {
 
 document.querySelectorAll(".feature-tile").forEach((tile) => {
   tile.addEventListener("click", () => {
+    if (!window.alfarisLoggedIn()) {
+      window.showSignupRequired();
+      return;
+    }
     const kind = tile.dataset.feature;
     if (openFeature === kind) {
       openFeature = null;
@@ -2660,8 +2664,18 @@ async function deleteStudyItem(id) {
   }
 }
 
+studyForm.addEventListener("click", (event) => {
+  if (window.alfarisLoggedIn()) return;
+  event.preventDefault();
+  window.showSignupRequired();
+}, true);
+
 studyForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!window.alfarisLoggedIn()) {
+    window.showSignupRequired();
+    return;
+  }
   const t = translations[currentLang];
   clearStudyErrors();
   clearStudyMessage();

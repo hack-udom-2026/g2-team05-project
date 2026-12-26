@@ -2701,6 +2701,17 @@ a.cat-row:active {
   color: var(--gold);
 }
 
+.signup-required-text {
+  margin: 0 0 20px;
+  font-size: calc(13.5px * var(--font-scale));
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+#signup-required-modal {
+  z-index: 200;
+}
+
 .sheet-label {
   display: block;
   margin: 0 0 6px;

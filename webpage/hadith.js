@@ -103,6 +103,10 @@ function buildCard(h) {
   copyBtn.addEventListener("click", () => copyHadith(h));
   const memBtn = makeButton("hcard-btn mem" + (memorized.has(h.no) ? " active" : ""), memorized.has(h.no) ? "ท่องจำแล้ว ✓" : "ท่องจำแล้ว");
   memBtn.addEventListener("click", () => {
+    if (!window.alfarisLoggedIn()) {
+      window.showSignupRequired();
+      return;
+    }
     if (memorized.has(h.no)) memorized.delete(h.no);
     else memorized.add(h.no);
     saveMemorized();
