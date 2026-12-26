@@ -8,7 +8,7 @@
   --fade-end: 68%;
   --card-bg: #14241f;
   --card-bg-deep: #0c1913;
-  --card-border: #24453a;
+  --card-border: #ffffff;
   --text-strong: #e9f0ea;
   --text-soft: #a9c2b4;
   --text-muted: #8faea0;
@@ -27,6 +27,7 @@
   --page-bg: #d7e6d5;
   --page-bg-center: #1b4433;
   --fade-end: 62%;
+  --card-border: #24453a;
 }
 
 /* ข้อความ/ปุ่มที่อยู่บนพื้นหลังโดยตรง (นอกการ์ด) ใช้สีอ่อนเพราะกลางจอเป็นเขียวเข้ม */
@@ -66,6 +67,7 @@
     --page-bg: #d7e6d5;
     --page-bg-center: #1b4433;
     --fade-end: 62%;
+    --card-border: #24453a;
   }
 
   :root[data-theme="system"] .home-page .site-name {

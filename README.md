@@ -1,9 +1,9 @@
 # AL-FARIS
 
 เว็บไซต์เรียนภาษาอาหรับและหะดีษ พร้อมระบบสมัครสมาชิก / เข้าสู่ระบบ / ออกจากระบบ
+https://hack-g2-team05-project.hack-udom-2026.workers.dev
 
-เว็บออนไลน์: https://hack-g2-team05-project.hack-udom-2026.workers.dev
-
+เว็บออนไลน์: 
 ## เทคโนโลยี (ตามกฎโปรเจกต์)
 
 - หน้าเว็บ: HTML + CSS + JavaScript ธรรมดา อยู่ใน `webpage/`
