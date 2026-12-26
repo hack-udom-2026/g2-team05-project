@@ -5162,3 +5162,89 @@ textarea.settings-input {
   font-size: 12px;
   color: var(--text-muted);
 }
+
+/* ===== ฟอนต์คำอธิบาย: ใช้ Prompt และขยายขนาดให้อ่านง่ายขึ้น ===== */
+.form-subtitle,
+.daily-detail,
+.rec-desc,
+.drawer-sub,
+.library-desc,
+.game-hint,
+.source-detail,
+.hadith-note,
+.result-sub,
+.progress-note,
+.danger-desc,
+.study-note,
+.my-item-note,
+.dposter-note {
+  font-family: "Prompt", "Noto Sans Thai", sans-serif;
+}
+
+.form-subtitle {
+  font-size: 17px;
+}
+
+.daily-detail {
+  font-size: 16px;
+}
+
+.rec-desc {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.drawer-sub {
+  font-size: 14.5px;
+}
+
+.library-desc {
+  font-size: 16.5px;
+}
+
+.game-hint {
+  font-size: 16px;
+}
+
+.source-detail {
+  font-size: 15.5px;
+}
+
+.hadith-note {
+  font-size: 16px;
+}
+
+.result-sub {
+  font-size: 15.5px;
+}
+
+.progress-note {
+  font-size: 16px;
+}
+
+.danger-desc {
+  font-size: 16px;
+}
+
+.study-note {
+  font-size: 15px;
+}
+
+.my-item-note {
+  font-size: 15px;
+}
+
+.dposter-note {
+  font-size: max(13px, 2.8cqw);
+}
+
+/* ===== ปัดสลับแท็บ: หน้าจอเลื่อนตามนิ้วขณะปัด ===== */
+.tab-panels.swipe-dragging {
+  overflow: hidden;
+}
+
+.tab-panel.swipe-dragging {
+  display: block !important;
+  animation: none !important;
+  will-change: transform;
+}

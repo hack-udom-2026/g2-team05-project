@@ -728,43 +728,171 @@ const swipeTabs = ["home", "arabic", "hadith", "profile"];
 let swipeStartX = 0;
 let swipeStartY = 0;
 let swipeTarget = null;
+let swipePanel = null;
+let swipePos = -1;
+let swipeNeighbor = null;
+let swipeDir = 0;
+let swipeWidth = 0;
+let swipeAxis = null;
+let swipeDragging = false;
+
+function canSwipeFrom(target) {
+  if (!target.closest(".tab-panels")) return null;
+  if (target.closest("input, textarea, select, .feature-drawer")) return null;
+  // ข้ามถ้าเริ่มปัดจากส่วนที่เลื่อนแนวนอนได้เอง (เช่น แถบชิป)
+  for (let node = target; node && node !== document.body; node = node.parentElement) {
+    if (node.clientWidth > 0 && node.scrollWidth > node.clientWidth + 4) {
+      const overflowX = getComputedStyle(node).overflowX;
+      if (overflowX === "auto" || overflowX === "scroll") return null;
+    }
+  }
+  const activePanel = document.querySelector(".tab-panel.active");
+  if (!activePanel) return null;
+  const pos = swipeTabs.indexOf(activePanel.id.replace("panel-", ""));
+  if (pos === -1) return null;
+  return { panel: activePanel, pos };
+}
+
+function cleanupSwipeDrag() {
+  const container = document.querySelector(".tab-panels");
+  [swipePanel, swipeNeighbor].forEach((panel) => {
+    if (!panel) return;
+    panel.classList.remove("swipe-dragging");
+    panel.style.position = "";
+    panel.style.top = "";
+    panel.style.left = "";
+    panel.style.width = "";
+    panel.style.transform = "";
+    panel.style.transition = "";
+  });
+  if (container) {
+    container.classList.remove("swipe-dragging");
+    container.style.height = "";
+    container.style.position = "";
+  }
+  swipeDragging = false;
+  swipeNeighbor = null;
+  swipePanel = null;
+  swipeDir = 0;
+}
+
+function startSwipeDrag(dx) {
+  const container = swipePanel.parentElement;
+  swipeDir = dx > 0 ? 1 : -1;
+  const nextPos = swipePos + swipeDir;
+  swipeNeighbor = nextPos >= 0 && nextPos < swipeTabs.length ? document.getElementById("panel-" + swipeTabs[nextPos]) : null;
+  swipeWidth = container.clientWidth;
+  container.classList.add("swipe-dragging");
+  container.style.position = "relative";
+  container.style.height = swipePanel.offsetHeight + "px";
+  [swipePanel, swipeNeighbor].forEach((panel) => {
+    if (!panel) return;
+    panel.classList.add("swipe-dragging");
+    panel.style.position = "absolute";
+    panel.style.top = "0";
+    panel.style.left = "0";
+    panel.style.width = "100%";
+    panel.style.transition = "none";
+  });
+  swipePanel.style.transform = "translateX(0px)";
+  if (swipeNeighbor) {
+    swipeNeighbor.style.transform = "translateX(" + (swipeDir === 1 ? -swipeWidth : swipeWidth) + "px)";
+  }
+  swipeDragging = true;
+}
+
+function updateSwipeDrag(dx) {
+  if (!swipePanel) return;
+  if (swipeNeighbor) {
+    swipePanel.style.transform = "translateX(" + dx + "px)";
+    swipeNeighbor.style.transform = "translateX(" + (dx - swipeDir * swipeWidth) + "px)";
+  } else {
+    swipePanel.style.transform = "translateX(" + dx * 0.25 + "px)";
+  }
+}
+
+function finishSwipeDrag(dx) {
+  const panel = swipePanel;
+  const neighbor = swipeNeighbor;
+  const dir = swipeDir;
+  const nextPos = swipePos + dir;
+  const shouldSwitch = !!neighbor && Math.abs(dx) >= 60 && Math.sign(dx) === dir;
+  const nextTab = shouldSwitch ? swipeTabs[nextPos] : null;
+
+  if (panel) panel.style.transition = "transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1)";
+  if (neighbor) neighbor.style.transition = "transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1)";
+  if (shouldSwitch) {
+    if (panel) panel.style.transform = "translateX(" + (dir === 1 ? swipeWidth : -swipeWidth) + "px)";
+    if (neighbor) neighbor.style.transform = "translateX(0px)";
+  } else {
+    if (panel) panel.style.transform = "translateX(0px)";
+    if (neighbor) neighbor.style.transform = "translateX(" + (dir === 1 ? -swipeWidth : swipeWidth) + "px)";
+  }
+
+  let done = false;
+  const once = () => {
+    if (done) return;
+    done = true;
+    cleanupSwipeDrag();
+    if (shouldSwitch) setTab(nextTab);
+  };
+  if (neighbor) neighbor.addEventListener("transitionend", once, { once: true });
+  setTimeout(once, 320);
+}
 
 document.addEventListener("touchstart", (event) => {
   if (event.touches.length !== 1) return;
   swipeStartX = event.touches[0].clientX;
   swipeStartY = event.touches[0].clientY;
   swipeTarget = event.target;
+  swipeAxis = null;
+  swipeDragging = false;
+  swipePanel = null;
+  swipePos = -1;
+  const ctx = canSwipeFrom(event.target);
+  if (ctx) {
+    swipePanel = ctx.panel;
+    swipePos = ctx.pos;
+  } else {
+    swipeTarget = null;
+  }
 }, { passive: true });
+
+document.addEventListener("touchmove", (event) => {
+  if (!swipeTarget || !swipePanel || event.touches.length !== 1) return;
+  const dx = event.touches[0].clientX - swipeStartX;
+  const dy = event.touches[0].clientY - swipeStartY;
+  if (!swipeAxis) {
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.5) swipeAxis = "x";
+    else {
+      swipeAxis = "y";
+      return;
+    }
+  }
+  if (swipeAxis !== "x") return;
+  if (event.cancelable) event.preventDefault();
+  if (!swipeDragging) startSwipeDrag(dx);
+  if (swipeDragging) updateSwipeDrag(dx);
+}, { passive: false });
 
 document.addEventListener("touchcancel", () => {
   swipeTarget = null;
+  swipeAxis = null;
+  if (swipeDragging) cleanupSwipeDrag();
 }, { passive: true });
 
 document.addEventListener("touchend", (event) => {
   const target = swipeTarget;
   swipeTarget = null;
-  if (!target) return;
-  const dx = event.changedTouches[0].clientX - swipeStartX;
-  const dy = event.changedTouches[0].clientY - swipeStartY;
-  // เอาเฉพาะท่าที่ปัดแนวนอนชัดเจน ไม่รบกวนการเลื่อนอ่านเนื้อหาแนวตั้ง
-  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-  // ข้ามถ้าเริ่มปัดจากนอกพื้นที่แท็บ (แผงลอง แถบเมนูล่าง) หรือช่องกรอกข้อความ หรือลิ้นชักฟีเจอร์
-  if (!target.closest(".tab-panels")) return;
-  if (target.closest("input, textarea, select, .feature-drawer")) return;
-  // ข้ามถ้าเริ่มปัดจากส่วนที่เลื่อนแนวนอนได้เอง (เช่น แถบชิป) ให้เลื่อนเนื้อหาส่วนนั้นแทนการสลับแท็บ
-  for (let node = target; node && node !== document.body; node = node.parentElement) {
-    if (node.clientWidth > 0 && node.scrollWidth > node.clientWidth + 4) {
-      const overflowX = getComputedStyle(node).overflowX;
-      if (overflowX === "auto" || overflowX === "scroll") return;
-    }
+  if (swipeDragging) {
+    const dx = event.changedTouches[0].clientX - swipeStartX;
+    swipeAxis = null;
+    finishSwipeDrag(dx);
+    return;
   }
-  const activePanel = document.querySelector(".tab-panel.active");
-  if (!activePanel) return;
-  const pos = swipeTabs.indexOf(activePanel.id.replace("panel-", ""));
-  if (pos === -1) return; // หน้าค้นหา/ตั้งค่า ไม่อยู่ในลำดับแท็บ ใช้ปุ่มย้อนกลับของหน้านั้นเอง
-  const next = dx > 0 ? pos + 1 : pos - 1;
-  if (next < 0 || next >= swipeTabs.length) return;
-  setTab(swipeTabs[next]);
+  swipeAxis = null;
+  if (!target) return;
 }, { passive: true });
 
 function updateDate() {

@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS likes (
 );
 
 -- รายการคำศัพท์และหะดีษของผู้ใช้ (เพิ่ม/แก้ไข/ลบผ่าน /api/items)
-CREATE TABLE IF NOT EXISTS user_items (
+CREATE TABLE IF NOT EXISTS items (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   owner_id INTEGER NOT NULL,
   type TEXT NOT NULL DEFAULT 'vocabulary',
@@ -64,4 +64,4 @@ CREATE TABLE IF NOT EXISTS user_items (
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX IF NOT EXISTS idx_user_items_owner ON user_items (owner_id);
+CREATE INDEX IF NOT EXISTS idx_items_owner ON items (owner_id);

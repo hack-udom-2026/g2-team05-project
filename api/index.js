@@ -121,7 +121,7 @@ function ready() {
         )`
       ).run();
       await env.DB.prepare(
-        `CREATE TABLE IF NOT EXISTS user_items (
+        `CREATE TABLE IF NOT EXISTS items (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           owner_id INTEGER NOT NULL,
           type TEXT NOT NULL DEFAULT 'vocabulary',
@@ -134,7 +134,20 @@ function ready() {
           updated_at TEXT NOT NULL DEFAULT (datetime('now'))
         )`
       ).run();
-      await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_user_items_owner ON user_items (owner_id)`).run();
+      await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_items_owner ON items (owner_id)`).run();
+      // ย้ายข้อมูลเดิมจากตาราง user_items (ถ้ามี) เข้าตาราง items ครั้งเดียว
+      try {
+        await env.DB.prepare(
+          `INSERT INTO items (owner_id, type, category, arabic, translation, note, payload, created_at, updated_at)
+           SELECT u.owner_id, u.type, u.category, u.arabic, u.translation, u.note, u.payload, u.created_at, u.updated_at
+           FROM user_items u
+           WHERE NOT EXISTS (
+             SELECT 1 FROM items i
+             WHERE i.owner_id = u.owner_id AND i.type = u.type AND i.arabic = u.arabic
+               AND i.translation = u.translation AND i.created_at = u.created_at
+           )`
+        ).run();
+      } catch {}
       // ฐานข้อมูลเดิมที่สร้างไว้ก่อนหน้า: เติมคอลัมน์ใหม่ให้ (ถ้ามีอยู่แล้วจะข้ามไปเอง)
       for (const column of ["bio TEXT", "username TEXT", "cover TEXT", "avatar_color TEXT", "avatar_url TEXT", "cover_url TEXT", "settings TEXT", "points INTEGER NOT NULL DEFAULT 0", "last_point_day TEXT"]) {
         await env.DB.prepare(`ALTER TABLE users ADD COLUMN ${column}`).run().catch(() => {});
@@ -189,6 +202,45 @@ function requireSession(res) {
   res.status(401).json({ error: "no_session" });
 }
 
+// รายการข้อมูลที่ผู้ใช้ต้องกรอกในหน้าบัญชี (ใช้ชื่อรายการใหม่ ไม่ซ้ำกับเนื้อหาบทเรียนเดิม)
+const ACCOUNT_FORM_ITEMS = [
+  {
+    name: "account_personal_info",
+    label: "ข้อมูลส่วนตัว",
+    description: "ชื่อ-นามสกุลและคำแนะนำตัว",
+    input: "text",
+    required: true,
+    autocomplete: "name",
+    maxlength: 60,
+  },
+  {
+    name: "account_password",
+    label: "รหัสผ่าน",
+    description: "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร",
+    input: "password",
+    required: true,
+    autocomplete: "new-password",
+    minlength: 8,
+  },
+  {
+    name: "account_email",
+    label: "อีเมล",
+    description: "อีเมลที่ใช้เข้าสู่ระบบ",
+    input: "email",
+    required: true,
+    autocomplete: "email",
+  },
+  {
+    name: "account_username",
+    label: "ชื่อผู้ใช้",
+    description: "ชื่อผู้ใช้ 3-20 ตัวอักษร a-z 0-9 หรือ _",
+    input: "text",
+    required: false,
+    autocomplete: "username",
+    maxlength: 20,
+  },
+];
+
 // เนื้อหาการเรียนทั้งหมดของเว็บ (อ่านได้โดยไม่ต้องเข้าสู่ระบบ)
 function contentPayload() {
   return {
@@ -199,6 +251,7 @@ function contentPayload() {
     lessons: lessonsData,
     alQuiz: alData.items,
     home: homeData,
+    accountFields: ACCOUNT_FORM_ITEMS,
   };
 }
 
@@ -234,7 +287,7 @@ function rowToItem(row) {
 async function ownItems(req) {
   const session = await readSession(req);
   if (!session) return [];
-  const rows = await env.DB.prepare("SELECT * FROM user_items WHERE owner_id = ? ORDER BY id").bind(session.user_id).all();
+  const rows = await env.DB.prepare("SELECT * FROM items WHERE owner_id = ? ORDER BY id").bind(session.user_id).all();
   return rows.results.map(rowToItem);
 }
 
@@ -324,6 +377,18 @@ function systemItems() {
       payload: cat,
     });
   });
+  ACCOUNT_FORM_ITEMS.forEach((field, i) => {
+    list.push({
+      id: 700000 + i,
+      type: "account_field",
+      owner: "system",
+      category: null,
+      arabic: "",
+      translation: field.label,
+      note: field.description,
+      payload: field,
+    });
+  });
   systemItemsCache = list;
   return list;
 }
@@ -380,7 +445,7 @@ app.get("/api/items", async (req, res) => {
 app.get("/api/items/:id", async (req, res) => {
   await ready();
   const id = Number(req.params.id);
-  const row = await env.DB.prepare("SELECT * FROM user_items WHERE id = ?").bind(id).first();
+  const row = await env.DB.prepare("SELECT * FROM items WHERE id = ?").bind(id).first();
   const item = rowToItem(row) || systemItems().find((entry) => entry.id === id);
   if (!item) return res.status(404).json({ error: "not_found" });
   res.json(item);
@@ -394,7 +459,7 @@ app.post("/api/items", async (req, res) => {
     return res.status(400).json({ error: "invalid_input" });
   }
   const row = await env.DB.prepare(
-    `INSERT INTO user_items (owner_id, type, category, arabic, translation, note, payload)
+    `INSERT INTO items (owner_id, type, category, arabic, translation, note, payload)
      VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING *`
   ).bind(session.user_id, data.type, data.category, data.arabic, data.translation, data.note, JSON.stringify(data.payload)).first();
   res.status(201).json(rowToItem(row));
@@ -404,7 +469,7 @@ app.put("/api/items/:id", async (req, res) => {
   const session = await readSession(req);
   if (!session) return requireSession(res);
   const id = Number(req.params.id);
-  const row = await env.DB.prepare("SELECT * FROM user_items WHERE id = ?").bind(id).first();
+  const row = await env.DB.prepare("SELECT * FROM items WHERE id = ?").bind(id).first();
   if (!row) {
     if (systemItems().some((entry) => entry.id === id)) return res.status(403).json({ error: "forbidden" });
     return res.status(404).json({ error: "not_found" });
@@ -415,7 +480,7 @@ app.put("/api/items/:id", async (req, res) => {
     return res.status(400).json({ error: "invalid_input" });
   }
   const updated = await env.DB.prepare(
-    `UPDATE user_items
+    `UPDATE items
      SET type = ?, category = ?, arabic = ?, translation = ?, note = ?, payload = ?, updated_at = datetime('now')
      WHERE id = ? RETURNING *`
   ).bind(data.type, data.category, data.arabic, data.translation, data.note, JSON.stringify(data.payload), id).first();
@@ -426,13 +491,13 @@ app.delete("/api/items/:id", async (req, res) => {
   const session = await readSession(req);
   if (!session) return requireSession(res);
   const id = Number(req.params.id);
-  const row = await env.DB.prepare("SELECT id, owner_id FROM user_items WHERE id = ?").bind(id).first();
+  const row = await env.DB.prepare("SELECT id, owner_id FROM items WHERE id = ?").bind(id).first();
   if (!row) {
     if (systemItems().some((entry) => entry.id === id)) return res.status(403).json({ error: "forbidden" });
     return res.status(404).json({ error: "not_found" });
   }
   if (row.owner_id !== session.user_id) return res.status(403).json({ error: "forbidden" });
-  await env.DB.prepare("DELETE FROM user_items WHERE id = ?").bind(id).run();
+  await env.DB.prepare("DELETE FROM items WHERE id = ?").bind(id).run();
   res.status(204).end();
 });
 
