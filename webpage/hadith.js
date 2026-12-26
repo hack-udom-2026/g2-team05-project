@@ -176,13 +176,31 @@ async function copyHadith(h) {
   }
 }
 
-document.querySelectorAll("#hadith-chips .hadith-chip").forEach((chip) => {
-  chip.addEventListener("click", () => {
-    currentCat = chip.dataset.cat;
-    document.querySelectorAll("#hadith-chips .hadith-chip").forEach((c) => c.classList.toggle("active", c === chip));
-    renderList();
+function selectCategory(cat, chip) {
+  currentCat = cat;
+  document.querySelectorAll("#hadith-chips .hadith-chip").forEach((c) => c.classList.toggle("active", c === chip));
+  renderList();
+}
+
+// สร้างปุ่มเลือกหมวดจากรายการที่ API ส่งมา (ไม่ฝังรายการหมวดไว้ในไฟล์หน้าเว็บ)
+function renderCategoryChips() {
+  const wrap = document.getElementById("hadith-chips");
+  wrap.innerHTML = "";
+  const addChip = (cat, label) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "hadith-chip" + (String(currentCat) === String(cat) ? " active" : "");
+    chip.dataset.cat = cat;
+    chip.textContent = label;
+    chip.addEventListener("click", () => selectCategory(cat, chip));
+    wrap.appendChild(chip);
+  };
+  addChip("all", "ทั้งหมด (" + hadiths.length + ")");
+  categories.forEach((c) => {
+    const count = hadiths.filter((h) => String(h.cat) === String(c.id)).length;
+    addChip(String(c.id), "หมวด " + c.id + " (" + count + ")");
   });
-});
+}
 
 searchEl.addEventListener("input", renderList);
 
@@ -204,21 +222,12 @@ async function load() {
     categories = [];
   }
   document.getElementById("hadith-total").textContent = hadiths.length;
-  // ป้ายหมวดบนปุ่มกรอง: ใส่จำนวนฮะดีษของแต่ละหมวด
-  const allChip = document.querySelector('#hadith-chips .hadith-chip[data-cat="all"]');
-  if (allChip) allChip.textContent = "ทั้งหมด (" + hadiths.length + ")";
-  categories.forEach((c) => {
-    const chip = document.querySelector('#hadith-chips .hadith-chip[data-cat="' + c.id + '"]');
-    if (chip) chip.textContent = "หมวด " + c.id + " (" + hadiths.filter((h) => h.cat === c.id).length + ")";
-  });
   // เปิดหน้าด้วยลิงก์ ?cat=N (จากรายการหมวดในหน้าแรก) ให้กรองหมวดนั้นทันที
   const urlCat = new URLSearchParams(window.location.search).get("cat");
   if (categories.some((c) => String(c.id) === urlCat)) {
     currentCat = urlCat;
-    document.querySelectorAll("#hadith-chips .hadith-chip").forEach((chip) => {
-      chip.classList.toggle("active", chip.dataset.cat === urlCat);
-    });
   }
+  renderCategoryChips();
   updateProgress();
   applyHideTh();
   renderList();

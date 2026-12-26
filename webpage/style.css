@@ -5088,3 +5088,77 @@ textarea.settings-input {
 .profile-edit-inline .settings-msg {
   margin: 10px 0 0;
 }
+
+/* ===== รายการของผู้ใช้ (แสดงในทุกหน้า) ===== */
+.my-items-section {
+  margin-top: 24px;
+}
+
+.my-items-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.my-items-empty {
+  padding: 14px;
+  border: 1px dashed var(--card-border);
+  border-radius: 12px;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.my-item {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.my-item-tag {
+  align-self: flex-start;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.my-item-tag.tag-hadith {
+  border-color: #7fb8a0;
+  color: #7fb8a0;
+}
+
+.my-item-ar {
+  margin: 0;
+  font-family: "Amiri", "Noto Sans Thai", serif;
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--gold-bright);
+  text-align: start;
+}
+
+.my-item-th {
+  margin: 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 14px;
+  color: var(--text-strong);
+}
+
+.my-item-note {
+  margin: 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+}

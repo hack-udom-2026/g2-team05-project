@@ -10,6 +10,7 @@ const feedbackEl = document.getElementById("source-feedback");
 const nextBtn = document.getElementById("next-btn");
 
 let pool = [];
+let categories = [];
 let allGroups = []; // กลุ่มผู้บันทึกที่มีจริงในข้อมูล ใช้ทำตัวเลือก
 let currentCat = "all";
 let currentCount = "10";
@@ -194,12 +195,28 @@ document.getElementById("practice-btn").addEventListener("click", () => {
 
 document.getElementById("setup-btn").addEventListener("click", showSetup);
 
-document.querySelectorAll("#cat-chips .hadith-chip").forEach((chip) => {
-  chip.addEventListener("click", () => {
-    currentCat = chip.dataset.cat;
-    document.querySelectorAll("#cat-chips .hadith-chip").forEach((c) => c.classList.toggle("active", c === chip));
+// สร้างปุ่มเลือกหมวดจากรายการที่ API ส่งมา
+function renderCategoryChips() {
+  const wrap = document.getElementById("cat-chips");
+  wrap.innerHTML = "";
+  const addChip = (cat, label) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "hadith-chip" + (String(currentCat) === String(cat) ? " active" : "");
+    chip.dataset.cat = cat;
+    chip.textContent = label;
+    chip.addEventListener("click", () => {
+      currentCat = cat;
+      wrap.querySelectorAll(".hadith-chip").forEach((c) => c.classList.toggle("active", c === chip));
+    });
+    wrap.appendChild(chip);
+  };
+  addChip("all", "ทั้งหมด (" + pool.length + ")");
+  categories.forEach((c) => {
+    const count = pool.filter((h) => String(h.cat) === String(c.id)).length;
+    addChip(String(c.id), "หมวด " + c.id + " (" + count + ")");
   });
-});
+}
 
 document.querySelectorAll("#count-chips .hadith-chip").forEach((chip) => {
   chip.addEventListener("click", () => {
@@ -217,18 +234,15 @@ async function load() {
     const data = await response.json();
     // เล่นได้เฉพาะฮะดีษที่ข้อมูลครบและไม่ได้อยู่ในสถานะรอตรวจสอบ
     pool = (data.hadiths || []).filter((h) => !h.pending && h.ar && h.th && h.source);
+    categories = data.hadithCategories || [];
     // เก็บกลุ่มผู้บันทึกที่มีจริงในข้อมูล ไว้ทำทั้งคำตอบและตัวเลือกลวง
     allGroups = [...new Set(pool.map((h) => groupLabel(recordersOf(h))))];
   } catch {
     pool = [];
+    categories = [];
     allGroups = [];
   }
-  // ใส่จำนวนบทของแต่ละหมวดบนปุ่มเลือกหมวด
-  document.querySelectorAll("#cat-chips .hadith-chip").forEach((chip) => {
-    const cat = chip.dataset.cat;
-    const count = cat === "all" ? pool.length : pool.filter((h) => String(h.cat) === cat).length;
-    chip.textContent = chip.textContent + " (" + count + ")";
-  });
+  renderCategoryChips();
   if (!pool.length) {
     document.querySelector(".game-hint").textContent = "ยังไม่มีข้อมูลฮะดีษในคลัง กลับไปดูที่หน้าคลังฮะดีษก่อน";
     document.getElementById("start-btn").disabled = true;

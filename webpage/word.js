@@ -15,6 +15,7 @@ const AR_BLANK = "ــــــ";
 const TH_BLANK = "______";
 
 let hadithByNo = {};
+let categories = [];
 let pairs = []; // คู่คำที่ผ่านการตรวจว่ามีอยู่จริงในตัวบท
 let currentCat = "all";
 let currentCount = "10";
@@ -246,12 +247,31 @@ document.getElementById("practice-btn").addEventListener("click", () => {
 
 document.getElementById("setup-btn").addEventListener("click", showSetup);
 
-document.querySelectorAll("#cat-chips .hadith-chip").forEach((chip) => {
-  chip.addEventListener("click", () => {
-    currentCat = chip.dataset.cat;
-    document.querySelectorAll("#cat-chips .hadith-chip").forEach((c) => c.classList.toggle("active", c === chip));
+// สร้างปุ่มเลือกหมวดจากรายการที่ API ส่งมา
+function renderCategoryChips() {
+  const wrap = document.getElementById("cat-chips");
+  wrap.innerHTML = "";
+  const playable = (cat) =>
+    Object.values(hadithByNo).filter(
+      (h) => !h.pending && h.ar && h.th && pairByNo(h.no) && (cat === "all" || String(h.cat) === String(cat))
+    ).length;
+  const addChip = (cat, label) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "hadith-chip" + (String(currentCat) === String(cat) ? " active" : "");
+    chip.dataset.cat = cat;
+    chip.textContent = label;
+    chip.addEventListener("click", () => {
+      currentCat = cat;
+      wrap.querySelectorAll(".hadith-chip").forEach((c) => c.classList.toggle("active", c === chip));
+    });
+    wrap.appendChild(chip);
+  };
+  addChip("all", "ทั้งหมด (" + playable("all") + ")");
+  categories.forEach((c) => {
+    addChip(String(c.id), "หมวด " + c.id + " (" + playable(String(c.id)) + ")");
   });
-});
+}
 
 document.querySelectorAll("#count-chips .hadith-chip").forEach((chip) => {
   chip.addEventListener("click", () => {
@@ -274,18 +294,13 @@ async function load() {
       const h = hadithByNo[p.no];
       return !!h && h.ar.includes(p.ar) && h.th.includes(p.th);
     });
+    categories = data.hadithCategories || [];
   } catch {
     hadithByNo = {};
+    categories = [];
     pairs = [];
   }
-  // ใส่จำนวนข้อที่เล่นได้ของแต่ละหมวดบนปุ่มเลือกหมวด
-  document.querySelectorAll("#cat-chips .hadith-chip").forEach((chip) => {
-    const cat = chip.dataset.cat;
-    const rows = Object.values(hadithByNo).filter(
-      (h) => !h.pending && h.ar && h.th && pairByNo(h.no) && (cat === "all" || String(h.cat) === cat)
-    );
-    chip.textContent = chip.textContent + " (" + rows.length + ")";
-  });
+  renderCategoryChips();
   if (!pairs.length) {
     document.querySelector(".game-hint").textContent = "ยังไม่มีข้อมูลคำหรับแบบทดสอบ กลับไปดูที่หน้าคลังฮะดีษก่อน";
     document.getElementById("start-btn").disabled = true;
