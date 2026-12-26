@@ -49,3 +49,19 @@ CREATE TABLE IF NOT EXISTS likes (
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (user_id, target_id)
 );
+
+-- รายการคำศัพท์และหะดีษของผู้ใช้ (เพิ่ม/แก้ไข/ลบผ่าน /api/items)
+CREATE TABLE IF NOT EXISTS user_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  owner_id INTEGER NOT NULL,
+  type TEXT NOT NULL DEFAULT 'vocabulary',
+  category INTEGER,
+  arabic TEXT NOT NULL,
+  translation TEXT NOT NULL,
+  note TEXT NOT NULL DEFAULT '',
+  payload TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_user_items_owner ON user_items (owner_id);

@@ -2535,6 +2535,10 @@ async function loadItems() {
   renderDaily();
   renderRecommended();
   renderProgress();
+  document.querySelectorAll(".feature-tile").forEach((tile) => {
+    const count = tile.querySelector(".feature-count");
+    if (count) count.textContent = (featureData[tile.dataset.feature] || []).length;
+  });
   renderContent();
   renderSearch(searchInput.value);
   renderVocabPreview(vocabCategories);

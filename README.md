@@ -18,7 +18,7 @@ https://hack-g2-team05-project.hack-udom-2026.workers.dev
 | สมัคร | `POST /api/signup` `{ fullname, email, password }` | 201 ได้ข้อมูลผู้ใช้ + token (เข้าสู่ระบบอัตโนมัติ) |
 | เข้าสู่ระบบ | `POST /api/login` `{ email, password }` | 200 ได้ token |
 | ดูข้อมูลตัวเอง | `GET /api/me` ใส่ header `Authorization: Bearer <token>` | 200 ข้อมูลของตัวเองเท่านั้น |
-| ดูเนื้อหาการเรียนทั้งหมด | `GET /api/items?view=site` | 200 เนื้อหาบนหน้าเว็บทั้งหมด (`hadiths`, `hadithCategories`, `vocabCategories`, `words`, `lessons`, `alQuiz`) ไม่ต้องเข้าสู่ระบบ — หน้าเว็บทุกหน้าขอรายการจากเส้นทางนี้ (`GET /api/content` ยังใช้ได้เหมือนเดิม) |
+| ดูเนื้อหาการเรียนทั้งหมด | `GET /api/items?view=site` | 200 เนื้อหาบนหน้าเว็บทั้งหมด (`hadiths`, `hadithCategories`, `vocabCategories`, `words`, `lessons`, `alQuiz`, `home`) ไม่ต้องเข้าสู่ระบบ — หน้าเว็บทุกหน้าขอรายการจากเส้นทางนี้ (`GET /api/content` ยังใช้ได้เหมือนเดิม) |
 | ดูรายการของฉัน | `GET /api/items` ใส่ header `Authorization: Bearer <token>` | 200 รายการคำศัพท์/หะดีษของตัวเอง (ไม่ใส่ token ได้ `[]`) |
 | กรอง/ค้นหาเนื้อหา | `GET /api/items?type=hadith&category=2&q=...` | 200 รายการเนื้อหาที่กรองแล้ว (`type`: `vocabulary`, `hadith`, `word`, `quiz`) |
 | ดูรายการเดียว | `GET /api/items/:id` | 200 รายการ · 404 ถ้าไม่พบ |
@@ -30,7 +30,8 @@ https://hack-g2-team05-project.hack-udom-2026.workers.dev
 
 - รหัสผ่านไม่ถูกเก็บในตาราง — เก็บเฉพาะค่า hash (PBKDF2) อ่านกลับเป็นรหัสจริงไม่ได้
 - token ของแต่ละคนเก็บในตาราง `sessions` ผู้ใช้แต่ละคนเห็น/แก้ไขได้เฉพาะข้อมูลของตัวเอง
-- ตาราง `users` และ `sessions` ถูกสร้างอัตโนมัติเมื่อ API เริ่มทำงาน (โครงสร้างดูได้ที่ `database/setup.sql`)
+- ตาราง `users`, `sessions` และ `user_items` ถูกสร้างอัตโนมัติเมื่อ API เริ่มทำงาน (โครงสร้างดูได้ที่ `database/setup.sql`)
+- รายการคำศัพท์/หะดีษที่ผู้ใช้เพิ่ม แก้ไข หรือลบ ผ่าน `/api/items` ถูกบันทึกถาวรในตาราง `user_items`
 
 ## การพาไปหน้าต่าง ๆ
 
