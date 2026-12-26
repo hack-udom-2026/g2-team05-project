@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>คลังฮะดีษ | AL-FARIS</title>
+  <link rel="icon" type="image/png" sizes="1024x1024" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="hadith-body" id="hadith-body">
+  <main class="hadith-page">
+    <div class="hadith-topbar">
+      <a class="icon-button hadith-back" href="home.html" aria-label="กลับหน้าหลัก">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </a>
+      <h1 class="hadith-title">คลังฮะดีษ</h1>
+      <span class="hadith-count" id="hadith-total">50</span>
+    </div>
+
+    <div class="content-card hadith-progress-card">
+      <div class="hadith-progress-top">
+        <span>ท่องจำแล้ว <b id="mem-count">0</b> / <span id="mem-total">50</span> ฮะดีษ</span>
+        <span id="mem-pct">0%</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="mem-bar" style="width: 0%"></div></div>
+    </div>
+
+    <div class="hadith-tools">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="hadith-search" placeholder="ค้นหา ชื่อเรื่อง / คำแปล / หมายเลข" autocomplete="off">
+      </div>
+      <div class="hadith-chips" id="hadith-chips">
+        <button type="button" class="hadith-chip active" data-cat="all">ทั้งหมด</button>
+        <button type="button" class="hadith-chip" data-cat="1">หมวด 1</button>
+        <button type="button" class="hadith-chip" data-cat="2">หมวด 2</button>
+        <button type="button" class="hadith-chip" data-cat="3">หมวด 3</button>
+        <button type="button" class="hadith-chip" data-cat="4">หมวด 4</button>
+        <button type="button" class="hadith-chip" data-cat="5">หมวด 5</button>
+      </div>
+      <button type="button" class="hadith-toggle" id="toggle-th">ซ่อนคำแปล</button>
+      <a class="hadith-game-link" href="game.html">แบบทดสอบจับคู่ฮะดีษ →</a>
+    </div>
+
+    <div class="hadith-list" id="hadith-list"></div>
+    <p class="hadith-empty hidden" id="hadith-empty">ไม่พบฮะดีษที่ค้นหา</p>
+  </main>
+
+  <script src="hadith.js"></script>
+</body>
+</html>

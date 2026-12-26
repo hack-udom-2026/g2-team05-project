@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>แบบทดสอบต่อคำที่หายไปในฮะดีษ | AL-FARIS</title>
+  <link rel="icon" type="image/png" sizes="1024x1024" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="hadith-body game-body">
+  <main class="hadith-page">
+    <div class="hadith-topbar">
+      <a class="icon-button hadith-back" href="hadith.html" aria-label="กลับคลังฮะดีษ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </a>
+      <h1 class="hadith-title">ต่อคำที่หายไป</h1>
+      <span class="hadith-count" id="word-step">0/0</span>
+    </div>
+
+    <!-- จอตั้งค่า: เลือกหมวดและจำนวนข้อ -->
+    <div class="content-card" id="setup-card">
+      <span class="card-tag">ตั้งค่าแบบทดสอบ</span>
+      <p class="game-label">เลือกหมวด</p>
+      <div class="hadith-chips" id="cat-chips">
+        <button type="button" class="hadith-chip active" data-cat="all">ทั้งหมด</button>
+        <button type="button" class="hadith-chip" data-cat="1">อีหม่าน (1-10)</button>
+        <button type="button" class="hadith-chip" data-cat="2">อัคลาก (11-20)</button>
+        <button type="button" class="hadith-chip" data-cat="3">ครอบครัว (21-30)</button>
+        <button type="button" class="hadith-chip" data-cat="4">สังคม (31-40)</button>
+        <button type="button" class="hadith-chip" data-cat="5">การงาน (41-50)</button>
+      </div>
+      <p class="game-label">เลือกจำนวนข้อ</p>
+      <div class="hadith-chips" id="count-chips">
+        <button type="button" class="hadith-chip active" data-count="10">10 ข้อ</button>
+        <button type="button" class="hadith-chip" data-count="20">20 ข้อ</button>
+        <button type="button" class="hadith-chip" data-count="all">ทั้งหมดในหมวด</button>
+      </div>
+      <p class="game-hint">ฮะดีษหนึ่งบทจะมีคำหายไปหนึ่งคำ ทั้งในตัวบทอาหรับและคำแปลไทย — เลือกคำที่หายไปจาก 4 ตัวเลือก ตอบถูกได้ 1 คะแนน</p>
+      <button type="button" class="game-start" id="start-btn">เริ่มแบบทดสอบ</button>
+    </div>
+
+    <!-- จอคำถาม: ตัวบท + คำแปลที่มีคำหายไป -->
+    <div id="play-card" class="hidden">
+      <div class="game-stats">
+        <span>คะแนน <b id="score-now">0</b></span>
+        <span id="word-progress">ข้อ 1/10</span>
+      </div>
+      <article class="content-card source-question">
+        <p class="source-ar" id="word-ar" dir="rtl" lang="ar"></p>
+        <p class="source-th" id="word-th"></p>
+        <p class="source-ask">คำที่หายไปคือคำใด?</p>
+      </article>
+      <div class="source-options" id="word-options"></div>
+      <div class="source-feedback hidden" id="word-feedback"></div>
+      <button type="button" class="game-start source-next hidden" id="next-btn">ข้อต่อไป</button>
+    </div>
+
+    <!-- จอสรุปผล -->
+    <div class="content-card hidden" id="result-card">
+      <span class="card-tag">จบแบบทดสอบ</span>
+      <p class="game-result-big" id="result-text"></p>
+      <p class="game-result-meta" id="result-meta"></p>
+      <p class="game-label">รายการข้อที่ตอบผิด</p>
+      <ul class="wrong-list" id="wrong-list"></ul>
+      <div class="game-result-actions">
+        <button type="button" class="game-start" id="practice-btn">ฝึกเฉพาะข้อที่ผิด</button>
+        <button type="button" class="game-start" id="retry-btn">เล่นอีกครั้ง</button>
+        <button type="button" class="game-back-link" id="setup-btn">เปลี่ยนหมวด/จำนวนข้อ</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="word.js"></script>
+</body>
+</html>

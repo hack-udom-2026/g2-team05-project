@@ -57,9 +57,6 @@ const translations = {
     searchResultsTitle: "RESULTS",
     searchHint: "Type to search — lessons, vocabulary, hadith.",
     searchNone: "No results found",
-    statFollowing: "Following",
-    statFollowers: "Followers",
-    statLikes: "Likes",
     editProfileTitle: "EDIT PROFILE",
     labelFullname: "FULL NAME",
     labelBio: "BIO",
@@ -236,9 +233,6 @@ const translations = {
     searchResultsTitle: "ผลการค้นหา",
     searchHint: "พิมพ์เพื่อค้นหา — บทเรียน คำศัพท์ หะดีษ",
     searchNone: "ไม่พบผลลัพธ์",
-    statFollowing: "ติดตามอยู่",
-    statFollowers: "ผู้ติดตาม",
-    statLikes: "ถูกใจ",
     editProfileTitle: "แก้ไขโปรไฟล์",
     labelFullname: "ชื่อ-นามสกุล",
     labelBio: "แนะนำตัว",
@@ -415,9 +409,6 @@ const translations = {
     searchResultsTitle: "النتائج",
     searchHint: "اكتب للبحث — دروس، مفردات، أحاديث",
     searchNone: "لا توجد نتائج",
-    statFollowing: "أتابع",
-    statFollowers: "المتابعون",
-    statLikes: "الإعجابات",
     editProfileTitle: "تعديل الملف الشخصي",
     labelFullname: "الاسم الكامل",
     labelBio: "نبذة",
@@ -669,9 +660,73 @@ const lessonsData = {
     { letter: "ت", name: { en: "Ta", th: "ตา", ar: "تاء" } },
     { letter: "ث", name: { en: "Tha", th: "ซา", ar: "ثاء" } },
     { letter: "ج", name: { en: "Jim", th: "จีม", ar: "جيم" } },
-    { letter: "ح", name: { en: "Ha", th: "ฮา", ar: "حاء" } },
+    { letter: "ح", name: { en: "Ha", th: "ฮอ", ar: "حاء" } },
     { letter: "خ", name: { en: "Kha", th: "คอ", ar: "خاء" } },
     { letter: "د", name: { en: "Dal", th: "ดาล", ar: "دال" } },
+    { letter: "ذ", name: { en: "Dhal", th: "ซาล", ar: "ذال" } },
+    { letter: "ر", name: { en: "Ra", th: "รอ", ar: "راء" } },
+    { letter: "ز", name: { en: "Zay", th: "ซัย", ar: "زاي" } },
+    { letter: "س", name: { en: "Sin", th: "ซีน", ar: "سين" } },
+    { letter: "ش", name: { en: "Shin", th: "ชีน", ar: "شين" } },
+    { letter: "ص", name: { en: "Sad", th: "ซอด", ar: "صاد" } },
+    { letter: "ض", name: { en: "Dad", th: "ดอด", ar: "ضاد" } },
+    { letter: "ط", name: { en: "Ta", th: "ตอ", ar: "طاء" } },
+    { letter: "ظ", name: { en: "Za", th: "โซ", ar: "ظاء" } },
+    { letter: "ع", name: { en: "Ayn", th: "อัยน์", ar: "عين" } },
+    { letter: "غ", name: { en: "Ghayn", th: "ไกน์", ar: "غين" } },
+    { letter: "ف", name: { en: "Fa", th: "ฟา", ar: "فاء" } },
+    { letter: "ق", name: { en: "Qaf", th: "กอฟ", ar: "قاف" } },
+    { letter: "ك", name: { en: "Kaf", th: "กาฟ", ar: "كاف" } },
+    { letter: "ل", name: { en: "Lam", th: "ลาม", ar: "لام" } },
+    { letter: "م", name: { en: "Mim", th: "มีม", ar: "ميم" } },
+    { letter: "ن", name: { en: "Nun", th: "นูน", ar: "نون" } },
+    { letter: "ه", name: { en: "Ha", th: "ฮา", ar: "هاء" } },
+    { letter: "و", name: { en: "Waw", th: "วาว", ar: "واو" } },
+    { letter: "ي", name: { en: "Ya", th: "ยา", ar: "ياء" } },
+  ],
+  diacritics: [
+    {
+      title: { ar: "الحَرَكَاتُ الْقَصِيرَةُ", th: "สระสั้น" },
+      layout: "grid",
+      items: [
+        { sym: "َ", name: { ar: "فَتْحَةٌ", th: "ฟัตฮะฮ์" }, note: "เสียงสั้น \"อะ\" เช่น بَ (บะ)" },
+        { sym: "ِ", name: { ar: "كَسْرَةٌ", th: "กัสเราะฮ์" }, note: "เสียงสั้น \"อิ\" เช่น بِ (บิ)" },
+        { sym: "ُ", name: { ar: "ضَمَّةٌ", th: "ดัมมะฮ์" }, note: "เสียงสั้น \"อุ\" เช่น بُ (บุ)" },
+      ],
+    },
+    {
+      title: { ar: "الْمُدُودُ", th: "สระยาว (อัลมุดูด)" },
+      layout: "grid",
+      items: [
+        { sym: "ا", name: { ar: "أَلِفُ الْمَدِّ", th: "อะลิฟุลมัดดิ" }, note: "ฟัตฮะฮ์ยืดเป็น \"อา\" เช่น بَا (บา)" },
+        { sym: "ي", name: { ar: "يَاءُ الْمَدِّ", th: "ยาอุลมัดดิ" }, note: "กัสเราะฮ์ยืดเป็น \"อี\" เช่น بِي (บี)" },
+        { sym: "و", name: { ar: "وَاوُ الْمَدِّ", th: "เวาวุลมัดดิ" }, note: "ดัมมะฮ์ยืดเป็น \"อู\" เช่น بُو (บู)" },
+      ],
+    },
+    {
+      title: { ar: "عَلَامَاتٌ أُخْرَى", th: "สัญลักษณ์อื่น ๆ" },
+      layout: "rows",
+      items: [
+        { sym: "ْ", name: { ar: "سُكُونٌ", th: "ซูกูน" }, note: "ตัวสะกด ไม่ออกเสียงสระ เช่น بْ (บฺ)" },
+        { sym: "ّ", name: { ar: "شَدَّةٌ", th: "ชัดดะฮ์" }, note: "ออกเสียงตัวเดิมซ้ำสองครั้ง เช่น بّ (บบฺ)" },
+        { sym: "ً", name: { ar: "فَتْحَتَانِ", th: "ฟัตฮะตาน" }, note: "สองฟัตฮะฮ์ เสียง \"อัน\" เช่น بًا (บัน)" },
+        { sym: "ٍ", name: { ar: "كَسْرَتَانِ", th: "กัสเราะตาน" }, note: "สองกัสเราะฮ์ เสียง \"อิน\" เช่น بٍ (บิน)" },
+        { sym: "ٌ", name: { ar: "ضَمَّتَانِ", th: "ดัมมะตาน" }, note: "สองดัมมะฮ์ เสียง \"อุน\" เช่น بٌ (บุน)" },
+        { sym: "ٓ", name: { ar: "مَدَّةٌ", th: "มัดดะฮ์" }, note: "ยืดเสียง \"อา\" ให้ยาวพิเศษ เช่น قُرْآن (กุรอาน)" },
+        { sym: "ٰ", name: { ar: "أَلِفٌ خَنْجَرِيَّةٌ", th: "อะลิฟ คันญะรียะฮ์" }, note: "อะลิฟเล็กรูปกริช เสียง \"อา\" โดยไม่เขียนเต็มรูป เช่น هَٰذَا (ฮาซา)" },
+      ],
+    },
+  ],
+  diacriticsExamples: [
+    { ar: "بَ", th: "บะ" },
+    { ar: "بِ", th: "บิ" },
+    { ar: "بُ", th: "บุ" },
+    { ar: "بَا", th: "บา" },
+    { ar: "بِي", th: "บี" },
+    { ar: "بُو", th: "บู" },
+    { ar: "بْ", th: "บฺ" },
+    { ar: "بّ", th: "บบฺ" },
+    { ar: "بًا", th: "บัน" },
   ],
   vocab: [
     { ar: "مَرْحَبًا", translit: "marḥaban", meaning: { en: "Hello", th: "สวัสดี", ar: "تحية" } },
@@ -736,23 +791,30 @@ const lessonsData = {
     },
   ],
   hadithCategories: [
-    { title: { en: "Faith (Iman)", th: "อีมาน (ความเชื่อ)", ar: "الإيمان" }, count: { en: "12 hadith", th: "12 หะดีษ", ar: "١٢ حديثًا" } },
-    { title: { en: "Worship (Ibadah)", th: "อิบาดะฮ์ (การภักดี)", ar: "العبادة" }, count: { en: "18 hadith", th: "18 หะดีษ", ar: "١٨ حديثًا" } },
-    { title: { en: "Manners (Akhlaq)", th: "อัคลาก (มารยาท)", ar: "الأخلاق" }, count: { en: "15 hadith", th: "15 หะดีษ", ar: "١٥ حديثًا" } },
-    { title: { en: "Knowledge (Ilm)", th: "อัลอิลม์ (ความรู้)", ar: "العلم" }, count: { en: "9 hadith", th: "9 หะดีษ", ar: "٩ أحاديث" } },
+    { cat: 1, title: { en: "Intention & Faith", th: "เจตนา ความศรัทธา และหลักการพื้นฐาน", ar: "النية والإيمان" }, count: { en: "10 hadith (1-10)", th: "10 หะดีษ (บทที่ 1-10)", ar: "١٠ أحاديث (١-١٠)" } },
+    { cat: 2, title: { en: "Manners & Morals", th: "มารยาท จริยธรรม และการขัดเกลาจิตใจ", ar: "الأخلاق والآداب" }, count: { en: "10 hadith (11-20)", th: "10 หะดีษ (บทที่ 11-20)", ar: "١٠ أحاديث (١١-٢٠)" } },
+    { cat: 3, title: { en: "Family & Kinship", th: "ครอบครัว บิดามารดา คู่ครอง และเครือญาติ", ar: "الأسرة والأرحام" }, count: { en: "10 hadith (21-30)", th: "10 หะดีษ (บทที่ 21-30)", ar: "١٠ أحاديث (٢١-٣٠)" } },
+    { cat: 4, title: { en: "Society & Neighbors", th: "สังคม เพื่อนบ้าน และการอยู่ร่วมกัน", ar: "المجتمع والجيران" }, count: { en: "10 hadith (31-40)", th: "10 หะดีษ (บทที่ 31-40)", ar: "١٠ أحاديث (٣١-٤٠)" } },
+    { cat: 5, title: { en: "Work & Trade", th: "การงาน การค้าขาย และทรัพย์สิน", ar: "العمل والتجارة" }, count: { en: "10 hadith (41-50)", th: "10 หะดีษ (บทที่ 41-50)", ar: "١٠ أحاديث (٤١-٥٠)" } },
   ],
   hadithQuiz: [
     {
       title: { en: "Match hadith to translation", th: "จับคู่หะดีษกับคำแปล", ar: "طابق الحديث بترجمته" },
-      desc: { en: "Choose the correct Thai translation of each hadith.", th: "เลือกคำแปลภาษาไทยที่ถูกต้องของแต่ละหะดีษ", ar: "اختر الترجمة الصحيحة لكل حديث." },
+      desc: { en: "Match each Thai translation with its Arabic text. +10 for correct, -2 for wrong.", th: "จับคู่คำแปลไทยกับตัวบทอาหรับของแต่ละหะดีษ ถูก +10 ผิด -2", ar: "طابق كل ترجمة تايلاندية مع نصها العربي." },
+      href: "game.html",
+      cta: { en: "Start playing", th: "เริ่มเล่น", ar: "ابدأ اللعب" },
     },
     {
       title: { en: "Guess the source", th: "ทายแหล่งอ้างอิง", ar: "حدد المصدر" },
       desc: { en: "Which book is this hadith from?", th: "หะดีษนี้มาจากเล่มใด", ar: "من أي كتاب هذا الحديث؟" },
+      href: "source.html",
+      cta: { en: "Start playing", th: "เริ่มเล่น", ar: "ابدأ اللعب" },
     },
     {
-      title: { en: "Words inside hadith", th: "ความหมายศัพท์ในหะดีษ", ar: "معاني المفردات" },
-      desc: { en: "What does this word in the hadith mean?", th: "คำนี้ในหะดีษมีความหมายว่าอะไร", ar: "ما معنى هذه الكلمة في الحديث؟" },
+      title: { en: "Fill in the missing word", th: "ต่อคำที่หายไป", ar: "أكمل الكلمة الناقصة" },
+      desc: { en: "A word is missing from both the hadith and its Thai translation — pick the right one.", th: "มีคำหายไปทั้งในตัวบทอาหรับและคำแปลไทย เลือกคำที่ถูกต้องจาก 4 ตัวเลือก", ar: "كلمة مفقودة في الحديث وترجمته — اختر الصحيحة." },
+      href: "word.html",
+      cta: { en: "Start playing", th: "เริ่มเล่น", ar: "ابدأ اللعب" },
     },
   ],
 };
@@ -851,6 +913,7 @@ function setTab(name) {
     panel.classList.toggle("active", panel.id === "panel-" + name);
   });
   setNav(name);
+  updateMenuActive();
   document.getElementById("home-header").classList.toggle("compact", name === "profile" || name === "settings");
   window.scrollTo({ top: 0 });
   if (name === "search") {
@@ -867,6 +930,51 @@ document.addEventListener("click", (event) => {
   const target = event.target.closest("[data-goto]");
   if (target) setTab(target.dataset.goto);
 });
+
+// ปัดนิ้วซ้าย-ขวาเพื่อสลับแท็บหลัก (หน้าหลัก → เรียนอาหรับ → เรียนฮาดิษ → ข้อมูลผู้ใช้)
+// ปัดขวา = ไปแท็บถัดไป, ปัดซ้าย = กลับแท็บก่อนหน้า (อยู่สุดแท็บแล้วไม่ทำอะไร)
+const swipeTabs = ["home", "arabic", "hadith", "profile"];
+let swipeStartX = 0;
+let swipeStartY = 0;
+let swipeTarget = null;
+
+document.addEventListener("touchstart", (event) => {
+  if (event.touches.length !== 1) return;
+  swipeStartX = event.touches[0].clientX;
+  swipeStartY = event.touches[0].clientY;
+  swipeTarget = event.target;
+}, { passive: true });
+
+document.addEventListener("touchcancel", () => {
+  swipeTarget = null;
+}, { passive: true });
+
+document.addEventListener("touchend", (event) => {
+  const target = swipeTarget;
+  swipeTarget = null;
+  if (!target) return;
+  const dx = event.changedTouches[0].clientX - swipeStartX;
+  const dy = event.changedTouches[0].clientY - swipeStartY;
+  // เอาเฉพาะท่าที่ปัดแนวนอนชัดเจน ไม่รบกวนการเลื่อนอ่านเนื้อหาแนวตั้ง
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  // ข้ามถ้าเริ่มปัดจากนอกพื้นที่แท็บ (แผงลอง แถบเมนูล่าง) หรือช่องกรอกข้อความ หรือลิ้นชักฟีเจอร์
+  if (!target.closest(".tab-panels")) return;
+  if (target.closest("input, textarea, select, .feature-drawer")) return;
+  // ข้ามถ้าเริ่มปัดจากส่วนที่เลื่อนแนวนอนได้เอง (เช่น แถบชิป) ให้เลื่อนเนื้อหาส่วนนั้นแทนการสลับแท็บ
+  for (let node = target; node && node !== document.body; node = node.parentElement) {
+    if (node.clientWidth > 0 && node.scrollWidth > node.clientWidth + 4) {
+      const overflowX = getComputedStyle(node).overflowX;
+      if (overflowX === "auto" || overflowX === "scroll") return;
+    }
+  }
+  const activePanel = document.querySelector(".tab-panel.active");
+  if (!activePanel) return;
+  const pos = swipeTabs.indexOf(activePanel.id.replace("panel-", ""));
+  if (pos === -1) return; // หน้าค้นหา/ตั้งค่า ไม่อยู่ในลำดับแท็บ ใช้ปุ่มย้อนกลับของหน้านั้นเอง
+  const next = dx > 0 ? pos + 1 : pos - 1;
+  if (next < 0 || next >= swipeTabs.length) return;
+  setTab(swipeTabs[next]);
+}, { passive: true });
 
 function updateDate() {
   const locale = { en: "en-GB", th: "th-TH", ar: "ar" }[currentLang];
@@ -1125,9 +1233,6 @@ async function loadStats() {
     const response = await fetch("/api/stats", { headers: { Authorization: "Bearer " + token } });
     if (!response.ok) return;
     const stats = await response.json();
-    document.getElementById("stat-following").textContent = stats.following;
-    document.getElementById("stat-followers").textContent = stats.followers;
-    document.getElementById("stat-likes").textContent = stats.likes;
     document.getElementById("points-count").textContent = stats.points;
     const level = Math.floor((stats.points || 0) / 100) + 1;
     document.getElementById("level-badge").textContent = translations[currentLang].levelLabel + level;
@@ -1136,7 +1241,6 @@ async function loadStats() {
 
 function closeAllProfilePanels() {
   document.getElementById("notif-panel").classList.add("hidden");
-  document.getElementById("profile-menu").classList.add("hidden");
   document.getElementById("edit-sheet").classList.add("hidden");
   document.getElementById("cover-sheet").classList.add("hidden");
 }
@@ -1972,17 +2076,6 @@ document.getElementById("points-btn").addEventListener("click", () => {
   showToast(translations[currentLang].pointsToast.replace("{n}", currentUser.points || 0));
 });
 
-// เมนูจากปุ่มแฮมเบอร์เกอร์ + ปุ่มเพิ่มเพื่อน
-document.getElementById("profile-menu-btn").addEventListener("click", () => {
-  const menu = document.getElementById("profile-menu");
-  const willOpen = menu.classList.contains("hidden");
-  closeAllProfilePanels();
-  if (willOpen) {
-    renderUserMenu();
-    menu.classList.remove("hidden");
-  }
-});
-
 function goToMembers() {
   closeAllProfilePanels();
   setTab("home");
@@ -1993,9 +2086,6 @@ function goToMembers() {
 
 document.getElementById("menu-edit").addEventListener("click", openEditSheet);
 document.getElementById("add-friend-btn").addEventListener("click", goToMembers);
-
-// ปุ่มปิดเมนูผู้ใช้ (X)
-document.getElementById("menu-close").addEventListener("click", () => closeAllProfilePanels());
 
 // รายการเมนูผู้ใช้: พาไปหน้าโปรไฟล์ หรือหมวดตั้งค่าของตัวเองโดยตรง
 document.querySelectorAll("#profile-menu [data-menu-goto]").forEach((item) => {
@@ -2019,7 +2109,6 @@ function openSettingsAbout() {
 document.addEventListener("click", (event) => {
   if (event.target.closest(".glass-btn") || event.target.closest(".dropdown") || event.target.closest(".sheet-card")) return;
   document.getElementById("notif-panel").classList.add("hidden");
-  document.getElementById("profile-menu").classList.add("hidden");
 });
 
 function fillRows(listId, rows) {
@@ -2032,7 +2121,27 @@ function fillRows(listId, rows) {
     title.textContent = row.title[lang];
     const desc = document.createElement("p");
     desc.textContent = row.desc[lang];
-    li.append(title, desc);
+    if (row.href) {
+      const link = document.createElement("a");
+      link.className = "row-link";
+      link.href = row.href;
+      if (row.cta) {
+        link.classList.add("has-cta");
+        li.classList.add("has-row-cta");
+        const cta = document.createElement("span");
+        cta.className = "row-cta";
+        cta.textContent = row.cta[lang];
+        const text = document.createElement("div");
+        text.className = "row-text";
+        text.append(title, desc);
+        link.append(text, cta);
+      } else {
+        link.append(title, desc);
+      }
+      li.appendChild(link);
+    } else {
+      li.append(title, desc);
+    }
     list.appendChild(li);
   });
 }
@@ -2043,34 +2152,78 @@ function renderContent() {
   const alphabetList = document.getElementById("alphabet-list");
   alphabetList.innerHTML = "";
   lessonsData.alphabet.forEach((item) => {
-    const letterCard = document.createElement("div");
-    letterCard.className = "content-card alphabet-card";
+    const tile = document.createElement("div");
+    tile.className = "poster-tile";
     const letter = document.createElement("p");
-    letter.className = "alphabet-letter";
+    letter.className = "poster-letter";
     letter.textContent = item.letter;
     const name = document.createElement("p");
-    name.className = "alphabet-name";
+    name.className = "poster-name";
     name.textContent = item.name[lang];
-    letterCard.append(letter, name);
-    alphabetList.appendChild(letterCard);
+    tile.append(letter, name);
+    alphabetList.appendChild(tile);
   });
 
-  const vocabList = document.getElementById("vocab-list");
-  vocabList.innerHTML = "";
-  lessonsData.vocab.forEach((word) => {
-    const vocabCard = document.createElement("div");
-    vocabCard.className = "content-card vocab-card";
-    const arWord = document.createElement("p");
-    arWord.className = "vocab-ar";
-    arWord.textContent = word.ar;
-    const translit = document.createElement("p");
-    translit.className = "vocab-translit";
-    translit.textContent = word.translit;
-    const meaning = document.createElement("p");
-    meaning.className = "vocab-meaning";
-    meaning.textContent = word.meaning[lang];
-    vocabCard.append(arWord, translit, meaning);
-    vocabList.appendChild(vocabCard);
+  // โปสเตอร์ฮารากะฮ์: สระสั้น / สระยาว / สัญลักษณ์อื่น ๆ + แถบตัวอย่าง
+  const dSectionsEl = document.getElementById("diacritics-sections");
+  dSectionsEl.innerHTML = "";
+  lessonsData.diacritics.forEach((section) => {
+    const secEl = document.createElement("div");
+    secEl.className = "dposter-section";
+    const titleEl = document.createElement("p");
+    titleEl.className = "dposter-sec-title";
+    const arTitle = document.createElement("span");
+    arTitle.dir = "rtl";
+    arTitle.lang = "ar";
+    arTitle.textContent = section.title.ar;
+    const thTitle = document.createElement("span");
+    thTitle.textContent = section.title.th;
+    titleEl.append(arTitle, thTitle);
+    secEl.appendChild(titleEl);
+
+    const itemsEl = document.createElement("div");
+    itemsEl.className = section.layout === "rows" ? "dposter-rows" : "dposter-grid";
+    section.items.forEach((item) => {
+      const cell = document.createElement("div");
+      cell.className = section.layout === "rows" ? "dposter-row" : "dposter-cell";
+      const sym = document.createElement("p");
+      sym.className = "dposter-sym";
+      sym.dir = "rtl";
+      sym.lang = "ar";
+      // เครื่องหมายเดี่ยววางบนวงกลมจุด (◌) เพื่อให้เห็นรูปเครื่องหมายชัดเจน ส่วนตัวอักษรเต็มแสดงตามตัวจริง
+      sym.textContent = /[\u0621-\u063A\u0641-\u064A]/.test(item.sym) ? item.sym : "\u25CC" + item.sym;
+      const nameAr = document.createElement("p");
+      nameAr.className = "dposter-name-ar";
+      nameAr.dir = "rtl";
+      nameAr.lang = "ar";
+      nameAr.textContent = item.name.ar;
+      const nameTh = document.createElement("p");
+      nameTh.className = "dposter-name-th";
+      nameTh.textContent = item.name.th;
+      const note = document.createElement("p");
+      note.className = "dposter-note";
+      note.textContent = item.note;
+      cell.append(sym, nameAr, nameTh, note);
+      itemsEl.appendChild(cell);
+    });
+    secEl.appendChild(itemsEl);
+    dSectionsEl.appendChild(secEl);
+  });
+
+  const dExamplesEl = document.getElementById("diacritics-examples");
+  dExamplesEl.innerHTML = "";
+  lessonsData.diacriticsExamples.forEach((example) => {
+    const chip = document.createElement("div");
+    chip.className = "dposter-chip";
+    const ar = document.createElement("span");
+    ar.dir = "rtl";
+    ar.lang = "ar";
+    ar.textContent = example.ar;
+    const label = document.createElement("span");
+    label.className = "dposter-chip-label";
+    label.textContent = example.th;
+    chip.append(ar, label);
+    dExamplesEl.appendChild(chip);
   });
 
   fillRows("grammar-list", lessonsData.grammar);
@@ -2082,13 +2235,16 @@ function renderContent() {
   hadithCatList.innerHTML = "";
   lessonsData.hadithCategories.forEach((category) => {
     const li = document.createElement("li");
-    li.className = "cat-row";
+    const link = document.createElement("a");
+    link.className = "cat-row";
+    link.href = "hadith.html?cat=" + category.cat;
     const title = document.createElement("h4");
     title.textContent = category.title[lang];
     const count = document.createElement("span");
     count.className = "cat-count";
     count.textContent = category.count[lang];
-    li.append(title, count);
+    link.append(title, count);
+    li.appendChild(link);
     hadithCatList.appendChild(li);
   });
 
@@ -2177,6 +2333,7 @@ async function loadUser() {
     }
     fillWelcome();
     renderProfilePage();
+    renderUserMenu();
     loadStats();
     const notifData = await fetchNotifications();
     if (notifData) updateNotifBadge(notifData.count);
@@ -2264,6 +2421,10 @@ document.querySelectorAll(".lang-switch button").forEach((button) => {
 setLang(currentLang);
 loadUser().then(loadMembers);
 
+// เปิดหน้าแรกพร้อมแท็บที่กำหนด เช่น home.html?tab=arabic (ลิงก์กลับจากหน้าคลังคำศัพท์)
+const urlTab = new URLSearchParams(window.location.search).get("tab");
+if (urlTab && document.getElementById("panel-" + urlTab)) setTab(urlTab);
+
 const sparklesLayer = document.getElementById("sparkles");
 const sparkleCount = 24;
 
@@ -2282,3 +2443,32 @@ for (let i = 0; i < sparkleCount; i++) {
   sparkle.style.animationDelay = -Math.random() * duration + "s";
   sparklesLayer.appendChild(sparkle);
 }
+
+// ===== พรีวิวคำศัพท์ 4 คำแรกบนหน้าแรก (ชุดเต็ม 180 คำอยู่ที่หน้า vocab.html) =====
+async function loadVocabPreview() {
+  const wrap = document.getElementById("vocab-preview");
+  if (!wrap) return;
+  try {
+    const response = await fetch("vocab.json");
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    const words = ((data.categories || [])[0] || { words: [] }).words.slice(0, 4);
+    wrap.innerHTML = "";
+    words.forEach((word) => {
+      const card = document.createElement("div");
+      card.className = "content-card vocab-card";
+      const ar = document.createElement("p");
+      ar.className = "vocab-ar";
+      ar.textContent = word.ar;
+      const meaning = document.createElement("p");
+      meaning.className = "vocab-meaning";
+      meaning.textContent = word.th;
+      card.append(ar, meaning);
+      wrap.appendChild(card);
+    });
+  } catch {
+    // โหลดข้อมูลไม่ได้ ปล่อยช่องนี้ว่างไว้
+  }
+}
+
+loadVocabPreview();

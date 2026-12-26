@@ -655,7 +655,9 @@ form {
   .logo-glow,
   .logo-rays,
   .soft-in,
-  .streak-badge svg {
+  .streak-badge svg,
+  .user-menu,
+  .match-card {
     animation: none;
   }
 
@@ -1009,6 +1011,11 @@ button.content-card {
   gap: 10px;
 }
 
+/* เว้นระยะให้การ์ดคลังคำศัพท์อยู่ล่างกว่าคำศัพท์ตัวอย่างเล็กน้อย */
+#vocab-preview {
+  margin-bottom: 18px;
+}
+
 .vocab-card {
   text-align: center;
   padding: 18px 12px;
@@ -1064,6 +1071,50 @@ button.content-card {
   font-size: 12.5px;
   line-height: 1.55;
   color: var(--text-muted);
+}
+
+a.row-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.row-link:active {
+  opacity: 0.6;
+}
+
+.lesson-list li.has-row-cta {
+  padding: 0;
+  overflow: hidden;
+}
+
+a.row-link.has-cta {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.row-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 16px;
+}
+
+.row-cta {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 12px 20px;
+}
+
+a.row-link:hover .row-cta {
+  background: var(--gold-bright);
 }
 
 .hadith-stack {
@@ -1613,30 +1664,363 @@ button.content-card {
   flex-shrink: 0;
 }
 
-/* ตัวอักษรอาหรับ */
-.alphabet-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
-  gap: 10px;
+/* โปสเตอร์ตัวอักษรอาหรับ 28 ตัว (Minimalist Luxury: ครีม-ขาว-เขียวเข้ม + ลายเรขาคณิตอิสลาม) */
+.alphabet-poster {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  padding: 3cqw;
+  background-color: #f6efdc;
+  border: 1px solid #b8945a;
+  border-radius: 16px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
 }
 
-.alphabet-card {
+.alphabet-poster::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  inset: 1.8cqw;
+  border: 1px solid rgba(18, 57, 42, 0.3);
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+.poster-head {
+  position: relative;
   text-align: center;
-  padding: 14px 6px 12px;
+  margin: 4px 6px 8px;
+  margin: 1cqw 1.5cqw 2cqw;
+  padding: 10px 4px 9px;
+  padding: 2.6cqw 1cqw 2.2cqw;
+  background-color: #12392a;
+  border: 1px solid rgba(210, 174, 114, 0.55);
+  border-radius: 8px;
 }
 
-.alphabet-letter {
+.poster-ar-title {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 30px;
+  font-size: 34px;
+  font-size: 8.6cqw;
   line-height: 1.3;
-  color: var(--gold);
+  color: #f3e9d2;
 }
 
-.alphabet-name {
-  margin: 6px 0 0;
-  font-size: 11px;
-  color: var(--text-muted);
+.poster-en-title {
+  margin: 3px 0 0;
+  margin: 0.8cqw 0 0;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-size: 2.5cqw;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: #d2ae72;
+}
+
+.poster-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  gap: 1.6cqw;
+  padding: 0 6px 2px;
+  padding: 0 1.5cqw 0.5cqw;
+}
+
+.poster-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  gap: 0.5cqw;
+  min-height: 0;
+  background: #fffdf7;
+  border: 1px solid rgba(18, 57, 42, 0.18);
+  border-radius: 7px;
+  box-shadow: 0 1.5px 4px rgba(18, 57, 42, 0.1);
+}
+
+.poster-letter {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 27px;
+  font-size: 6.8cqw;
+  line-height: 1.2;
+  color: #12392a;
+}
+
+.poster-name {
+  margin: 0;
+  font-family: "Noto Sans Thai", "Amiri", sans-serif;
+  font-size: 9px;
+  font-size: 2.2cqw;
+  line-height: 1.2;
+  color: #97794d;
+}
+
+.poster-foot {
+  margin: 6px 0 1px;
+  margin: 1.6cqw 0 0.4cqw;
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 10px;
+  font-size: 2.6cqw;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: #12392a;
+  opacity: 0.8;
+}
+
+/* ===== อินโฟกราฟิกฮารากะฮ์ (สระและสัญลักษณ์ในภาษาอาหรับ) — แนวตั้ง A4 ===== */
+.diacritics-poster {
+  container-type: inline-size;
+  position: relative;
+  margin-top: 14px;
+  aspect-ratio: 210 / 297;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  padding: 2.8cqw;
+  background-color: #f6efdc;
+  border: 1px solid #b8945a;
+  border-radius: 16px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.diacritics-poster::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  inset: 1.7cqw;
+  border: 1px solid rgba(18, 57, 42, 0.3);
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+.dposter-head {
+  position: relative;
+  text-align: center;
+  margin: 0.8cqw 1.5cqw 1.6cqw;
+  padding: 2.4cqw 1cqw 2.1cqw;
+  background-color: #12392a;
+  border: 1px solid rgba(210, 174, 114, 0.55);
+  border-radius: 8px;
+}
+
+.dposter-ar-title {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 20px;
+  font-size: 4.9cqw;
+  line-height: 1.35;
+  color: #f3e9d2;
+}
+
+.dposter-en-title {
+  margin: 3px 0 0;
+  margin: 0.7cqw 0 0;
+  font-family: "Inter", sans-serif;
+  font-size: 9px;
+  font-size: 2.2cqw;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  color: #d2ae72;
+}
+
+.dposter-th-title {
+  margin: 2px 0 0;
+  margin: 0.5cqw 0 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 10px;
+  font-size: 2.3cqw;
+  color: rgba(243, 233, 210, 0.85);
+}
+
+.dposter-section {
+  margin: 0 1cqw;
+}
+
+.diacritics-poster > .dposter-sec-title {
+  margin: 1.6cqw 1cqw 1cqw;
+}
+
+.dposter-sec-title {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2cqw;
+  margin: 1.6cqw 0 1cqw;
+  padding-bottom: 0.6cqw;
+  border-bottom: 1px solid rgba(184, 148, 90, 0.45);
+}
+
+.dposter-sec-title span:first-child {
+  font-family: "Amiri", serif;
+  font-size: 14px;
+  font-size: 3.3cqw;
+  line-height: 1.3;
+  color: #12392a;
+}
+
+.dposter-sec-title span:last-child {
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 10px;
+  font-size: 2.2cqw;
+  font-weight: 600;
+  color: #97794d;
+}
+
+.dposter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4cqw;
+}
+
+.dposter-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4cqw;
+  background: #fffdf7;
+  border: 1px solid rgba(18, 57, 42, 0.18);
+  border-radius: 7px;
+  box-shadow: 0 1.5px 4px rgba(18, 57, 42, 0.1);
+  padding: 1.1cqw 0.6cqw 1cqw;
+}
+
+.dposter-sym {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 21px;
+  font-size: 5cqw;
+  line-height: 1.25;
+  color: #12392a;
+}
+
+.dposter-name-ar {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 12px;
+  font-size: 2.7cqw;
+  line-height: 1.3;
+  color: #12392a;
+}
+
+.dposter-name-th {
+  margin: 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 9px;
+  font-size: 2.1cqw;
+  line-height: 1.25;
+  color: #97794d;
+}
+
+.dposter-note {
+  margin: 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 9px;
+  font-size: 2cqw;
+  line-height: 1.35;
+  color: #6f6252;
+}
+
+.dposter-rows {
+  display: grid;
+  gap: 0.8cqw;
+}
+
+.dposter-row {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  background: #fffdf7;
+  border: 1px solid rgba(18, 57, 42, 0.18);
+  border-radius: 7px;
+  padding: 0.6cqw 1.4cqw;
+}
+
+.dposter-row .dposter-sym {
+  flex-shrink: 0;
+  width: 8.5cqw;
+  text-align: center;
+  font-size: 19px;
+  font-size: 4.4cqw;
+}
+
+.dposter-row .dposter-name-ar {
+  flex-shrink: 0;
+  width: 17cqw;
+  text-align: start;
+}
+
+.dposter-row .dposter-name-th {
+  flex-shrink: 0;
+  width: 14cqw;
+  text-align: start;
+}
+
+.dposter-row .dposter-note {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+}
+
+.dposter-ex-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1cqw;
+  margin: 0 1cqw 0.4cqw;
+}
+
+.dposter-chip {
+  flex: 1 1 17cqw;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1cqw;
+  background: #fffdf7;
+  border: 1px solid rgba(184, 148, 90, 0.4);
+  border-radius: 999px;
+  padding: 0.7cqw 1.2cqw;
+}
+
+.dposter-chip span:first-child {
+  font-family: "Amiri", serif;
+  font-size: 16px;
+  font-size: 3.7cqw;
+  line-height: 1.25;
+  color: #12392a;
+}
+
+.dposter-chip-label {
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 9px;
+  font-size: 1.9cqw;
+  color: #97794d;
+}
+
+.dposter-foot {
+  margin: 1.2cqw 0 0.2cqw;
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 10px;
+  font-size: 2.4cqw;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: #12392a;
+  opacity: 0.8;
 }
 
 /* หมวดหมู่หะดีษ */
@@ -1659,6 +2043,15 @@ button.content-card {
   border: 1px solid rgba(210, 174, 114, 0.45);
   border-radius: 999px;
   padding: 3px 10px;
+}
+
+a.cat-row {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.cat-row:active {
+  opacity: 0.6;
 }
 
 /* เมนูนำทางลอยกึ่งกลางด้านล่าง (Floating Bottom Navigation) */
@@ -2071,6 +2464,11 @@ button.content-card {
   z-index: 2;
 }
 
+/* แถบใต้กรอบโปรไฟล์: แสดงเมนูผู้ใช้ตลอดเวลา */
+.menu-below {
+  margin: 16px 0 0;
+}
+
 .profile-body {
   position: relative;
   padding: 0 22px 24px;
@@ -2186,38 +2584,6 @@ button.content-card {
   height: 13px;
 }
 
-.profile-stats {
-  display: flex;
-  margin-top: 20px;
-  border-top: 1px solid #ececf0;
-  padding-top: 16px;
-}
-
-.stat-box {
-  flex: 1;
-  text-align: center;
-  border-inline-end: 1px solid #ececf0;
-}
-
-.stat-box:last-child {
-  border-inline-end: none;
-}
-
-.stat-num {
-  display: block;
-  font-size: 21px;
-  font-weight: 800;
-  color: #141419;
-}
-
-.stat-label {
-  display: block;
-  margin-top: 3px;
-  font-size: 10.5px;
-  letter-spacing: 1.2px;
-  color: #8a8a92;
-}
-
 .profile-bio {
   margin: 16px 0 0;
   font-size: 13.5px;
@@ -2243,6 +2609,11 @@ button.content-card {
   background: rgba(8, 17, 14, 0.55);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
+}
+
+/* ภาษาอาหรับ (RTL): จัดข้อความในแผงจากขวาไปซ้าย */
+.lang-ar .sheet {
+  direction: rtl;
 }
 
 .sheet.hidden,
@@ -2600,10 +2971,6 @@ button.content-card {
     height: 76px;
     font-size: 35px;
   }
-
-  .stat-num {
-    font-size: 19px;
-  }
 }
 
 /* ===== สีหลักของเว็บ (Accent) ตามที่ผู้ใช้เลือกในหน้าตั้งค่า ===== */
@@ -2686,7 +3053,7 @@ button.content-card {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 42px 10px 14px;
+  padding: 12px 14px 10px;
 }
 
 .user-menu-avatar {
@@ -2755,39 +3122,27 @@ button.content-card {
   margin: 4px 8px;
 }
 
-/* เมนูผู้ใช้รายการเยอะ: จำกัดความสูงแล้วเลื่อนดูได้ */
+/* เมนูผู้ใช้: แผงข้อมูลแสดงตลอดเวลาใต้กรอบโปรไฟล์ กว้างเท่ากรอบ */
 .user-menu {
-  max-height: calc(100vh - 130px);
-  overflow-y: auto;
+  position: static;
+  width: 100%;
+  animation: menu-drop 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-/* ปุ่มปิดเมนู (X มุมขวาบน) */
-.menu-close {
-  position: absolute;
-  top: 10px;
-  inset-inline-end: 10px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: var(--text-label);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 0;
-  transition: background 0.2s, color 0.2s;
+/* ภาษาอาหรับ (RTL): จัดข้อความในเมนูจากขวาไปซ้าย */
+.lang-ar .user-menu {
+  direction: rtl;
 }
 
-.menu-close:hover {
-  background: rgba(210, 174, 114, 0.14);
-  color: var(--gold);
-}
-
-.menu-close svg {
-  width: 14px;
-  height: 14px;
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* รายการเมนูที่ตรงกับหน้า/หมวดที่ใช้งานอยู่ */
@@ -3595,36 +3950,936 @@ textarea.settings-input {
   }
 }
 
-/* บนมือถือ: เมนูผู้ใช้กลายเป็นแผง Bottom Sheet เลื่อนขึ้นจากด้านล่าง */
+/* ===== คลังฮะดีษ (hadith.html) ===== */
+.hadith-body {
+  display: block;
+  padding: 0;
+}
+
+.hadith-page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 16px calc(48px + env(safe-area-inset-bottom, 0px));
+}
+
+.hadith-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.hadith-title {
+  margin: 0;
+  flex: 1;
+  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.hadith-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold);
+  border: 1px solid rgba(210, 174, 114, 0.45);
+  border-radius: 999px;
+  padding: 4px 11px;
+  flex-shrink: 0;
+}
+
+.hadith-progress-card {
+  margin-bottom: 14px;
+}
+
+.hadith-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  margin-bottom: 10px;
+}
+
+.hadith-progress-top b {
+  color: var(--gold-bright);
+}
+
+#mem-pct {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.hadith-tools {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.hadith-tools .search-box {
+  background: var(--card-bg);
+}
+
+#hadith-search {
+  font-family: "Noto Sans Thai", sans-serif;
+}
+
+.hadith-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hadith-chip,
+.hadith-toggle {
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-label);
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.hadith-chip:hover,
+.hadith-toggle:hover {
+  color: var(--gold);
+  border-color: var(--gold-deep);
+}
+
+.hadith-chip.active {
+  background: rgba(210, 174, 114, 0.16);
+  color: var(--gold-bright);
+  border-color: var(--gold-deep);
+}
+
+.hadith-toggle {
+  justify-self: start;
+}
+
+/* ปุ่มเข้าเกมจับคู่บนหน้าคลัง */
+.hadith-game-link {
+  justify-self: start;
+  border: 1px solid var(--gold-deep);
+  background: rgba(210, 174, 114, 0.12);
+  color: var(--gold-bright);
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 8px 16px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.hadith-game-link:hover {
+  background: rgba(210, 174, 114, 0.24);
+  color: var(--gold-bright);
+}
+
+.hadith-list {
+  display: grid;
+  gap: 14px;
+}
+
+.hcard {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.hcard.memorized {
+  border-color: #3fae6a;
+  box-shadow: 0 0 0 1px rgba(63, 174, 106, 0.3);
+}
+
+.hcard.pending {
+  border-style: dashed;
+}
+
+.hcard-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.hcard-no {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-deep);
+  color: var(--gold-bright);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hcard-title {
+  margin: 0;
+  flex: 1;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.hcard-grade {
+  font-size: 10.5px;
+  color: var(--gold);
+  border: 1px solid rgba(210, 174, 114, 0.45);
+  border-radius: 999px;
+  padding: 3px 10px;
+  flex-shrink: 0;
+}
+
+.hcard-ar {
+  margin: 6px 0 12px;
+  font-family: "Amiri", serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 2.15;
+  color: var(--text-strong);
+  text-align: right;
+}
+
+.hcard-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.hcard-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-label);
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 11.5px;
+  border-radius: 999px;
+  padding: 6px 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.hcard-btn:hover {
+  color: var(--gold);
+  border-color: var(--gold-deep);
+}
+
+.hcard-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hcard-btn.mem.active {
+  background: rgba(63, 174, 106, 0.18);
+  color: #7ed9a0;
+  border-color: #3fae6a;
+}
+
+.hcard-th {
+  margin: 0 0 10px;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--text-soft);
+  border-top: 1px solid var(--card-border);
+  padding-top: 12px;
+}
+
+.hadith-body.hide-th .hcard-th {
+  display: none;
+}
+
+.hcard-source {
+  margin: 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.hcard-pending {
+  margin: 10px 0 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.hadith-empty {
+  text-align: center;
+  font-family: "Noto Sans Thai", sans-serif;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 30px 0;
+}
+
+#hadith-toast {
+  position: fixed;
+  bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  margin: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold);
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 20px;
+  z-index: 80;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+#hadith-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ทางเข้าหน้าคลังฮะดีษ บนแท็บหะดีษ */
+.hadith-library-link {
+  display: block;
+  text-decoration: none;
+  margin-bottom: 6px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.hadith-library-link:hover {
+  border-color: var(--gold-deep);
+  transform: translateY(-1px);
+}
+
+.library-desc {
+  display: block;
+  margin: 0 0 10px;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
 @media (max-width: 480px) {
-  .user-menu {
-    position: fixed;
-    top: auto;
-    bottom: 0;
-    inset-inline: 0;
-    width: 100%;
-    max-height: 86vh;
-    border-radius: 24px 24px 0 0;
-    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-    animation: sheet-up 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  .hadith-page {
+    padding: 14px 12px calc(40px + env(safe-area-inset-bottom, 0px));
   }
 
-  .user-menu::before {
-    content: "";
-    display: block;
-    width: 42px;
-    height: 4px;
-    border-radius: 999px;
-    background: var(--card-border);
-    margin: 8px auto 2px;
+  .hadith-title {
+    font-size: 21px;
+  }
+
+  .hcard-ar {
+    font-size: 22px;
+    line-height: 2.05;
   }
 }
 
-@keyframes sheet-up {
-  from {
-    transform: translateY(100%);
+/* ===== แบบทดสอบจับคู่ฮะดีษ (game.html) ===== */
+.game-label {
+  margin: 0 0 8px;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-label);
+}
+
+.game-label:not(:first-of-type) {
+  margin-top: 14px;
+}
+
+.game-hint {
+  margin: 14px 0 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+.game-start {
+  border: none;
+  background: #3fae6a;
+  color: #0a1f14;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 10px 24px;
+  cursor: pointer;
+  margin-top: 14px;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.game-start:hover {
+  background: #4fc07e;
+}
+
+.game-start:active {
+  transform: scale(0.95);
+}
+
+.game-start:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.game-best {
+  margin: 12px 0 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.game-best b {
+  color: var(--gold);
+}
+
+.game-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+
+.game-stats b {
+  color: var(--gold-bright);
+}
+
+/* กระดานจับคู่: ซ้าย = คำแปลไทย ขวา = ตัวบทอาหรับ (กว้างกว่าเล็กน้อย) */
+.match-board {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.match-col {
+  display: grid;
+  gap: 10px;
+}
+
+/* การ์ดจับคู่: ขยายตามความยาวข้อความ ไม่ตัดตัวบท */
+.match-card {
+  display: block;
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 12px 13px;
+  text-align: start;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.match-card:hover {
+  border-color: var(--gold-deep);
+}
+
+.match-card .match-text {
+  display: block;
+  overflow-wrap: break-word;
+}
+
+.match-card.ar .match-text {
+  font-family: "Amiri", serif;
+  font-size: 17px;
+  line-height: 2;
+  color: var(--text-strong);
+  text-align: right;
+}
+
+.match-card.th .match-text {
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+.match-title {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.match-meta {
+  display: none;
+  margin-top: 8px;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.match-meta.show {
+  display: block;
+}
+
+/* การ์ดที่ถูกเลือกอยู่ */
+.match-card.selected {
+  border-color: var(--gold);
+  background: rgba(210, 174, 114, 0.12);
+}
+
+/* จับคู่ถูก: การ์ดเขียว */
+.match-card.matched {
+  border-color: #3fae6a;
+  background: rgba(63, 174, 106, 0.14);
+  cursor: default;
+}
+
+.match-card.matched .match-text {
+  color: #a9e6c0;
+}
+
+.match-card.matched .match-meta {
+  color: #7ed9a0;
+}
+
+/* จับคู่ผิด: การ์ดกะพริบสีแดง แล้วให้ลองใหม่ */
+.match-card.wrong {
+  border-color: var(--error-border);
+  animation: match-blink 0.5s ease;
+}
+
+@keyframes match-blink {
+  0%, 100% {
+    background: var(--card-bg);
   }
-  to {
-    transform: translateY(0);
+  25%, 75% {
+    background: rgba(201, 106, 94, 0.25);
   }
+  50% {
+    background: rgba(201, 106, 94, 0.45);
+  }
+}
+
+/* จอสรุปผล */
+.game-result-big {
+  margin: 0 0 4px;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.game-result-meta {
+  margin: 0 0 6px;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+
+.wrong-list {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wrong-list li {
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--error-text);
+  padding: 4px 0;
+}
+
+.wrong-list li.ok-row {
+  color: #7ed9a0;
+}
+
+.game-result-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.game-result-actions .game-start {
+  margin-top: 0;
+}
+
+.game-back-link {
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-label);
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.game-back-link:hover {
+  color: var(--gold);
+  border-color: var(--gold-deep);
+}
+
+.game-back-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .match-card.ar .match-text {
+    font-size: 16px;
+    line-height: 1.95;
+  }
+}
+
+/* ===== แบบทดสอบทายแหล่งอ้างอิงฮะดีษ ===== */
+
+.source-question {
+  margin-bottom: 12px;
+}
+
+.source-ar {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 18px;
+  line-height: 2.1;
+  color: var(--text-strong);
+  text-align: right;
+}
+
+.source-th {
+  margin: 10px 0 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+.source-ask {
+  margin: 12px 0 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.source-options {
+  display: grid;
+  gap: 10px;
+}
+
+.source-option {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-strong);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.source-option:hover:not(:disabled) {
+  border-color: var(--gold-deep);
+}
+
+.source-option:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* ตอบแล้ว: ปุ่มคำตอบที่ถูกเขียว ปุ่มที่กดผิดแดง */
+.source-option.right {
+  border-color: #3fae6a;
+  background: rgba(63, 174, 106, 0.16);
+  color: #a9e6c0;
+  opacity: 1;
+}
+
+.source-option.wrong {
+  border-color: var(--error-border);
+  background: rgba(201, 106, 94, 0.18);
+  color: var(--error-text);
+  opacity: 1;
+}
+
+.source-feedback {
+  margin-top: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.source-feedback.good {
+  border-color: #3fae6a;
+}
+
+.source-feedback p {
+  margin: 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.source-verdict {
+  color: var(--error-text);
+  font-weight: 600;
+}
+
+.source-feedback.good .source-verdict {
+  color: #7ed9a0;
+}
+
+.source-detail {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.source-next {
+  display: block;
+  margin: 14px auto 0;
+}
+
+@media (max-width: 480px) {
+  .source-ar {
+    font-size: 17px;
+    line-height: 2;
+  }
+}
+
+/* ===== แบบทดสอบต่อคำที่หายไป ===== */
+
+.word-blank {
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.word-fill {
+  color: var(--gold-bright);
+  background: rgba(210, 174, 114, 0.18);
+  border-radius: 6px;
+  padding: 0 4px;
+}
+
+.word-option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.word-choice-ar {
+  font-family: "Amiri", serif;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.word-choice-th {
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+
+.word-option.right .word-choice-ar,
+.word-option.right .word-choice-th {
+  color: #a9e6c0;
+}
+
+.word-option.wrong .word-choice-ar,
+.word-option.wrong .word-choice-th {
+  color: var(--error-text);
+}
+
+/* ===== การ์ดคำศัพท์ 180 คำ (9 หมวด × 20 คำ) ===== */
+.vocab-poster {
+  container-type: inline-size;
+  position: relative;
+  margin-top: 14px;
+  background-color: #f6efdc;
+  border: 1px solid #b8945a;
+  border-radius: 16px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  padding: 12px;
+  padding: 2.8cqw;
+}
+
+.vocab-poster::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  inset: 1.7cqw;
+  border: 1px solid rgba(18, 57, 42, 0.3);
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+.vposter-head {
+  position: relative;
+  text-align: center;
+  margin: 0.6cqw 1.5cqw 1.6cqw;
+  padding: 2.2cqw 1cqw 2cqw;
+  background-color: #12392a;
+  border: 1px solid rgba(210, 174, 114, 0.55);
+  border-radius: 8px;
+}
+
+.vposter-ar-title {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 18px;
+  font-size: 4.4cqw;
+  line-height: 1.4;
+  color: #f3e9d2;
+}
+
+.vposter-th-title {
+  margin: 3px 0 0;
+  margin: 0.6cqw 0 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 10px;
+  font-size: 2.3cqw;
+  color: #d2ae72;
+}
+
+.vposter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  gap: 1.2cqw;
+  padding: 0 4px 2px;
+  padding: 0 1cqw 0.4cqw;
+}
+
+.vposter-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  gap: 0.5cqw;
+  background: #fffdf7;
+  border: 1px solid rgba(18, 57, 42, 0.18);
+  border-radius: 7px;
+  box-shadow: 0 1.5px 4px rgba(18, 57, 42, 0.1);
+  padding: 6px 5px 5px;
+  padding: 1.4cqw 1.2cqw 1.2cqw;
+}
+
+.vposter-no {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  top: 0.7cqw;
+  left: 0.9cqw;
+  font-family: "Inter", sans-serif;
+  font-size: 8px;
+  font-size: 1.9cqw;
+  font-weight: 600;
+  color: #b8945a;
+}
+
+/* ปุ่มหัวใจรายการโปรดของแต่ละคำ */
+.vposter-fav {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  top: 0.7cqw;
+  right: 0.9cqw;
+  width: 17px;
+  width: 4.2cqw;
+  height: 17px;
+  height: 4.2cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #b8945a;
+  opacity: 0.45;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.2s, color 0.2s, transform 0.15s;
+}
+
+.vposter-fav svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+}
+
+.vposter-fav:hover {
+  opacity: 1;
+}
+
+.vposter-fav:active {
+  transform: scale(0.85);
+}
+
+.vposter-fav.active {
+  opacity: 1;
+  color: #d2ae72;
+}
+
+.vposter-fav.active svg {
+  fill: currentColor;
+}
+
+.vposter-word {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 19px;
+  font-size: 4.4cqw;
+  line-height: 1.7;
+  color: #12392a;
+}
+
+.vposter-meaning {
+  margin: 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 9px;
+  font-size: 2.1cqw;
+  line-height: 1.4;
+  color: #6f6252;
+}
+
+.vposter-foot {
+  margin: 5px 0 1px;
+  margin: 1.2cqw 0 0.2cqw;
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 10px;
+  font-size: 2.4cqw;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: #12392a;
+  opacity: 0.8;
 }

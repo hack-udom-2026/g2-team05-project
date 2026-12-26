@@ -201,10 +201,33 @@
 
       <!-- แท็บเรียนอาหรับ -->
       <section class="tab-panel" id="panel-arabic">
-        <h2 class="section-title" data-i18n="lettersTitle">ARABIC ALPHABET</h2>
-        <div class="alphabet-grid" id="alphabet-list"></div>
+        <div class="alphabet-poster" id="alphabet-poster">
+          <div class="poster-head">
+            <p class="poster-ar-title" dir="rtl" lang="ar">الحروف الهجائية</p>
+            <p class="poster-en-title">ARABIC ALPHABET</p>
+          </div>
+          <div class="poster-grid" id="alphabet-list"></div>
+          <p class="poster-foot">AL-FARIS</p>
+        </div>
+        <div class="diacritics-poster" id="diacritics-poster">
+          <div class="dposter-head">
+            <p class="dposter-ar-title" dir="rtl" lang="ar">الحَرَكَاتُ فِي اللُّغَةِ الْعَرَبِيَّةِ</p>
+            <p class="dposter-en-title">ARABIC DIACRITICS &amp; VOWELS</p>
+            <p class="dposter-th-title">สระและสัญลักษณ์ในภาษาอาหรับ</p>
+          </div>
+          <div id="diacritics-sections"></div>
+          <p class="dposter-sec-title"><span dir="rtl" lang="ar">أَمْثِلَةٌ عَمَلِيَّةٌ</span><span>ตัวอย่างการอ่าน ด้วยตัว ب</span></p>
+          <div class="dposter-ex-row" id="diacritics-examples"></div>
+          <p class="dposter-foot">AL-FARIS</p>
+        </div>
         <h2 class="section-title" data-i18n="vocabTitle">VOCABULARY</h2>
-        <div class="vocab-grid" id="vocab-list"></div>
+        <div class="vocab-grid" id="vocab-preview"></div>
+        <a class="content-card hadith-library-link" href="vocab.html">
+          <span class="card-tag">คลังคำศัพท์</span>
+          <span class="card-title">คำศัพท์ภาษาอาหรับ 180 คำ</span>
+          <span class="library-desc">9 หมวด หมวดละ 20 คำ พร้อมเครื่องหมายสระและคำแปลไทยทุกคำ</span>
+          <span class="card-cta">ดูคำศัพท์ทั้งหมด →</span>
+        </a>
         <h2 class="section-title" data-i18n="grammarTitle">GRAMMAR</h2>
         <ul class="lesson-list" id="grammar-list"></ul>
         <h2 class="section-title" data-i18n="readingTitle">READING &amp; WRITING</h2>
@@ -215,6 +238,12 @@
 
       <!-- แท็บเรียนหะดีษ -->
       <section class="tab-panel" id="panel-hadith">
+        <a class="content-card hadith-library-link" href="hadith.html">
+          <span class="card-tag">คลังฮะดีษ</span>
+          <span class="card-title">คลังฮะดีษ 50 ฮะดีษ</span>
+          <span class="library-desc">อ่าน ค้นหา ฝึกท่องจำ และติดตามความคืบหน้าของคุณเอง</span>
+          <span class="card-cta">เปิดคลังฮะดีษ →</span>
+        </a>
         <h2 class="section-title" data-i18n="hadithTitle">SELECTED HADITH</h2>
         <div class="hadith-stack" id="hadith-list"></div>
         <h2 class="section-title" data-i18n="hadithCatTitle">HADITH CATEGORIES</h2>
@@ -255,9 +284,6 @@
               <button type="button" class="glass-btn" id="add-friend-btn" aria-label="Add friend">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>
               </button>
-              <button type="button" class="glass-btn" id="profile-menu-btn" aria-label="Menu">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
-              </button>
             </div>
             <button type="button" class="glass-btn cover-change" id="cover-change-btn" aria-label="Change cover">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
@@ -279,138 +305,78 @@
               </div>
             </div>
 
-            <div class="profile-stats">
-              <div class="stat-box">
-                <span class="stat-num" id="stat-following">0</span>
-                <span class="stat-label" data-i18n="statFollowing">Following</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-num" id="stat-followers">0</span>
-                <span class="stat-label" data-i18n="statFollowers">Followers</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-num" id="stat-likes">0</span>
-                <span class="stat-label" data-i18n="statLikes">Likes</span>
-              </div>
-            </div>
-
             <p class="profile-bio empty" id="profile-bio"></p>
           </div>
         </div>
 
-        <!-- แผงแก้ไขโปรไฟล์ -->
-        <div class="sheet hidden" id="edit-sheet">
-          <div class="sheet-card">
-            <h3 class="sheet-title" data-i18n="editProfileTitle">EDIT PROFILE</h3>
-            <label class="sheet-label" for="edit-fullname" data-i18n="labelFullname">FULL NAME</label>
-            <input type="text" id="edit-fullname" maxlength="60">
-            <label class="sheet-label" for="edit-bio" data-i18n="labelBio">BIO</label>
-            <textarea id="edit-bio" rows="3" maxlength="200"></textarea>
-            <p class="sheet-label" data-i18n="labelPhoto">PROFILE PHOTO</p>
-            <div class="photo-row">
-              <div class="photo-preview" id="photo-preview"></div>
-              <div class="photo-buttons">
-                <label class="photo-pick" for="photo-input" data-i18n="photoPick">CHOOSE FROM DEVICE</label>
-                <input type="file" id="photo-input" accept="image/*" hidden>
-                <button type="button" class="photo-remove hidden" id="photo-remove" data-i18n="photoRemove">REMOVE</button>
+        <!-- เมนูผู้ใช้: แสดงข้อมูลและรายการตั้งค่าไว้ใต้กรอบโปรไฟล์ตลอดเวลา -->
+        <div class="menu-below">
+          <div class="dropdown user-menu" id="profile-menu">
+            <div class="user-menu-head">
+              <div class="user-menu-avatar" id="menu-avatar"></div>
+              <div class="user-menu-id">
+                <p class="user-menu-name" id="menu-name"></p>
+                <p class="user-menu-handle" id="menu-handle"></p>
+                <p class="user-menu-email" id="menu-email"></p>
+                <p class="user-menu-status"><span class="status-dot"></span><span data-i18n="statusActive">Active</span></p>
               </div>
             </div>
-            <p class="sheet-label" data-i18n="labelAvatarColor">AVATAR COLOR</p>
-            <div class="color-row" id="avatar-color-row">
-              <button type="button" class="color-dot gold" data-color="gold" aria-label="gold"></button>
-              <button type="button" class="color-dot blue" data-color="blue" aria-label="blue"></button>
-              <button type="button" class="color-dot green" data-color="green" aria-label="green"></button>
-              <button type="button" class="color-dot rose" data-color="rose" aria-label="rose"></button>
-            </div>
-            <div class="sheet-actions">
-              <button type="button" class="sheet-cancel" id="edit-cancel" data-i18n="cancel">CANCEL</button>
-              <button type="button" class="sheet-save" id="edit-save" data-i18n="save">SAVE</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ตัวเลือกภาพ Cover -->
-        <div class="sheet hidden" id="cover-sheet">
-          <div class="sheet-card">
-            <h3 class="sheet-title" data-i18n="coverTitle">COVER</h3>
-            <div class="cover-options" id="cover-options"></div>
-            <div class="sheet-actions">
-              <label class="photo-pick" for="cover-input" data-i18n="photoPick">CHOOSE FROM DEVICE</label>
-              <input type="file" id="cover-input" accept="image/*" hidden>
-              <button type="button" class="sheet-cancel" id="cover-cancel" data-i18n="cancel">CANCEL</button>
-            </div>
+            <div class="user-menu-divider"></div>
+            <button type="button" class="menu-item" data-menu-goto="profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span data-i18n="menuView">MY PROFILE</span>
+            </button>
+            <button type="button" class="menu-item" id="menu-edit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              <span data-i18n="editProfileTitle">EDIT PROFILE</span>
+            </button>
+            <div class="user-menu-divider"></div>
+            <button type="button" class="menu-item" data-menu-goto="account">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span data-i18n="menuAccountSettings">ACCOUNT SETTINGS</span>
+            </button>
+            <button type="button" class="menu-item" data-menu-goto="security">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+              <span data-i18n="secSecurity">SECURITY</span>
+            </button>
+            <button type="button" class="menu-item" data-menu-goto="notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span data-i18n="secNotifications">NOTIFICATIONS</span>
+            </button>
+            <button type="button" class="menu-item" data-menu-goto="appearance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              <span data-i18n="secAppearance">APPEARANCE</span>
+            </button>
+            <button type="button" class="menu-item" data-menu-goto="language">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <span data-i18n="secLanguage">LANGUAGE</span>
+            </button>
+            <button type="button" class="menu-item" data-menu-goto="privacy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span data-i18n="secPrivacy">PRIVACY</span>
+            </button>
+            <button type="button" class="menu-item" data-menu-goto="accountmgmt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+              <span data-i18n="secAccountMgmt">ACCOUNT MANAGEMENT</span>
+            </button>
+            <button type="button" class="menu-item" data-menu-goto="help">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+              <span data-i18n="secHelp">HELP &amp; SUPPORT</span>
+            </button>
+            <button type="button" class="menu-item" data-menu-goto="about">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <span data-i18n="aboutTitle">ABOUT</span>
+            </button>
+            <div class="user-menu-divider"></div>
+            <button type="button" class="menu-item danger" id="menu-logout">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+              <span data-i18n="logoutButton">LOG OUT</span>
+            </button>
           </div>
         </div>
 
         <!-- การแจ้งเตือน -->
         <div class="dropdown hidden" id="notif-panel"></div>
-
-        <!-- เมนูผู้ใช้ (เปิดจากไอคอน Hamburger มุมขวาบนของภาพปก) -->
-        <div class="dropdown user-menu hidden" id="profile-menu">
-          <button type="button" class="menu-close" id="menu-close" aria-label="Close menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-          <div class="user-menu-head">
-            <div class="user-menu-avatar" id="menu-avatar"></div>
-            <div class="user-menu-id">
-              <p class="user-menu-name" id="menu-name"></p>
-              <p class="user-menu-handle" id="menu-handle"></p>
-              <p class="user-menu-email" id="menu-email"></p>
-              <p class="user-menu-status"><span class="status-dot"></span><span data-i18n="statusActive">Active</span></p>
-            </div>
-          </div>
-          <div class="user-menu-divider"></div>
-          <button type="button" class="menu-item" data-menu-goto="profile">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span data-i18n="menuView">MY PROFILE</span>
-          </button>
-          <button type="button" class="menu-item" id="menu-edit">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
-            <span data-i18n="editProfileTitle">EDIT PROFILE</span>
-          </button>
-          <div class="user-menu-divider"></div>
-          <button type="button" class="menu-item" data-menu-goto="account">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-            <span data-i18n="menuAccountSettings">ACCOUNT SETTINGS</span>
-          </button>
-          <button type="button" class="menu-item" data-menu-goto="security">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
-            <span data-i18n="secSecurity">SECURITY</span>
-          </button>
-          <button type="button" class="menu-item" data-menu-goto="notifications">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-            <span data-i18n="secNotifications">NOTIFICATIONS</span>
-          </button>
-          <button type="button" class="menu-item" data-menu-goto="appearance">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-            <span data-i18n="secAppearance">APPEARANCE</span>
-          </button>
-          <button type="button" class="menu-item" data-menu-goto="language">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-            <span data-i18n="secLanguage">LANGUAGE</span>
-          </button>
-          <button type="button" class="menu-item" data-menu-goto="privacy">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span data-i18n="secPrivacy">PRIVACY</span>
-          </button>
-          <button type="button" class="menu-item" data-menu-goto="accountmgmt">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
-            <span data-i18n="secAccountMgmt">ACCOUNT MANAGEMENT</span>
-          </button>
-          <button type="button" class="menu-item" data-menu-goto="help">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-            <span data-i18n="secHelp">HELP &amp; SUPPORT</span>
-          </button>
-          <button type="button" class="menu-item" data-menu-goto="about">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            <span data-i18n="aboutTitle">ABOUT</span>
-          </button>
-          <div class="user-menu-divider"></div>
-          <button type="button" class="menu-item danger" id="menu-logout">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-            <span data-i18n="logoutButton">LOG OUT</span>
-          </button>
-        </div>
       </section>
 
       <!-- แท็บตั้งค่าผู้ใช้ -->
@@ -659,6 +625,50 @@
       </section>
     </div>
   </main>
+
+  <!-- แผงแก้ไขโปรไฟล์ -->
+  <div class="sheet hidden" id="edit-sheet">
+    <div class="sheet-card">
+      <h3 class="sheet-title" data-i18n="editProfileTitle">EDIT PROFILE</h3>
+      <label class="sheet-label" for="edit-fullname" data-i18n="labelFullname">FULL NAME</label>
+      <input type="text" id="edit-fullname" maxlength="60">
+      <label class="sheet-label" for="edit-bio" data-i18n="labelBio">BIO</label>
+      <textarea id="edit-bio" rows="3" maxlength="200"></textarea>
+      <p class="sheet-label" data-i18n="labelPhoto">PROFILE PHOTO</p>
+      <div class="photo-row">
+        <div class="photo-preview" id="photo-preview"></div>
+        <div class="photo-buttons">
+          <label class="photo-pick" for="photo-input" data-i18n="photoPick">CHOOSE FROM DEVICE</label>
+          <input type="file" id="photo-input" accept="image/*" hidden>
+          <button type="button" class="photo-remove hidden" id="photo-remove" data-i18n="photoRemove">REMOVE</button>
+        </div>
+      </div>
+      <p class="sheet-label" data-i18n="labelAvatarColor">AVATAR COLOR</p>
+      <div class="color-row" id="avatar-color-row">
+        <button type="button" class="color-dot gold" data-color="gold" aria-label="gold"></button>
+        <button type="button" class="color-dot blue" data-color="blue" aria-label="blue"></button>
+        <button type="button" class="color-dot green" data-color="green" aria-label="green"></button>
+        <button type="button" class="color-dot rose" data-color="rose" aria-label="rose"></button>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="sheet-cancel" id="edit-cancel" data-i18n="cancel">CANCEL</button>
+        <button type="button" class="sheet-save" id="edit-save" data-i18n="save">SAVE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ตัวเลือกภาพ Cover -->
+  <div class="sheet hidden" id="cover-sheet">
+    <div class="sheet-card">
+      <h3 class="sheet-title" data-i18n="coverTitle">COVER</h3>
+      <div class="cover-options" id="cover-options"></div>
+      <div class="sheet-actions">
+        <label class="photo-pick" for="cover-input" data-i18n="photoPick">CHOOSE FROM DEVICE</label>
+        <input type="file" id="cover-input" accept="image/*" hidden>
+        <button type="button" class="sheet-cancel" id="cover-cancel" data-i18n="cancel">CANCEL</button>
+      </div>
+    </div>
+  </div>
 
   <nav class="float-nav" aria-label="main navigation">
     <button type="button" data-nav="home" class="active" aria-label="Home">
