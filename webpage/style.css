@@ -657,6 +657,7 @@ form {
   .logo-glow,
   .logo-rays,
   .soft-in,
+  .tab-panel.active,
   .streak-badge svg,
   .user-menu,
   .match-card {
@@ -748,6 +749,17 @@ body.home-body {
   box-shadow: 0 0 0 3px rgba(210, 174, 114, 0.25);
 }
 
+.avatar-button > span {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+}
+
 .home-page .lang-switch {
   position: static;
 }
@@ -835,6 +847,36 @@ body.home-body {
 .tab-panel.active {
   display: block;
   animation: soft-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.tab-panel.active.slide-left {
+  animation: tab-slide-left 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.tab-panel.active.slide-right {
+  animation: tab-slide-right 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes tab-slide-left {
+  from {
+    opacity: 0.4;
+    transform: translateX(48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tab-slide-right {
+  from {
+    opacity: 0.4;
+    transform: translateX(-48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .section-title {

@@ -699,9 +699,20 @@ function setNav(name) {
   navButtons.forEach((button) => button.classList.toggle("active", button.dataset.nav === active));
 }
 
-function setTab(name) {
+const tabOrder = ["home", "arabic", "hadith", "search", "profile", "settings"];
+
+function setTab(name, slideDir) {
+  if (slideDir === undefined) {
+    const current = document.querySelector(".tab-panel.active");
+    const fromPos = current ? tabOrder.indexOf(current.id.replace("panel-", "")) : -1;
+    const toPos = tabOrder.indexOf(name);
+    slideDir = fromPos !== -1 && toPos !== -1 && fromPos !== toPos ? (toPos > fromPos ? "left" : "right") : null;
+  }
   document.querySelectorAll(".tab-panel").forEach((panel) => {
-    panel.classList.toggle("active", panel.id === "panel-" + name);
+    panel.classList.remove("slide-left", "slide-right");
+    const active = panel.id === "panel-" + name;
+    panel.classList.toggle("active", active);
+    if (active && slideDir) panel.classList.add("slide-" + slideDir);
   });
   setNav(name);
   updateMenuActive();
@@ -723,7 +734,7 @@ document.addEventListener("click", (event) => {
 });
 
 // ปัดนิ้วซ้าย-ขวาเพื่อสลับแท็บหลัก (หน้าหลัก → เรียนอาหรับ → เรียนฮาดิษ → ข้อมูลผู้ใช้)
-// ปัดขวา = ไปแท็บถัดไป, ปัดซ้าย = กลับแท็บก่อนหน้า (อยู่สุดแท็บแล้วไม่ทำอะไร)
+// เลื่อนไปทางขวา = ไปแท็บถัดไปและหน้าจอสไลด์ไปทางซ้าย, เลื่อนไปทางซ้าย = กลับแท็บก่อนหน้าและหน้าจอสไลด์ไปทางขวา
 const swipeTabs = ["home", "arabic", "hadith", "profile"];
 let swipeStartX = 0;
 let swipeStartY = 0;
@@ -796,7 +807,7 @@ function startSwipeDrag(dx) {
   });
   swipePanel.style.transform = "translateX(0px)";
   if (swipeNeighbor) {
-    swipeNeighbor.style.transform = "translateX(" + (swipeDir === 1 ? -swipeWidth : swipeWidth) + "px)";
+    swipeNeighbor.style.transform = "translateX(" + (swipeDir * swipeWidth) + "px)";
   }
   swipeDragging = true;
 }
@@ -804,10 +815,10 @@ function startSwipeDrag(dx) {
 function updateSwipeDrag(dx) {
   if (!swipePanel) return;
   if (swipeNeighbor) {
-    swipePanel.style.transform = "translateX(" + dx + "px)";
-    swipeNeighbor.style.transform = "translateX(" + (dx - swipeDir * swipeWidth) + "px)";
+    swipePanel.style.transform = "translateX(" + -dx + "px)";
+    swipeNeighbor.style.transform = "translateX(" + (swipeDir * swipeWidth - dx) + "px)";
   } else {
-    swipePanel.style.transform = "translateX(" + dx * 0.25 + "px)";
+    swipePanel.style.transform = "translateX(" + -dx * 0.25 + "px)";
   }
 }
 
@@ -822,11 +833,11 @@ function finishSwipeDrag(dx) {
   if (panel) panel.style.transition = "transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1)";
   if (neighbor) neighbor.style.transition = "transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1)";
   if (shouldSwitch) {
-    if (panel) panel.style.transform = "translateX(" + (dir === 1 ? swipeWidth : -swipeWidth) + "px)";
+    if (panel) panel.style.transform = "translateX(" + (-dir * swipeWidth) + "px)";
     if (neighbor) neighbor.style.transform = "translateX(0px)";
   } else {
     if (panel) panel.style.transform = "translateX(0px)";
-    if (neighbor) neighbor.style.transform = "translateX(" + (dir === 1 ? -swipeWidth : swipeWidth) + "px)";
+    if (neighbor) neighbor.style.transform = "translateX(" + (dir * swipeWidth) + "px)";
   }
 
   let done = false;
@@ -834,7 +845,7 @@ function finishSwipeDrag(dx) {
     if (done) return;
     done = true;
     cleanupSwipeDrag();
-    if (shouldSwitch) setTab(nextTab);
+    if (shouldSwitch) setTab(nextTab, null);
   };
   if (neighbor) neighbor.addEventListener("transitionend", once, { once: true });
   setTimeout(once, 320);
@@ -894,6 +905,32 @@ document.addEventListener("touchend", (event) => {
   swipeAxis = null;
   if (!target) return;
 }, { passive: true });
+
+// เลื่อนแนวนอนด้วยแทร็กแพด/ล้อเมาส์: เลื่อนขวา = แท็บถัดไป (สไลด์ซ้าย), เลื่อนซ้าย = แท็บก่อนหน้า (สไลด์ขวา)
+let wheelAccum = 0;
+let wheelLocked = false;
+let wheelTimer = null;
+
+document.addEventListener("wheel", (event) => {
+  if (event.ctrlKey || wheelLocked) return;
+  if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+  const ctx = canSwipeFrom(event.target);
+  if (!ctx) return;
+  wheelAccum += event.deltaX;
+  if (Math.abs(wheelAccum) < 40) return;
+  const dir = wheelAccum > 0 ? 1 : -1;
+  wheelAccum = 0;
+  if (event.cancelable) event.preventDefault();
+  const nextPos = ctx.pos + dir;
+  if (nextPos < 0 || nextPos >= swipeTabs.length) return;
+  wheelLocked = true;
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => {
+    wheelLocked = false;
+    wheelAccum = 0;
+  }, 500);
+  setTab(swipeTabs[nextPos], dir === 1 ? "left" : "right");
+}, { passive: false });
 
 function updateDate() {
   const locale = { en: "en-GB", th: "th-TH", ar: "ar" }[currentLang];
