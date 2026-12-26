@@ -1,0 +1,355 @@
+// ===== แบบฝึกจับคู่คำศัพท์: ใช้ข้อมูลชุดเดียวกับคลังคำศัพท์ (vocab.json) =====
+// คำแปลไทยฝั่งซ้าย คำอาหรับฝั่งขวา สลับลำดับสุ่มทั้งสองฝั่ง — รอบละ 5 คู่
+// ถูก +10 ผิด -2 (คะแนนไม่ติดลบ) / เล่นรอบต่อไปไม่ซ้ำคำเดิมจนกว่าจะครบทุกคำของหมวด
+
+const BEST_KEY = "alfaris_vocab_match_best";
+const ROUND_SIZE = 5;
+
+const setupCard = document.getElementById("setup-card");
+const playCard = document.getElementById("play-card");
+const resultCard = document.getElementById("result-card");
+const colTh = document.getElementById("col-th");
+const colAr = document.getElementById("col-ar");
+const stepEl = document.getElementById("match-step");
+const scoreEl = document.getElementById("score-now");
+const timeEl = document.getElementById("time-now");
+const matchCountEl = document.getElementById("match-count");
+const matchTotalEl = document.getElementById("match-total");
+
+let pool = [];
+let cats = [];
+let currentCat = "all";
+let currentLevel = "easy";
+const usedIds = {}; // คำที่เคยออกไปแล้วของแต่ละหมวด (ไม่ซ้ำจนกว่าจะครบ)
+let round = null;
+
+function shuffle(rows) {
+  const list = [...rows];
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+function bestScore() {
+  return Number(localStorage.getItem(BEST_KEY) || 0);
+}
+
+function catPool() {
+  return currentCat === "all" ? pool : pool.filter((w) => String(w.catNo) === currentCat);
+}
+
+function usedSet() {
+  if (!usedIds[currentCat]) usedIds[currentCat] = new Set();
+  return usedIds[currentCat];
+}
+
+// ---------- จอตั้งค่า ----------
+
+function showSetup() {
+  stopTimer();
+  setupCard.classList.remove("hidden");
+  playCard.classList.add("hidden");
+  resultCard.classList.add("hidden");
+  stepEl.textContent = "0/" + ROUND_SIZE;
+  document.getElementById("best-score").textContent = bestScore();
+}
+
+// เริ่มแบบฝึกใหม่จากจอตั้งค่า = เริ่มรอบการันใหม่ของหมวดนั้น
+document.getElementById("start-btn").addEventListener("click", () => {
+  delete usedIds[currentCat];
+  startRound();
+});
+
+// รอบต่อไป: ไม่ซ้ำคำเดิมจนกว่าจะครบทุกคำของหมวด แล้วค่อยเริ่มนับใหม่
+document.getElementById("next-btn").addEventListener("click", () => startRound());
+
+// ฝึกเฉพาะคำที่ผิด: เล่นเฉพาะคำที่เพิ่งจับผิด (ไม่นับเป็นรอบปกติ)
+document.getElementById("practice-btn").addEventListener("click", () => {
+  if (!round) return;
+  const wrongRows = round.pairs.filter((w) => round.wrongIds.has(w.id));
+  if (!wrongRows.length) return;
+  startRound(shuffle(wrongRows).slice(0, ROUND_SIZE));
+});
+
+document.getElementById("setup-btn").addEventListener("click", showSetup);
+
+// ---------- เริ่มรอบ ----------
+
+function pickPairs() {
+  const rows = catPool();
+  const used = usedSet();
+  let remaining = rows.filter((w) => !used.has(w.id));
+  if (!remaining.length) {
+    // ครบทุกคำแล้ว เริ่มวนใหม่
+    used.clear();
+    remaining = [...rows];
+  }
+  const pairs = shuffle(remaining).slice(0, Math.min(ROUND_SIZE, remaining.length));
+  pairs.forEach((w) => used.add(w.id));
+  return pairs;
+}
+
+function startRound(fixedPairs) {
+  const pairs = fixedPairs || pickPairs();
+  if (!pairs.length) return;
+  round = {
+    pairs,
+    isPractice: !!fixedPairs,
+    thOrder: shuffle(pairs),
+    arOrder: shuffle(pairs),
+    matchedIds: new Set(),
+    wrongIds: new Set(),
+    wrongCount: 0,
+    selected: null,
+    score: 0,
+    matched: 0,
+    startTs: Date.now(),
+    timerId: null,
+    finished: false,
+  };
+  setupCard.classList.add("hidden");
+  resultCard.classList.add("hidden");
+  playCard.classList.remove("hidden");
+  matchTotalEl.textContent = pairs.length;
+  renderBoard();
+  updateHud();
+  startTimer();
+}
+
+// ---------- กระดานจับคู่ ----------
+
+function renderBoard() {
+  const easy = currentLevel === "easy";
+  [colTh, colAr].forEach((col) => (col.innerHTML = ""));
+
+  // ฝั่งซ้าย: คำแปลไทย (ระดับง่ายมีชื่อหมวดกำกับ)
+  round.thOrder.forEach((w) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "match-card th";
+    card.dataset.side = "th";
+    card.dataset.no = w.id;
+    if (easy) {
+      const tag = document.createElement("span");
+      tag.className = "match-title";
+      tag.textContent = "หมวด: " + w.catTh;
+      card.appendChild(tag);
+    }
+    const text = document.createElement("span");
+    text.className = "match-text";
+    text.textContent = w.th;
+    card.appendChild(text);
+    const meta = document.createElement("span");
+    meta.className = "match-meta";
+    meta.textContent = "หมวด: " + w.catTh;
+    card.appendChild(meta);
+    card.addEventListener("click", () => tapCard(card, w, "th"));
+    colTh.appendChild(card);
+  });
+
+  // ฝั่งขวา: คำอาหรับ
+  round.arOrder.forEach((w) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "match-card ar";
+    card.dataset.side = "ar";
+    card.dataset.no = w.id;
+    const text = document.createElement("span");
+    text.className = "match-text";
+    text.dir = "rtl";
+    text.lang = "ar";
+    text.textContent = w.ar;
+    card.appendChild(text);
+    const meta = document.createElement("span");
+    meta.className = "match-meta";
+    meta.textContent = "หมวด: " + w.catTh;
+    card.appendChild(meta);
+    card.addEventListener("click", () => tapCard(card, w, "ar"));
+    colAr.appendChild(card);
+  });
+}
+
+function cardOf(side, id) {
+  const col = side === "ar" ? colAr : colTh;
+  return col.querySelector('.match-card[data-no="' + id + '"]');
+}
+
+function clearSelection() {
+  if (!round || !round.selected) return;
+  const card = cardOf(round.selected.side, round.selected.id);
+  if (card) card.classList.remove("selected");
+  round.selected = null;
+}
+
+function tapCard(card, w, side) {
+  if (round.finished || round.matchedIds.has(w.id)) return;
+  // แตะซ้ำการ์ดที่เลือกอยู่ = ยกเลิกการเลือก
+  if (round.selected && round.selected.side === side && round.selected.id === w.id) {
+    clearSelection();
+    return;
+  }
+  // แตะการ์ดฝั่งเดิม = ย้ายการเลือก
+  if (round.selected && round.selected.side === side) {
+    clearSelection();
+  }
+  if (!round.selected) {
+    round.selected = { side, id: w.id };
+    card.classList.add("selected");
+    return;
+  }
+  // แตะการ์ดอีกฝั่ง = พยายามจับคู่
+  const target = round.selected;
+  const targetCard = cardOf(target.side, target.id);
+  if (target.id === w.id) {
+    // จับถูก: การ์ดเขียว ล็อกไว้ พร้อมชื่อหมวด
+    round.matchedIds.add(w.id);
+    round.matched++;
+    round.score += 10;
+    round.selected = null;
+    [targetCard, card].forEach((c) => {
+      c.classList.remove("selected");
+      c.classList.add("matched");
+      c.disabled = true;
+      c.querySelector(".match-meta").classList.add("show");
+    });
+    updateHud();
+    if (round.matched === round.pairs.length) endRound();
+  } else {
+    // จับผิด: การ์ดกะพริบสีแดง แล้วให้ลองใหม่
+    round.wrongCount++;
+    round.wrongIds.add(target.id);
+    round.wrongIds.add(w.id);
+    round.score = Math.max(0, round.score - 2);
+    round.selected = null;
+    [targetCard, card].forEach((c) => {
+      c.classList.remove("selected");
+      c.classList.add("wrong");
+      setTimeout(() => c.classList.remove("wrong"), 500);
+    });
+    updateHud();
+  }
+}
+
+function updateHud() {
+  scoreEl.textContent = round.score;
+  matchCountEl.textContent = round.matched;
+  stepEl.textContent = round.matched + "/" + round.pairs.length;
+}
+
+// ---------- เวลา ----------
+
+function startTimer() {
+  timeEl.textContent = "0 วิ";
+  round.timerId = setInterval(() => {
+    timeEl.textContent = Math.floor((Date.now() - round.startTs) / 1000) + " วิ";
+  }, 500);
+}
+
+function stopTimer() {
+  if (round && round.timerId) {
+    clearInterval(round.timerId);
+    round.timerId = null;
+  }
+}
+
+// ---------- จอสรุปผล ----------
+
+function endRound() {
+  if (round.finished) return;
+  round.finished = true;
+  stopTimer();
+  clearSelection();
+  const seconds = Math.floor((Date.now() - round.startTs) / 1000);
+  if (round.score > bestScore()) localStorage.setItem(BEST_KEY, String(round.score));
+
+  playCard.classList.add("hidden");
+  resultCard.classList.remove("hidden");
+
+  const perfect = round.wrongCount === 0;
+  document.getElementById("result-text").textContent = perfect
+    ? "ยอดเยี่ยม! จับคู่ถูกทั้งหมดไม่มีผิด"
+    : "จับคู่ครบทั้ง " + round.pairs.length + " คู่";
+  document.getElementById("result-meta").textContent =
+    "คะแนน " + round.score + " · จับผิด " + round.wrongCount + " ครั้ง · เวลา " + seconds + " วินาที" +
+    (round.isPractice ? " · รอบฝึกเฉพาะคำที่ผิด" : "");
+  document.getElementById("best-score").textContent = bestScore();
+
+  const wrongList = document.getElementById("wrong-list");
+  wrongList.innerHTML = "";
+  const wrongRows = round.pairs.filter((w) => round.wrongIds.has(w.id));
+  if (!wrongRows.length) {
+    const li = document.createElement("li");
+    li.className = "ok-row";
+    li.textContent = "ไม่มีคำที่จับผิด";
+    wrongList.appendChild(li);
+    document.getElementById("practice-btn").disabled = true;
+  } else {
+    wrongRows.forEach((w) => {
+      const li = document.createElement("li");
+      li.textContent = w.ar + " — " + w.th;
+      wrongList.appendChild(li);
+    });
+    document.getElementById("practice-btn").disabled = false;
+  }
+}
+
+// ---------- ชิปเลือกหมวด/ระดับ ----------
+
+function buildCatChips() {
+  const wrap = document.getElementById("cat-chips");
+  wrap.innerHTML = "";
+  const items = [{ cat: "all", label: "ทั้งหมด (" + pool.length + ")" }];
+  cats.forEach((c) => {
+    items.push({ cat: String(c.no), label: c.no + ". " + c.th + " (" + c.words.length + ")" });
+  });
+  items.forEach((item, i) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "hadith-chip" + (i === 0 ? " active" : "");
+    chip.dataset.cat = item.cat;
+    chip.textContent = item.label;
+    chip.addEventListener("click", () => {
+      currentCat = item.cat;
+      wrap.querySelectorAll(".hadith-chip").forEach((c) => c.classList.toggle("active", c === chip));
+    });
+    wrap.appendChild(chip);
+  });
+}
+
+document.querySelectorAll("#level-chips .hadith-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    currentLevel = chip.dataset.level;
+    document.querySelectorAll("#level-chips .hadith-chip").forEach((c) => c.classList.toggle("active", c === chip));
+  });
+});
+
+// ---------- โหลดข้อมูลจากคลัง ----------
+
+async function load() {
+  document.getElementById("best-score").textContent = bestScore();
+  try {
+    const response = await fetch("vocab.json");
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    cats = data.categories || [];
+    pool = [];
+    cats.forEach((cat) => {
+      cat.words.forEach((w, i) => {
+        pool.push({ id: cat.no + "-" + i, ar: w.ar, th: w.th, catNo: cat.no, catTh: cat.th });
+      });
+    });
+  } catch {
+    cats = [];
+    pool = [];
+  }
+  buildCatChips();
+  if (!pool.length) {
+    document.querySelector(".game-hint").textContent = "ยังไม่มีข้อมูลคำศัพท์ในคลัง กลับไปดูที่หน้าคลังคำศัพท์ก่อน";
+    document.getElementById("start-btn").disabled = true;
+  }
+}
+
+showSetup();
+load();

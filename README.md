@@ -18,7 +18,8 @@ https://hack-g2-team05-project.hack-udom-2026.workers.dev
 | สมัคร | `POST /api/signup` `{ fullname, email, password }` | 201 ได้ข้อมูลผู้ใช้ + token (เข้าสู่ระบบอัตโนมัติ) |
 | เข้าสู่ระบบ | `POST /api/login` `{ email, password }` | 200 ได้ token |
 | ดูข้อมูลตัวเอง | `GET /api/me` ใส่ header `Authorization: Bearer <token>` | 200 ข้อมูลของตัวเองเท่านั้น |
-| ดูรายการสมาชิก | `GET /api/items` ใส่ header `Authorization: Bearer <token>` | 200 รายการสมาชิกทั้งหมด (ต้องเข้าสู่ระบบก่อน) |
+| ดูเนื้อหาการเรียนทั้งหมด | `GET /api/items` | 200 เนื้อหาบนหน้าเว็บทั้งหมด (`hadiths`, `hadithCategories`, `vocabCategories`, `words`, `lessons`) ไม่ต้องเข้าสู่ระบบ |
+| ดูรายการสมาชิก | `GET /api/members` ใส่ header `Authorization: Bearer <token>` | 200 รายการสมาชิกทั้งหมด (ต้องเข้าสู่ระบบก่อน) |
 | ออกจากระบบ | `POST /api/logout` ใส่ header `Authorization: Bearer <token>` | 204 |
 
 - รหัสผ่านไม่ถูกเก็บในตาราง — เก็บเฉพาะค่า hash (PBKDF2) อ่านกลับเป็นรหัสจริงไม่ได้

@@ -8,7 +8,7 @@
   --fade-end: 68%;
   --card-bg: #14241f;
   --card-bg-deep: #0c1913;
-  --card-border: #ffffff;
+  --card-border: rgba(255, 255, 255, 0.45);
   --text-strong: #e9f0ea;
   --text-soft: #a9c2b4;
   --text-muted: #8faea0;
@@ -40,7 +40,7 @@
 }
 
 :root[data-theme="light"] .section-title {
-  color: #a9c2b4;
+  color: #ffffff;
 }
 
 :root[data-theme="light"] .search-empty {
@@ -79,7 +79,7 @@
   }
 
   :root[data-theme="system"] .section-title {
-    color: #a9c2b4;
+    color: #ffffff;
   }
 
   :root[data-theme="system"] .search-empty {
@@ -4884,4 +4884,30 @@ textarea.settings-input {
   text-indent: 0.5em;
   color: #12392a;
   opacity: 0.8;
+}
+
+/* ===== แบบทดสอบเติมคำว่า ال (al.html) ===== */
+.source-next.hidden {
+  display: none;
+}
+
+.al-option {
+  font-family: "Amiri", "Noto Sans Thai", serif;
+  font-size: 21px;
+  line-height: 1.9;
+  text-align: right;
+  direction: rtl;
+}
+
+.al-noun {
+  font-family: "Amiri", "Noto Sans Thai", serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+@media (max-width: 480px) {
+  .al-option {
+    font-size: 19px;
+  }
 }

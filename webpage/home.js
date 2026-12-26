@@ -766,10 +766,14 @@ const lessonsData = {
     {
       title: { en: "Match the words", th: "จับคู่คำศัพท์", ar: "طابق الكلمات" },
       desc: { en: "Match each Arabic word with its meaning.", th: "จับคู่คำภาษาอาหรับกับความหมายให้ถูกต้อง", ar: "اربط كل كلمة عربية بمعناها." },
+      href: "vocab-game.html",
+      cta: { en: "Start playing", th: "เริ่มเล่น", ar: "ابدأ اللعب" },
     },
     {
       title: { en: "Fill in ال", th: "เติมคำว่า ال", ar: "أكمل أداة التعريف" },
       desc: { en: "Add ال to the nouns in short sentences.", th: "เติม al- ให้กับคำนามในประโยคสั้น ๆ", ar: "أضف ال إلى الأسماء في الجمل القصيرة." },
+      href: "al.html",
+      cta: { en: "Start playing", th: "เริ่มเล่น", ar: "ابدأ اللعب" },
     },
     {
       title: { en: "Reading practice", th: "ฝึกอ่านออกเสียง", ar: "تدريب على القراءة" },

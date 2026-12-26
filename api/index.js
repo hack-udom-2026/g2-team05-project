@@ -2,6 +2,10 @@ import express from "express";
 import { createServer } from "node:http";
 import { httpServerHandler } from "cloudflare:node";
 import { env } from "cloudflare:workers";
+import hadithsData from "../webpage/hadiths.json";
+import vocabData from "../webpage/vocab.json";
+import wordsData from "../webpage/words.json";
+import lessonsData from "./lessons.json";
 
 const app = express();
 app.use(express.json({ limit: "512kb" }));
@@ -168,8 +172,19 @@ function requireSession(res) {
   res.status(401).json({ error: "no_session" });
 }
 
+// เนื้อหาการเรียนทั้งหมดที่หน้าเว็บใช้อยู่ตอนนี้ (อ่านได้โดยไม่ต้องเข้าสู่ระบบ)
+app.get("/api/items", (req, res) => {
+  res.json({
+    hadiths: hadithsData.hadiths,
+    hadithCategories: hadithsData.categories,
+    vocabCategories: vocabData.categories,
+    words: wordsData.words,
+    lessons: lessonsData,
+  });
+});
+
 // รายชื่อสมาชิก (พร้อมสถานะติดตาม/ถูกใจของผู้ใช้ปัจจุบัน)
-app.get("/api/items", async (req, res) => {
+app.get("/api/members", async (req, res) => {
   const session = await readSession(req);
   if (!session) return requireSession(res);
 
