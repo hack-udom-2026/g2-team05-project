@@ -31,7 +31,7 @@ function makeFavButton(word) {
 
 async function load() {
   try {
-    const response = await fetch("/api/items");
+    const response = await fetch("/api/content");
     if (!response.ok) throw new Error();
     const data = await response.json();
     const categories = data.vocabCategories || [];

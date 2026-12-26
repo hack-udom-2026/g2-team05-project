@@ -195,6 +195,37 @@
           </div>
         </div>
 
+        <h2 class="section-title" data-i18n="studyTitle">MY VOCABULARY AND HADITH</h2>
+        <form id="study-form" class="study-form" novalidate>
+          <div class="field">
+            <label for="study-type" data-i18n="labelType">TYPE</label>
+            <select id="study-type" class="study-select">
+              <option value="vocabulary" data-i18n="typeVocab">Vocabulary</option>
+              <option value="hadith" data-i18n="typeHadith">Hadith</option>
+            </select>
+          </div>
+          <div class="field" id="field-study-arabic">
+            <label for="study-arabic" data-i18n="labelArabic">ARABIC TEXT</label>
+            <input type="text" id="study-arabic" dir="rtl" lang="ar" maxlength="500" autocomplete="off">
+            <span class="error"></span>
+          </div>
+          <div class="field" id="field-study-translation">
+            <label for="study-translation" data-i18n="labelTranslation">TRANSLATION (THAI)</label>
+            <input type="text" id="study-translation" maxlength="500" autocomplete="off">
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="study-note" data-i18n="labelNote">NOTE (OPTIONAL)</label>
+            <input type="text" id="study-note" maxlength="500" autocomplete="off">
+          </div>
+          <div class="study-form-actions">
+            <button type="submit" class="create-button" id="study-save-button">ADD TO LIST</button>
+            <button type="button" class="study-cancel hidden" id="study-cancel-button" data-i18n="cancelButton">CANCEL EDIT</button>
+          </div>
+        </form>
+        <ul class="study-list" id="study-list"></ul>
+        <p class="form-message" id="study-message"></p>
+
         <h2 class="section-title" data-i18n="membersTitle">MEMBERS</h2>
         <ul class="members-list" id="members-list"></ul>
       </section>

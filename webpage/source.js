@@ -212,7 +212,7 @@ document.querySelectorAll("#count-chips .hadith-chip").forEach((chip) => {
 
 async function load() {
   try {
-    const response = await fetch("/api/items");
+    const response = await fetch("/api/content");
     if (!response.ok) throw new Error();
     const data = await response.json();
     // เล่นได้เฉพาะฮะดีษที่ข้อมูลครบและไม่ได้อยู่ในสถานะรอตรวจสอบ

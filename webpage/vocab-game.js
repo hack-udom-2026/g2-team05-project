@@ -330,7 +330,7 @@ document.querySelectorAll("#level-chips .hadith-chip").forEach((chip) => {
 async function load() {
   document.getElementById("best-score").textContent = bestScore();
   try {
-    const response = await fetch("/api/items");
+    const response = await fetch("/api/content");
     if (!response.ok) throw new Error();
     const data = await response.json();
     cats = data.vocabCategories || [];

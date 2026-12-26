@@ -194,7 +194,7 @@ toggleBtn.addEventListener("click", () => {
 
 async function load() {
   try {
-    const response = await fetch("/api/items");
+    const response = await fetch("/api/content");
     if (!response.ok) throw new Error();
     const data = await response.json();
     hadiths = data.hadiths || [];

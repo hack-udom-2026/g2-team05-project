@@ -176,6 +176,24 @@ const translations = {
     aboutText: "AL-FARIS is a website for learning Arabic and Hadith, built by students in a hackathon camp.",
     versionLabel: "Version",
     noRecords: "No records yet",
+    studyTitle: "MY VOCABULARY AND HADITH",
+    labelType: "TYPE",
+    typeVocab: "Vocabulary",
+    typeHadith: "Hadith",
+    labelArabic: "ARABIC TEXT",
+    labelTranslation: "TRANSLATION (THAI)",
+    labelNote: "NOTE (OPTIONAL)",
+    studyAdd: "ADD TO LIST",
+    studyUpdate: "SAVE CHANGES",
+    cancelButton: "CANCEL EDIT",
+    editButton: "EDIT",
+    deleteButton: "DELETE",
+    confirmDelete: "Delete this item?",
+    studyEmpty: "No items yet — add your first word or hadith above",
+    studySaved: "Saved",
+    errArabicRequired: "Please enter the Arabic text",
+    errTranslationRequired: "Please enter the translation",
+    errStudyGeneric: "Could not save, please try again",
   },
   th: {
     subtitle: "เรียนภาษาอาหรับและหะดีษ",
@@ -352,6 +370,24 @@ const translations = {
     aboutText: "AL-FARIS คือเว็บไซต์สำหรับเรียนภาษาอาหรับและหะดีษ สร้างโดยนักเรียนในค่ายแฮ็กกาธอน",
     versionLabel: "เวอร์ชัน",
     noRecords: "ยังไม่มีข้อมูล",
+    studyTitle: "คลังคำศัพท์และหะดีษของฉัน",
+    labelType: "ประเภท",
+    typeVocab: "คำศัพท์",
+    typeHadith: "หะดีษ",
+    labelArabic: "ข้อความภาษาอาหรับ",
+    labelTranslation: "คำแปล (ไทย)",
+    labelNote: "หมายเหตุ (ไม่บังคับ)",
+    studyAdd: "เพิ่มรายการ",
+    studyUpdate: "บันทึกการแก้ไข",
+    cancelButton: "ยกเลิกการแก้ไข",
+    editButton: "แก้ไข",
+    deleteButton: "ลบ",
+    confirmDelete: "ยืนยันการลบรายการนี้?",
+    studyEmpty: "ยังไม่มีรายการ — เพิ่มคำศัพท์หรือหะดีษแรกของคุณด้านบน",
+    studySaved: "บันทึกแล้ว",
+    errArabicRequired: "กรุณากรอกข้อความภาษาอาหรับ",
+    errTranslationRequired: "กรุณากรอกคำแปล",
+    errStudyGeneric: "บันทึกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
   },
   ar: {
     subtitle: "دراسة العربية والحديث",
@@ -528,6 +564,24 @@ const translations = {
     aboutText: "AL-FARIS موقع لتعلم العربية والحديث، بناه طلاب في معسكر هاكاثون.",
     versionLabel: "الإصدار",
     noRecords: "لا سجلات بعد",
+    studyTitle: "مفرداتي والأحاديث",
+    labelType: "النوع",
+    typeVocab: "مفردات",
+    typeHadith: "حديث",
+    labelArabic: "النص العربي",
+    labelTranslation: "الترجمة (التايلاندية)",
+    labelNote: "ملاحظة (اختياري)",
+    studyAdd: "إضافة إلى القائمة",
+    studyUpdate: "حفظ التعديلات",
+    cancelButton: "إلغاء التعديل",
+    editButton: "تعديل",
+    deleteButton: "حذف",
+    confirmDelete: "حذف هذا العنصر؟",
+    studyEmpty: "لا توجد عناصر بعد — أضف أول كلمة أو حديث في الأعلى",
+    studySaved: "تم الحفظ",
+    errArabicRequired: "الرجاء إدخال النص العربي",
+    errTranslationRequired: "الرجاء إدخال الترجمة",
+    errStudyGeneric: "تعذر الحفظ، حاول مرة أخرى",
   },
 };
 
@@ -2139,6 +2193,8 @@ function setLang(lang) {
   renderRecommended();
   renderProgress();
   renderContent();
+  renderStudyItems();
+  updateStudyFormMode();
   renderStreak(streakCount);
   renderProfilePage();
   if (currentUser) loadMembers();
@@ -2269,6 +2325,207 @@ document.querySelectorAll(".lang-switch button").forEach((button) => {
   button.addEventListener("click", () => setLang(button.dataset.lang));
 });
 
+// ===== คลังคำศัพท์และหะดีษของฉัน: เพิ่ม/แก้ไข/ลบ ผ่าน /api/items =====
+const STUDY_API = "/api/items";
+const studyForm = document.getElementById("study-form");
+const studyType = document.getElementById("study-type");
+const studyArabicInput = document.getElementById("study-arabic");
+const studyTranslationInput = document.getElementById("study-translation");
+const studyNoteInput = document.getElementById("study-note");
+const studySaveButton = document.getElementById("study-save-button");
+const studyCancelButton = document.getElementById("study-cancel-button");
+const studyList = document.getElementById("study-list");
+const studyMessage = document.getElementById("study-message");
+
+let studyItems = [];
+let editingStudyId = null;
+
+function clearStudyMessage() {
+  studyMessage.classList.remove("show", "error");
+}
+
+function showStudyMessage(text, isError) {
+  studyMessage.textContent = text;
+  studyMessage.classList.toggle("error", isError);
+  studyMessage.classList.add("show");
+}
+
+function setStudyError(fieldId, message) {
+  const field = document.getElementById(fieldId);
+  field.classList.add("invalid");
+  field.querySelector(".error").textContent = message;
+}
+
+function clearStudyError(fieldId) {
+  document.getElementById(fieldId).classList.remove("invalid");
+}
+
+function clearStudyErrors() {
+  clearStudyError("field-study-arabic");
+  clearStudyError("field-study-translation");
+}
+
+function updateStudyFormMode() {
+  const editing = editingStudyId !== null;
+  const t = translations[currentLang];
+  studySaveButton.textContent = editing ? t.studyUpdate : t.studyAdd;
+  studyCancelButton.classList.toggle("hidden", !editing);
+}
+
+function renderStudyItems() {
+  const t = translations[currentLang];
+  studyList.textContent = "";
+  if (studyItems.length === 0) {
+    const li = document.createElement("li");
+    li.className = "study-empty";
+    li.textContent = t.studyEmpty;
+    studyList.appendChild(li);
+    return;
+  }
+  for (const item of studyItems) {
+    const li = document.createElement("li");
+    li.className = "study-item";
+
+    const header = document.createElement("div");
+    header.className = "study-item-header";
+
+    const typeTag = document.createElement("span");
+    typeTag.className = "study-tag " + (item.type === "hadith" ? "tag-hadith" : "tag-vocab");
+    typeTag.textContent = item.type === "hadith" ? t.typeHadith : t.typeVocab;
+
+    const actions = document.createElement("span");
+    actions.className = "study-actions";
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "study-mini-button";
+    editButton.textContent = t.editButton;
+    editButton.addEventListener("click", () => startEditStudyItem(item.id));
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "study-mini-button danger";
+    deleteButton.textContent = t.deleteButton;
+    deleteButton.addEventListener("click", () => deleteStudyItem(item.id));
+
+    actions.append(editButton, deleteButton);
+    header.append(typeTag, actions);
+
+    const arabic = document.createElement("span");
+    arabic.className = "study-arabic";
+    arabic.dir = "rtl";
+    arabic.lang = "ar";
+    arabic.textContent = item.arabic;
+
+    const translation = document.createElement("div");
+    translation.className = "study-translation";
+    translation.textContent = item.translation;
+
+    li.append(header, arabic, translation);
+
+    if (item.note) {
+      const note = document.createElement("div");
+      note.className = "study-note";
+      note.textContent = item.note;
+      li.appendChild(note);
+    }
+    studyList.appendChild(li);
+  }
+}
+
+async function loadStudyItems() {
+  try {
+    const response = await fetch(STUDY_API);
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    studyItems = Array.isArray(data) ? data : [];
+  } catch {
+    studyItems = [];
+  }
+  renderStudyItems();
+}
+
+function startEditStudyItem(id) {
+  const item = studyItems.find((row) => row.id === id);
+  if (!item) return;
+  editingStudyId = id;
+  studyType.value = item.type === "hadith" ? "hadith" : "vocabulary";
+  studyArabicInput.value = item.arabic;
+  studyTranslationInput.value = item.translation;
+  studyNoteInput.value = item.note || "";
+  clearStudyErrors();
+  clearStudyMessage();
+  updateStudyFormMode();
+  studyArabicInput.focus();
+}
+
+function resetStudyForm() {
+  editingStudyId = null;
+  studyForm.reset();
+  clearStudyErrors();
+  updateStudyFormMode();
+}
+
+async function deleteStudyItem(id) {
+  const item = studyItems.find((row) => row.id === id);
+  if (!item) return;
+  const t = translations[currentLang];
+  if (!confirm(t.confirmDelete + "\n\n" + item.arabic + "\n" + item.translation)) return;
+  try {
+    const response = await fetch(STUDY_API + "/" + id, { method: "DELETE" });
+    if (!response.ok) throw new Error();
+    if (editingStudyId === id) resetStudyForm();
+    await loadStudyItems();
+    showStudyMessage(t.studySaved, false);
+  } catch {
+    showStudyMessage(t.errStudyGeneric, true);
+  }
+}
+
+studyForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const t = translations[currentLang];
+  clearStudyErrors();
+  clearStudyMessage();
+
+  const type = studyType.value === "hadith" ? "hadith" : "vocabulary";
+  const arabic = studyArabicInput.value.trim();
+  const translation = studyTranslationInput.value.trim();
+  const note = studyNoteInput.value.trim();
+
+  if (arabic === "") setStudyError("field-study-arabic", t.errArabicRequired);
+  if (translation === "") setStudyError("field-study-translation", t.errTranslationRequired);
+  if (arabic === "" || translation === "") return;
+
+  const editing = editingStudyId !== null;
+  studySaveButton.disabled = true;
+  try {
+    const response = await fetch(editing ? STUDY_API + "/" + editingStudyId : STUDY_API, {
+      method: editing ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type, arabic, translation, note }),
+    });
+    if (!response.ok) throw new Error();
+    resetStudyForm();
+    await loadStudyItems();
+    showStudyMessage(t.studySaved, false);
+  } catch {
+    showStudyMessage(t.errStudyGeneric, true);
+  } finally {
+    studySaveButton.disabled = false;
+    updateStudyFormMode();
+  }
+});
+
+studyArabicInput.addEventListener("input", () => clearStudyError("field-study-arabic"));
+studyTranslationInput.addEventListener("input", () => clearStudyError("field-study-translation"));
+studyCancelButton.addEventListener("click", () => {
+  resetStudyForm();
+  clearStudyMessage();
+});
+
+loadStudyItems();
+
 setLang(currentLang);
 loadUser().then(loadMembers);
 
@@ -2315,11 +2572,11 @@ function renderVocabPreview(categories) {
   });
 }
 
-// ===== โหลดรายการเนื้อหาทั้งหมดจาก /api/items (บทเรียน / แบบฝึก / คำศัพท์) =====
+// ===== โหลดรายการเนื้อหาทั้งหมดจาก /api/content (บทเรียน / แบบฝึก / คำศัพท์) =====
 async function loadItems() {
   let vocabCategories = [];
   try {
-    const response = await fetch("/api/items");
+    const response = await fetch("/api/content");
     if (!response.ok) throw new Error();
     const data = await response.json();
     lessonsData = data.lessons || lessonsData;

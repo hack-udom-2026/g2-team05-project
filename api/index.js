@@ -174,7 +174,7 @@ function requireSession(res) {
 }
 
 // เนื้อหาการเรียนทั้งหมดที่หน้าเว็บใช้อยู่ตอนนี้ (อ่านได้โดยไม่ต้องเข้าสู่ระบบ)
-app.get("/api/items", (req, res) => {
+app.get("/api/content", (req, res) => {
   res.json({
     hadiths: hadithsData.hadiths,
     hadithCategories: hadithsData.categories,
@@ -183,6 +183,58 @@ app.get("/api/items", (req, res) => {
     lessons: lessonsData,
     alQuiz: alData.items,
   });
+});
+
+// รายการคำศัพท์และหะดีษของฉัน (เก็บชั่วคราวในหน่วยความจำของ Worker)
+const items = [];
+let nextItemId = 1;
+
+function cleanItem(body, existing) {
+  const source = body && typeof body === "object" ? body : {};
+  const type = source.type !== undefined ? source.type : existing?.type;
+  const arabic = source.arabic !== undefined ? String(source.arabic).trim().slice(0, 500) : existing?.arabic;
+  const translation = source.translation !== undefined ? String(source.translation).trim().slice(0, 500) : existing?.translation;
+  const note = source.note !== undefined ? String(source.note).trim().slice(0, 500) : existing?.note ?? "";
+  return {
+    type: type === "hadith" ? "hadith" : "vocabulary",
+    arabic: arabic || "",
+    translation: translation || "",
+    note,
+  };
+}
+
+app.get("/api/items", (req, res) => {
+  res.json(items);
+});
+
+app.post("/api/items", (req, res) => {
+  const data = cleanItem(req.body);
+  if (data.arabic === "" || data.translation === "") {
+    return res.status(400).json({ error: "invalid_input" });
+  }
+  const item = { id: nextItemId++, ...data, created_at: new Date().toISOString() };
+  items.push(item);
+  res.status(201).json(item);
+});
+
+app.put("/api/items/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const item = items.find((row) => row.id === id);
+  if (!item) return res.status(404).json({ error: "not_found" });
+  const data = cleanItem(req.body, item);
+  if (data.arabic === "" || data.translation === "") {
+    return res.status(400).json({ error: "invalid_input" });
+  }
+  Object.assign(item, data, { updated_at: new Date().toISOString() });
+  res.json(item);
+});
+
+app.delete("/api/items/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const index = items.findIndex((row) => row.id === id);
+  if (index === -1) return res.status(404).json({ error: "not_found" });
+  items.splice(index, 1);
+  res.status(204).end();
 });
 
 // รายชื่อสมาชิก (พร้อมสถานะติดตาม/ถูกใจของผู้ใช้ปัจจุบัน)
