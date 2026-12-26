@@ -342,6 +342,19 @@
 
         <!-- เมนูผู้ใช้: แสดงข้อมูลและรายการตั้งค่าไว้ใต้กรอบโปรไฟล์ตลอดเวลา -->
         <div class="menu-below">
+          <form class="content-card profile-edit-inline" id="profile-inline-form" novalidate>
+            <label class="settings-label" for="profile-inline-fullname" data-i18n="labelFullname">FULL NAME</label>
+            <input type="text" id="profile-inline-fullname" class="settings-input" maxlength="60" autocomplete="name">
+            <label class="settings-label" for="profile-inline-username" data-i18n="labelUsername">USERNAME</label>
+            <div class="username-wrap">
+              <span class="at-sign">@</span>
+              <input type="text" id="profile-inline-username" class="settings-input" maxlength="20" autocomplete="off">
+            </div>
+            <label class="settings-label" for="profile-inline-bio" data-i18n="labelBio">BIO</label>
+            <textarea id="profile-inline-bio" class="settings-input" rows="3" maxlength="200"></textarea>
+            <button type="submit" class="settings-save" id="profile-inline-save" data-i18n="save">SAVE</button>
+            <p class="settings-msg" id="profile-inline-msg"></p>
+          </form>
           <div class="dropdown user-menu" id="profile-menu">
             <div class="user-menu-head">
               <div class="user-menu-avatar" id="menu-avatar"></div>

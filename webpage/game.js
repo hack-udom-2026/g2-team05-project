@@ -316,7 +316,7 @@ document.querySelectorAll("#level-chips .hadith-chip").forEach((chip) => {
 async function load() {
   document.getElementById("best-score").textContent = bestScore();
   try {
-    const response = await fetch("/api/content");
+    const response = await fetch("/api/items?view=site");
     if (!response.ok) throw new Error();
     const data = await response.json();
     // เล่นได้เฉพาะฮะดีษที่มีตัวบทและคำแปลครบ

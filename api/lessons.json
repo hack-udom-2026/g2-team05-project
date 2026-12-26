@@ -546,18 +546,6 @@
         "th": "เริ่มเล่น",
         "ar": "ابدأ اللعب"
       }
-    },
-    {
-      "title": {
-        "en": "Reading practice",
-        "th": "ฝึกอ่านออกเสียง",
-        "ar": "تدريب على القراءة"
-      },
-      "desc": {
-        "en": "Read short phrases aloud with correct pronunciation.",
-        "th": "อ่านวลีสั้น ๆ ออกเสียงให้ถูกต้อง",
-        "ar": "اقرأ العبارات القصيرة بلفظ صحيح."
-      }
     }
   ],
   "hadith": [

@@ -7,6 +7,7 @@ import vocabData from "../webpage/vocab.json";
 import wordsData from "../webpage/words.json";
 import alData from "../webpage/al.json";
 import lessonsData from "./lessons.json";
+import homeData from "./home.json";
 
 const app = express();
 app.use(express.json({ limit: "512kb" }));
@@ -173,66 +174,218 @@ function requireSession(res) {
   res.status(401).json({ error: "no_session" });
 }
 
-// เนื้อหาการเรียนทั้งหมดที่หน้าเว็บใช้อยู่ตอนนี้ (อ่านได้โดยไม่ต้องเข้าสู่ระบบ)
-app.get("/api/content", (req, res) => {
-  res.json({
+// เนื้อหาการเรียนทั้งหมดของเว็บ (อ่านได้โดยไม่ต้องเข้าสู่ระบบ)
+function contentPayload() {
+  return {
     hadiths: hadithsData.hadiths,
     hadithCategories: hadithsData.categories,
     vocabCategories: vocabData.categories,
     words: wordsData.words,
     lessons: lessonsData,
     alQuiz: alData.items,
-  });
-});
-
-// รายการคำศัพท์และหะดีษของฉัน (เก็บชั่วคราวในหน่วยความจำของ Worker)
-const items = [];
-let nextItemId = 1;
-
-function cleanItem(body, existing) {
-  const source = body && typeof body === "object" ? body : {};
-  const type = source.type !== undefined ? source.type : existing?.type;
-  const arabic = source.arabic !== undefined ? String(source.arabic).trim().slice(0, 500) : existing?.arabic;
-  const translation = source.translation !== undefined ? String(source.translation).trim().slice(0, 500) : existing?.translation;
-  const note = source.note !== undefined ? String(source.note).trim().slice(0, 500) : existing?.note ?? "";
-  return {
-    type: type === "hadith" ? "hadith" : "vocabulary",
-    arabic: arabic || "",
-    translation: translation || "",
-    note,
+    home: homeData,
   };
 }
 
-app.get("/api/items", (req, res) => {
-  res.json(items);
+// เนื้อหาบทเรียนเดิม ยังคงเส้นทางนี้ไว้เป็นทางเลือก
+app.get("/api/content", (req, res) => {
+  res.json(contentPayload());
 });
 
-app.post("/api/items", (req, res) => {
+// ===== /api/items: รายการทั้งเว็บ =====
+const ITEM_TYPES = ["vocabulary", "hadith", "word", "lesson", "quiz", "category"];
+const items = [];
+let nextItemId = 1;
+let systemItemsCache = null;
+
+// แปลงเนื้อหาบทเรียนในไฟล์ JSON เป็นรายการรูปแบบเดียวกัน เพื่อค้นหา/กรองได้ทั้งเว็บ
+function systemItems() {
+  if (systemItemsCache) return systemItemsCache;
+  const list = [];
+  hadithsData.hadiths.forEach((h, i) => {
+    list.push({
+      id: 100000 + i,
+      type: "hadith",
+      owner: "system",
+      category: h.cat ?? null,
+      arabic: h.ar || "",
+      translation: h.th || "",
+      note: h.title || "",
+      payload: { no: h.no, source: h.source, grade: h.grade, pending: !!h.pending },
+    });
+  });
+  vocabData.categories.forEach((cat, ci) => {
+    (cat.words || []).forEach((w, wi) => {
+      list.push({
+        id: 200000 + ci * 1000 + wi,
+        type: "vocabulary",
+        owner: "system",
+        category: cat.no ?? ci + 1,
+        arabic: w.ar || "",
+        translation: w.th || "",
+        note: "",
+        payload: {},
+      });
+    });
+  });
+  wordsData.words.forEach((w, i) => {
+    list.push({
+      id: 300000 + i,
+      type: "word",
+      owner: "system",
+      category: null,
+      arabic: w.ar || "",
+      translation: w.th || "",
+      note: "",
+      payload: { no: w.no },
+    });
+  });
+  alData.items.forEach((q, i) => {
+    list.push({
+      id: 400000 + i,
+      type: "quiz",
+      owner: "system",
+      category: null,
+      arabic: q.noun || "",
+      translation: q.th || "",
+      note: q.meaning || "",
+      payload: q,
+    });
+  });
+  let lessonId = 500000;
+  const addLesson = (section, row) => {
+    if (!row || typeof row !== "object") return;
+    const arabic = typeof row.letter === "string" ? row.letter : typeof row.ar === "string" ? row.ar : row.title?.ar || "";
+    const translation = typeof row.th === "string" ? row.th : row.title?.th || row.name?.th || row.translation?.th || row.desc?.th || "";
+    const note = row.title?.en || row.name?.en || row.desc?.en || "";
+    list.push({
+      id: lessonId++,
+      type: "lesson",
+      owner: "system",
+      category: null,
+      arabic,
+      translation: String(translation),
+      note: String(note),
+      payload: { section, ...row },
+    });
+  };
+  ["alphabet", "diacriticsExamples", "vocab", "grammar", "reading", "exercises", "hadith", "hadithQuiz"].forEach((section) => {
+    (lessonsData[section] || []).forEach((row) => addLesson(section, row));
+  });
+  (lessonsData.hadithCategories || []).forEach((cat, i) => {
+    list.push({
+      id: 600000 + i,
+      type: "category",
+      owner: "system",
+      category: cat.cat ?? null,
+      arabic: "",
+      translation: cat.title?.th || (typeof cat.title === "string" ? cat.title : ""),
+      note: cat.title?.en || "",
+      payload: cat,
+    });
+  });
+  systemItemsCache = list;
+  return list;
+}
+
+function cleanItem(body, existing) {
+  const source = body && typeof body === "object" && !Array.isArray(body) ? body : {};
+  const type = source.type !== undefined ? String(source.type) : existing?.type || "vocabulary";
+  if (!ITEM_TYPES.includes(type)) return null;
+  const arabic = source.arabic !== undefined ? String(source.arabic).trim().slice(0, 500) : existing?.arabic || "";
+  const translation = source.translation !== undefined ? String(source.translation).trim().slice(0, 500) : existing?.translation || "";
+  const note = source.note !== undefined ? String(source.note).trim().slice(0, 500) : existing?.note || "";
+  let category = existing?.category ?? null;
+  if (source.category !== undefined) {
+    const num = Number(source.category);
+    category = Number.isInteger(num) ? num : null;
+  }
+  let payload = existing?.payload ?? {};
+  if (source.payload !== undefined) {
+    payload = source.payload && typeof source.payload === "object" && !Array.isArray(source.payload) ? source.payload : {};
+  }
+  return { type, category, arabic, translation, note, payload };
+}
+
+app.get("/api/items", async (req, res) => {
+  if (req.query.view === "site") {
+    return res.json(contentPayload());
+  }
+  const session = await readSession(req);
+  const own = session ? items.filter((row) => row.owner === session.user_id) : [];
+  const hasFilter = req.query.type !== undefined || req.query.category !== undefined || req.query.q !== undefined;
+  if (!hasFilter) {
+    return res.json(own);
+  }
+  let list = [...systemItems(), ...own];
+  if (req.query.type !== undefined) {
+    const type = String(req.query.type) === "vocab" ? "vocabulary" : String(req.query.type);
+    list = list.filter((row) => row.type === type);
+  }
+  if (req.query.category !== undefined && req.query.category !== "") {
+    const category = Number(req.query.category);
+    list = list.filter((row) => row.category === category);
+  }
+  if (req.query.q !== undefined && String(req.query.q).trim() !== "") {
+    const needle = String(req.query.q).trim().toLowerCase();
+    list = list.filter((row) => {
+      const hay = [row.arabic, row.translation, row.note, row.payload?.source, row.payload?.grade, row.payload?.no]
+        .map((value) => String(value ?? "").toLowerCase())
+        .join(" ");
+      return hay.includes(needle);
+    });
+  }
+  res.json(list);
+});
+
+app.get("/api/items/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const item = items.find((row) => row.id === id) || systemItems().find((row) => row.id === id);
+  if (!item) return res.status(404).json({ error: "not_found" });
+  res.json(item);
+});
+
+app.post("/api/items", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
   const data = cleanItem(req.body);
-  if (data.arabic === "" || data.translation === "") {
+  if (!data || data.arabic === "" || data.translation === "") {
     return res.status(400).json({ error: "invalid_input" });
   }
-  const item = { id: nextItemId++, ...data, created_at: new Date().toISOString() };
+  const now = new Date().toISOString();
+  const item = { id: nextItemId++, owner: session.user_id, ...data, created_at: now, updated_at: now };
   items.push(item);
   res.status(201).json(item);
 });
 
-app.put("/api/items/:id", (req, res) => {
+app.put("/api/items/:id", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
   const id = Number(req.params.id);
   const item = items.find((row) => row.id === id);
-  if (!item) return res.status(404).json({ error: "not_found" });
+  if (!item) {
+    if (systemItems().some((row) => row.id === id)) return res.status(403).json({ error: "forbidden" });
+    return res.status(404).json({ error: "not_found" });
+  }
+  if (item.owner !== session.user_id) return res.status(403).json({ error: "forbidden" });
   const data = cleanItem(req.body, item);
-  if (data.arabic === "" || data.translation === "") {
+  if (!data || data.arabic === "" || data.translation === "") {
     return res.status(400).json({ error: "invalid_input" });
   }
   Object.assign(item, data, { updated_at: new Date().toISOString() });
   res.json(item);
 });
 
-app.delete("/api/items/:id", (req, res) => {
+app.delete("/api/items/:id", async (req, res) => {
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
   const id = Number(req.params.id);
   const index = items.findIndex((row) => row.id === id);
-  if (index === -1) return res.status(404).json({ error: "not_found" });
+  if (index === -1) {
+    if (systemItems().some((row) => row.id === id)) return res.status(403).json({ error: "forbidden" });
+    return res.status(404).json({ error: "not_found" });
+  }
+  if (items[index].owner !== session.user_id) return res.status(403).json({ error: "forbidden" });
   items.splice(index, 1);
   res.status(204).end();
 });
@@ -365,7 +518,9 @@ app.put("/api/profile", async (req, res) => {
   const avatarUrl = req.body?.avatar_url !== undefined ? String(req.body.avatar_url) : null;
   const coverUrl = req.body?.cover_url !== undefined ? String(req.body.cover_url) : null;
   let username = null;
+  let usernameChanged = false;
   if (req.body?.username !== undefined) {
+    usernameChanged = true;
     username = String(req.body.username).trim().toLowerCase();
     if (username === "") username = null;
     else if (!/^[a-z0-9_]{3,20}$/.test(username)) {
@@ -385,13 +540,13 @@ app.put("/api/profile", async (req, res) => {
   if (avatarUrl && !avatarUrl.startsWith("data:image/")) {
     return res.status(400).json({ error: "invalid_photo" });
   }
-  if (avatarUrl.length > 400000) {
+  if (avatarUrl && avatarUrl.length > 400000) {
     return res.status(400).json({ error: "photo_too_big" });
   }
   if (coverUrl && !coverUrl.startsWith("data:image/")) {
     return res.status(400).json({ error: "invalid_photo" });
   }
-  if (coverUrl.length > 400000) {
+  if (coverUrl && coverUrl.length > 400000) {
     return res.status(400).json({ error: "photo_too_big" });
   }
   if (username) {
@@ -402,9 +557,9 @@ app.put("/api/profile", async (req, res) => {
   }
 
   const user = await env.DB.prepare(
-    `UPDATE users SET fullname = COALESCE(?, fullname), bio = COALESCE(?, bio), cover = COALESCE(?, cover), avatar_color = COALESCE(?, avatar_color), avatar_url = COALESCE(?, avatar_url), cover_url = COALESCE(?, cover_url), username = COALESCE(?, username)
+    `UPDATE users SET fullname = COALESCE(?, fullname), bio = COALESCE(?, bio), cover = COALESCE(?, cover), avatar_color = COALESCE(?, avatar_color), avatar_url = COALESCE(?, avatar_url), cover_url = COALESCE(?, cover_url), username = CASE WHEN ? = 1 THEN ? ELSE username END
      WHERE id = ? RETURNING id, email, fullname, username, bio, cover, cover_url, avatar_color, avatar_url, settings, status, points, created_at`
-  ).bind(fullname, bio, cover, avatarColor, avatarUrl, coverUrl, username, session.user_id).first();
+  ).bind(fullname, bio, cover, avatarColor, avatarUrl, coverUrl, usernameChanged ? 1 : 0, username, session.user_id).first();
   user.settings = mergeSettings(user.settings);
 
   res.json({ user });

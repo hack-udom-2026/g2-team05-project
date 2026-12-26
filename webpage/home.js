@@ -588,124 +588,13 @@ const translations = {
 // วันที่เปลี่ยนเนื้อหาประจำวัน (หมุนเวียนตามจำนวนวัน)
 const dayIndex = Math.floor(Date.now() / 86400000);
 
-const dailyAyah = [
-  {
-    ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-    source: { en: "SURAH AL-FATIHAH 1:1", th: "ซูเราะฮ์อัลฟาติฮะฮ์ 1:1", ar: "سورة الفاتحة ١:١" },
-    translation: { en: "In the name of Allah, the Most Gracious, the Most Merciful.", th: "ด้วยพระนามของอัลลอฮ์ ผู้ทรงเมตตายิ่ง ผู้ทรงเมตตาแล้ว", ar: "بسم الله الرحمن الرحيم." },
-    note: { en: "Almost every surah opens with this phrase — a reminder to begin everything with His name.", th: "ซูเราะฮ์เกือบทั้งหมดเปิดด้วยประโยคนี้ เตือนให้เราเริ่มต้นทุกสิ่งด้วยพระนามของพระองค์", ar: "تبدأ معظم السور بها، تذكيرٌ أن نبدأ كل شيء باسم الله." },
-  },
-  {
-    ar: "وَقُل رَّبِّ زِدْنِي عِلْمًا",
-    source: { en: "SURAH TA-HA 20:114", th: "ซูเราะฮ์ ฏอฮา 20:114", ar: "سورة طه ٢٠:١١٤" },
-    translation: { en: "And say: My Lord, increase me in knowledge.", th: "และจงกล่าวว่า โอ้พระผู้อภิบัติของข้า ขอเพิ่มความรู้แก่ข้า", ar: "وقل ربِّ زدني علمًا." },
-    note: { en: "A short prayer to recite before every study session.", th: "ดุอาสั้น ๆ ที่ควรกล่าวก่อนเรียนทุกครั้ง", ar: "دعاء قصير يُقال قبل كل درس." },
-  },
-];
-
-const dailyHadith = [
-  {
-    ar: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
-    source: { en: "SAHIH AL-BUKHARI NO. 1", th: "เศาะเฮียะฮ์ อัลบุคอรี หมายเลข 1", ar: "صحيح البخاري ١" },
-    translation: { en: "Actions are judged only by intentions.", th: "แท้จริงการงานทั้งหลายย่อมขึ้นอยู่กับเจตนา", ar: "إنما يُقبل العمل بحسب النية." },
-    note: { en: "Every good deed starts with a sincere intention — set your intention before each lesson.", th: "การงานดีทุกอย่างเริ่มจากเจตนาที่บริสุทธิ์ ตั้งเจตนาก่อนเรียนทุกครั้ง", ar: "ابدأ كل درس بنية صادقة." },
-  },
-  {
-    ar: "الطُّهُورُ شَطْرُ الْإِيمَانِ",
-    source: { en: "SAHIH MUSLIM NO. 223", th: "เศาะเฮียะฮ์ มุสลิม หมายเลข 223", ar: "صحيح مسلم ٢٢٣" },
-    translation: { en: "Cleanliness is half of faith.", th: "ความสะอาดเป็นครึ่งหนึ่งของอีมาน", ar: "الطهارة شطر الإيمان." },
-    note: { en: "Islam cares about cleanliness of both body and heart.", th: "ศาสนาอิสลามให้ความสำคัญกับความสะอาดทั้งร่างกายและจิตใจ", ar: "يهتم الإسلام بنظافة الجسد والقلب معًا." },
-  },
-];
-
-const dailyWord = [
-  {
-    ar: "مَرْحَبًا",
-    translit: "marḥaban",
-    meaning: { en: "Hello", th: "สวัสดี", ar: "تحية" },
-    example: { en: "Marhaban bi-kum = welcome, everyone.", th: "มารฮะบัน บิกุม = ยินดีต้อนรับทุกท่าน", ar: "مرحبًا بكم = أهلاً بكم جميعًا." },
-  },
-  {
-    ar: "عِلْم",
-    translit: "ʿilm",
-    meaning: { en: "Knowledge", th: "ความรู้", ar: "معرفة" },
-    example: { en: "Ṭālib al-ʿilm = a seeker of knowledge.", th: "ฏอลิบุลอิลม์ = ผู้แสวงหาความรู้", ar: "طالب العلم = من يطلب العلم." },
-  },
-  {
-    ar: "صَدِيق",
-    translit: "ṣadīq",
-    meaning: { en: "Friend", th: "เพื่อน", ar: "رفيق" },
-    example: { en: "Hādhā ṣadīqī = this is my friend.", th: "ฮาซา ศอดีกี = นี่คือเพื่อนของฉัน", ar: "هذا صدیقي = هذا صديقي." },
-  },
-  {
-    ar: "سَلَام",
-    translit: "salām",
-    meaning: { en: "Peace", th: "สันติภาพ", ar: "سلام" },
-    example: { en: "As-salāmu ʿalaykum = peace be upon you.", th: "อัสสะลามุ อะลัยกุม = ขอความสันติสุขจงมีแก่ท่าน", ar: "السلام عليكم = تحية الإسلام." },
-  },
-];
-
-const recommendedData = [
-  {
-    kind: "beginner",
-    levelKind: "beginner",
-    minutes: 20,
-    goto: "arabic",
-    title: { en: "The 28 Arabic letters", th: "ตัวอักษรอาหรับ 28 ตัว", ar: "حروف العربية الـ٢٨" },
-    desc: { en: "Learn the letters one by one with names and sounds.", th: "เรียนตัวอักษรทีละตัว พร้อมชื่อเรียกและเสียงอ่าน", ar: "تعلّم الحروف حرفًا حرفًا مع أسمائها وأصواتها." },
-  },
-  {
-    kind: "popular",
-    levelKind: "intermediate",
-    minutes: 45,
-    goto: "hadith",
-    title: { en: "An-Nawawi's 40 Hadith", th: "หะดีษ 40 หะดีษ (อันนาวะวี)", ar: "الأربعون النووية" },
-    desc: { en: "Selected hadith with translation and explanation.", th: "หะดีษคัดสรรพร้อมคำแปลและคำอธิบาย", ar: "أحاديث مختارة مع الترجمة والشرح." },
-  },
-  {
-    kind: "new",
-    levelKind: "beginner",
-    minutes: 15,
-    goto: "arabic",
-    title: { en: "Daily-life vocabulary", th: "คำศัพท์กิจวัตรประจำวัน", ar: "مفردات الحياة اليومية" },
-    desc: { en: "The first 20 words you use every day.", th: "20 คำแรกที่ใช้ในชีวิตประจำวัน", ar: "أول ٢٠ كلمة تستخدمها كل يوم." },
-  },
-];
-
-const progressData = {
-  done: 3,
-  total: 12,
-  overall: 42,
-  arabic: 45,
-  hadith: 38,
-  current: {
-    title: { en: "Lesson 3: Harakat (short vowels)", th: "บทที่ 3: ฮาระกะฮ์ (สระสั้น)", ar: "الدرس ٣: الحركات" },
-    goto: "arabic",
-  },
-};
-
-const featureData = {
-  quiz: [
-    { title: { en: "Arabic letters", th: "ตัวอักษรอาหรับ", ar: "الحروف العربية" }, sub: { en: "10 questions", th: "10 ข้อ", ar: "١٠ أسئلة" } },
-    { title: { en: "Vocabulary", th: "คำศัพท์", ar: "المفردات" }, sub: { en: "10 questions", th: "10 ข้อ", ar: "١٠ أسئلة" } },
-    { title: { en: "Grammar", th: "ไวยากรณ์", ar: "القواعد" }, sub: { en: "8 questions", th: "8 ข้อ", ar: "٨ أسئلة" } },
-    { title: { en: "Hadith", th: "หะดีษ", ar: "الحديث" }, sub: { en: "12 questions", th: "12 ข้อ", ar: "١٢ سؤالًا" } },
-  ],
-  vocab: [
-    { ar: "مَرْحَبًا", title: { en: "Hello", th: "สวัสดี", ar: "تحية" }, sub: { en: "Saved 2 days ago", th: "บันทึกเมื่อ 2 วันที่แล้ว", ar: "قبل يومين" } },
-    { ar: "كِتَاب", title: { en: "Book", th: "หนังสือ", ar: "مُصنَّف للقراءة" }, sub: { en: "Saved 3 days ago", th: "บันทึกเมื่อ 3 วันที่แล้ว", ar: "قبل ثلاثة أيام" } },
-    { ar: "عِلْم", title: { en: "Knowledge", th: "ความรู้", ar: "معرفة" }, sub: { en: "Saved last week", th: "บันทึกเมื่อสัปดาห์ที่แล้ว", ar: "الأسبوع الماضي" } },
-  ],
-  bookmarks: [
-    { title: { en: "Lesson 3: Harakat", th: "บทที่ 3: ฮาระกะฮ์", ar: "الدرس ٣: الحركات" }, sub: { en: "Arabic", th: "อาหรับ", ar: "العربية" } },
-    { title: { en: "An-Nawawi's 40 Hadith", th: "หะดีษ 40 หะดีษ (อันนาวะวี)", ar: "الأربعون النووية" }, sub: { en: "Hadith", th: "หะดีษ", ar: "الحديث" } },
-  ],
-  history: [
-    { title: { en: "Arabic letters: ب and ت", th: "อักษรอาหรับ: บา และ ตา", ar: "الحروف: ب و ت" }, sub: { en: "2 days ago", th: "2 วันที่แล้ว", ar: "قبل يومين" } },
-    { title: { en: "Hadith: Actions by intentions", th: "หะดีษ: การงานด้วยเจตนา", ar: "حديث النيات" }, sub: { en: "Yesterday", th: "เมื่อวาน", ar: "أمس" } },
-    { title: { en: "Vocabulary: first 4 words", th: "คำศัพท์ 4 คำแรก", ar: "أول ٤ مفردات" }, sub: { en: "3 days ago", th: "3 วันที่แล้ว", ar: "قبل ثلاثة أيام" } },
-  ],
-};
+// เนื้อหาหน้าหลัก (เนื้อหาประจำวัน / บทเรียนแนะนำ / ความก้าวหน้า / ฟีเจอร์) โหลดจาก API
+let dailyAyah = [];
+let dailyHadith = [];
+let dailyWord = [];
+let recommendedData = [];
+let progressData = { done: 0, total: 0, overall: 0, arabic: 0, hadith: 0, current: { title: { en: "", th: "", ar: "" }, goto: "arabic" } };
+let featureData = { quiz: [], vocab: [], bookmarks: [], history: [] };
 
 // เนื้อหาบทเรียน/แบบฝึก/หมวดฮะดีษ/แบบทดสอบ — โหลดจาก /api/items (คีย์ lessons) ตอนเปิดหน้า
 let lessonsData = {
@@ -890,6 +779,7 @@ function updateDate() {
 
 function renderDaily() {
   const lang = currentLang;
+  if (!dailyAyah.length || !dailyHadith.length || !dailyWord.length) return;
   const ayah = dailyAyah[dayIndex % dailyAyah.length];
   document.getElementById("ayah-ar").textContent = ayah.ar;
   document.getElementById("ayah-translation").textContent = ayah.translation[lang];
@@ -966,13 +856,13 @@ function renderProgress() {
     document.getElementById("bar-" + name).style.width = value + "%";
     document.getElementById("pct-" + name).textContent = value + "%";
   });
-  document.getElementById("current-lesson-title").textContent = progressData.current.title[lang];
+  document.getElementById("current-lesson-title").textContent = progressData.current?.title?.[lang] || "";
 }
 
 function renderDrawer(kind) {
   const drawer = document.getElementById("feature-drawer");
   drawer.innerHTML = "";
-  featureData[kind].forEach((row) => {
+  (featureData[kind] || []).forEach((row) => {
     const line = document.createElement("p");
     line.className = "drawer-row";
     const main = document.createElement("span");
@@ -1105,6 +995,20 @@ searchInput.addEventListener("input", () => renderSearch(searchInput.value));
 const COVER_PRESETS = ["emerald", "gold", "teal", "violet", "rose"];
 let selectedAvatarColor = "gold";
 
+const profileInlineForm = document.getElementById("profile-inline-form");
+const profileInlineFullname = document.getElementById("profile-inline-fullname");
+const profileInlineUsername = document.getElementById("profile-inline-username");
+const profileInlineBio = document.getElementById("profile-inline-bio");
+
+function fillProfileInlineForm() {
+  if (!currentUser) return;
+  const active = document.activeElement;
+  if (active && profileInlineForm.contains(active) && active.matches("input, textarea")) return;
+  profileInlineFullname.value = currentUser.fullname || "";
+  profileInlineUsername.value = currentUser.username || "";
+  profileInlineBio.value = currentUser.bio || "";
+}
+
 function renderProfilePage() {
   if (!currentUser) return;
   const lang = currentLang;
@@ -1129,6 +1033,7 @@ function renderProfilePage() {
     cover.style.backgroundImage = "";
   }
   document.getElementById("points-count").textContent = currentUser.points || 0;
+  fillProfileInlineForm();
 }
 
 async function loadStats() {
@@ -1317,6 +1222,41 @@ document.getElementById("edit-save").addEventListener("click", async () => {
   if (selectedPhoto !== null) fields.avatar_url = selectedPhoto;
   const err = await saveProfile(fields);
   if (!err) document.getElementById("edit-sheet").classList.add("hidden");
+});
+
+// ฟอร์มแก้ไขโปรไฟล์ในหน้าบัญชีผู้ใช้ (ชื่อ / ชื่อผู้ใช้ / แนะนำตัว)
+profileInlineForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!currentUser) return;
+  const t = translations[currentLang];
+  const fullname = profileInlineFullname.value.trim();
+  const username = profileInlineUsername.value.trim().toLowerCase();
+  const bio = profileInlineBio.value.trim();
+
+  if (fullname === "") {
+    setMsg("profile-inline-msg", t.errNameRequired, true);
+    return;
+  }
+  if (username !== "" && !/^[a-z0-9_]{3,20}$/.test(username)) {
+    setMsg("profile-inline-msg", t.errUsernameFormat, true);
+    return;
+  }
+
+  const button = document.getElementById("profile-inline-save");
+  setMsg("profile-inline-msg", "");
+  setLoading(button, true, t.saving);
+  const err = await saveProfile({ fullname, username, bio });
+  setLoading(button, false);
+  if (!err) {
+    fillProfileInlineForm();
+    setMsg("profile-inline-msg", t.savedOk);
+  } else if (err === "username_taken") {
+    setMsg("profile-inline-msg", t.errUsernameTaken, true);
+  } else if (err === "invalid_username") {
+    setMsg("profile-inline-msg", t.errUsernameFormat, true);
+  } else {
+    setMsg("profile-inline-msg", t.errGeneric, true);
+  }
 });
 
 // เลือกภาพปก (ไล่เฉดสำเร็จรูปหลายแบบ)
@@ -2435,7 +2375,7 @@ function renderStudyItems() {
 
 async function loadStudyItems() {
   try {
-    const response = await fetch(STUDY_API);
+    const response = await fetch(STUDY_API, { headers: authHeaders() });
     if (!response.ok) throw new Error();
     const data = await response.json();
     studyItems = Array.isArray(data) ? data : [];
@@ -2472,7 +2412,7 @@ async function deleteStudyItem(id) {
   const t = translations[currentLang];
   if (!confirm(t.confirmDelete + "\n\n" + item.arabic + "\n" + item.translation)) return;
   try {
-    const response = await fetch(STUDY_API + "/" + id, { method: "DELETE" });
+    const response = await fetch(STUDY_API + "/" + id, { method: "DELETE", headers: authHeaders() });
     if (!response.ok) throw new Error();
     if (editingStudyId === id) resetStudyForm();
     await loadStudyItems();
@@ -2502,7 +2442,7 @@ studyForm.addEventListener("submit", async (event) => {
   try {
     const response = await fetch(editing ? STUDY_API + "/" + editingStudyId : STUDY_API, {
       method: editing ? "PUT" : "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...authHeaders() },
       body: JSON.stringify({ type, arabic, translation, note }),
     });
     if (!response.ok) throw new Error();
@@ -2572,22 +2512,33 @@ function renderVocabPreview(categories) {
   });
 }
 
-// ===== โหลดรายการเนื้อหาทั้งหมดจาก /api/content (บทเรียน / แบบฝึก / คำศัพท์) =====
+// ===== โหลดรายการเนื้อหาทั้งหมดจาก /api/items?view=site (บทเรียน / แบบฝึก / คำศัพท์) =====
 async function loadItems() {
   let vocabCategories = [];
   try {
-    const response = await fetch("/api/content");
+    const response = await fetch("/api/items?view=site");
     if (!response.ok) throw new Error();
     const data = await response.json();
     lessonsData = data.lessons || lessonsData;
     vocabCategories = data.vocabCategories || [];
+    const home = data.home || {};
+    dailyAyah = home.dailyAyah || [];
+    dailyHadith = home.dailyHadith || [];
+    dailyWord = home.dailyWord || [];
+    recommendedData = home.recommended || [];
+    if (home.progress) progressData = home.progress;
+    if (home.features) featureData = home.features;
   } catch {
     // โหลดไม่ได้ ปล่อยรายการว่างไว้
   }
   buildSearchIndex();
+  renderDaily();
+  renderRecommended();
+  renderProgress();
   renderContent();
   renderSearch(searchInput.value);
   renderVocabPreview(vocabCategories);
+  if (openFeature) renderDrawer(openFeature);
 }
 
 loadItems();

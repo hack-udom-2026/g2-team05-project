@@ -18,11 +18,13 @@ https://hack-g2-team05-project.hack-udom-2026.workers.dev
 | สมัคร | `POST /api/signup` `{ fullname, email, password }` | 201 ได้ข้อมูลผู้ใช้ + token (เข้าสู่ระบบอัตโนมัติ) |
 | เข้าสู่ระบบ | `POST /api/login` `{ email, password }` | 200 ได้ token |
 | ดูข้อมูลตัวเอง | `GET /api/me` ใส่ header `Authorization: Bearer <token>` | 200 ข้อมูลของตัวเองเท่านั้น |
-| ดูเนื้อหาการเรียนทั้งหมด | `GET /api/content` | 200 เนื้อหาบนหน้าเว็บทั้งหมด (`hadiths`, `hadithCategories`, `vocabCategories`, `words`, `lessons`, `alQuiz`) ไม่ต้องเข้าสู่ระบบ — หน้าเว็บทุกหน้าขอรายการจากเส้นทางนี้ |
-| ดูรายการคำศัพท์และหะดีษของฉัน | `GET /api/items` | 200 รายการทั้งหมด ไม่ต้องเข้าสู่ระบบ |
-| เพิ่มรายการ | `POST /api/items` `{ type, arabic, translation, note }` | 201 รายการที่เพิ่มใหม่ (400 ถ้า `arabic` หรือ `translation` ว่าง) |
-| แก้ไขรายการ | `PUT /api/items/:id` | 200 รายการที่แก้ไขแล้ว (404 ถ้าไม่พบ) |
-| ลบรายการ | `DELETE /api/items/:id` | 204 (404 ถ้าไม่พบ) |
+| ดูเนื้อหาการเรียนทั้งหมด | `GET /api/items?view=site` | 200 เนื้อหาบนหน้าเว็บทั้งหมด (`hadiths`, `hadithCategories`, `vocabCategories`, `words`, `lessons`, `alQuiz`) ไม่ต้องเข้าสู่ระบบ — หน้าเว็บทุกหน้าขอรายการจากเส้นทางนี้ (`GET /api/content` ยังใช้ได้เหมือนเดิม) |
+| ดูรายการของฉัน | `GET /api/items` ใส่ header `Authorization: Bearer <token>` | 200 รายการคำศัพท์/หะดีษของตัวเอง (ไม่ใส่ token ได้ `[]`) |
+| กรอง/ค้นหาเนื้อหา | `GET /api/items?type=hadith&category=2&q=...` | 200 รายการเนื้อหาที่กรองแล้ว (`type`: `vocabulary`, `hadith`, `word`, `quiz`) |
+| ดูรายการเดียว | `GET /api/items/:id` | 200 รายการ · 404 ถ้าไม่พบ |
+| เพิ่มรายการ | `POST /api/items` `{ type, arabic, translation, note?, category?, payload? }` + Header Bearer | 201 รายการที่เพิ่มใหม่ (400 ถ้าข้อมูลไม่ครบ, 401 ถ้ายังไม่เข้าสู่ระบบ) |
+| แก้ไขรายการ | `PUT /api/items/:id` + Header Bearer | 200 รายการที่แก้ไขแล้ว · 404 · 403 ถ้าไม่ใช่เจ้าของ |
+| ลบรายการ | `DELETE /api/items/:id` + Header Bearer | 204 · 404 · 403 ถ้าไม่ใช่เจ้าของ |
 | ดูรายการสมาชิก | `GET /api/members` ใส่ header `Authorization: Bearer <token>` | 200 รายการสมาชิกทั้งหมด (ต้องเข้าสู่ระบบก่อน) |
 | ออกจากระบบ | `POST /api/logout` ใส่ header `Authorization: Bearer <token>` | 204 |
 

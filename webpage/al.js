@@ -207,7 +207,7 @@ document.querySelectorAll("#count-chips .hadith-chip").forEach((chip) => {
 
 async function load() {
   try {
-    const response = await fetch("/api/content");
+    const response = await fetch("/api/items?view=site");
     if (!response.ok) throw new Error();
     const data = await response.json();
     items = data.alQuiz || [];
