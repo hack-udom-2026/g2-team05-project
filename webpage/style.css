@@ -464,6 +464,25 @@ form {
   cursor: wait;
 }
 
+.skip-button {
+  width: 100%;
+  margin-top: 10px;
+  background: transparent;
+  border: none;
+  padding: 10px;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: calc(13px * var(--font-scale));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.skip-button:hover {
+  color: var(--gold);
+}
+
 /* ตัวหมุนคือจันทร์เสี้ยว (หมุนรอบตัวเองระหว่างโหลด) */
 .spinner {
   width: 16px;
@@ -846,7 +865,6 @@ body.home-body {
 
 .tab-panel.active {
   display: block;
-  animation: soft-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 .tab-panel.active.slide-left {

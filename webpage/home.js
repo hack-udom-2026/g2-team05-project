@@ -4,6 +4,8 @@ const translations = {
   en: {
     subtitle: "STUDYING ARABIC AND AL-HADITH",
     logoutButton: "LOG OUT",
+    guestName: "Guest",
+    guestAuth: "SIGN IN / CREATE ACCOUNT",
     dailyTitle: "DAILY INSPIRATION",
     ayahTag: "AYAH OF THE DAY",
     hadithTag: "HADITH OF THE DAY",
@@ -198,6 +200,8 @@ const translations = {
   th: {
     subtitle: "เรียนภาษาอาหรับและหะดีษ",
     logoutButton: "ออกจากระบบ",
+    guestName: "ผู้เยี่ยมชม",
+    guestAuth: "เข้าสู่ระบบ / สมัครสมาชิก",
     dailyTitle: "แรงบันดาลใจประจำวัน",
     ayahTag: "อายะฮ์ประจำวัน",
     hadithTag: "หะดีษประจำวัน",
@@ -392,6 +396,8 @@ const translations = {
   ar: {
     subtitle: "دراسة العربية والحديث",
     logoutButton: "تسجيل الخروج",
+    guestName: "ضيف",
+    guestAuth: "تسجيل الدخول / إنشاء حساب",
     dailyTitle: "إلهام يومي",
     ayahTag: "آية اليوم",
     hadithTag: "حديث اليوم",
@@ -611,6 +617,7 @@ let lessonsData = {
 };
 
 const TOKEN_KEY = "alfaris_token";
+const GUEST_KEY = "alfaris_guest";
 const LANG_KEY = "alfaris_lang";
 
 const card = document.getElementById("home-card");
@@ -618,6 +625,7 @@ const membersList = document.getElementById("members-list");
 const navButtons = document.querySelectorAll(".float-nav button");
 let currentLang = localStorage.getItem(LANG_KEY) || "en";
 let currentUser = null;
+let guestMode = false;
 let openFeature = null;
 let streakCount = 0;
 
@@ -702,6 +710,10 @@ function setNav(name) {
 const tabOrder = ["home", "arabic", "hadith", "search", "profile", "settings"];
 
 function setTab(name, slideDir) {
+  if (guestMode && (name === "profile" || name === "settings")) {
+    window.location.replace("index.html");
+    return;
+  }
   if (slideDir === undefined) {
     const current = document.querySelector(".tab-panel.active");
     const fromPos = current ? tabOrder.indexOf(current.id.replace("panel-", "")) : -1;
@@ -734,7 +746,7 @@ document.addEventListener("click", (event) => {
 });
 
 // ปัดนิ้วซ้าย-ขวาเพื่อสลับแท็บหลัก (หน้าหลัก → เรียนอาหรับ → เรียนฮาดิษ → ข้อมูลผู้ใช้)
-// เลื่อนไปทางขวา = ไปแท็บถัดไปและหน้าจอสไลด์ไปทางซ้าย, เลื่อนไปทางซ้าย = กลับแท็บก่อนหน้าและหน้าจอสไลด์ไปทางขวา
+// เลื่อนไปทางซ้าย = ไปแท็บถัดไปและหน้าจอเลื่อนตามไปทางซ้าย, เลื่อนไปทางขวา = กลับแท็บก่อนหน้าและหน้าจอเลื่อนไปทางขวา
 const swipeTabs = ["home", "arabic", "hadith", "profile"];
 let swipeStartX = 0;
 let swipeStartY = 0;
@@ -789,7 +801,7 @@ function cleanupSwipeDrag() {
 
 function startSwipeDrag(dx) {
   const container = swipePanel.parentElement;
-  swipeDir = dx > 0 ? 1 : -1;
+  swipeDir = dx < 0 ? 1 : -1;
   const nextPos = swipePos + swipeDir;
   swipeNeighbor = nextPos >= 0 && nextPos < swipeTabs.length ? document.getElementById("panel-" + swipeTabs[nextPos]) : null;
   swipeWidth = container.clientWidth;
@@ -815,10 +827,10 @@ function startSwipeDrag(dx) {
 function updateSwipeDrag(dx) {
   if (!swipePanel) return;
   if (swipeNeighbor) {
-    swipePanel.style.transform = "translateX(" + -dx + "px)";
-    swipeNeighbor.style.transform = "translateX(" + (swipeDir * swipeWidth - dx) + "px)";
+    swipePanel.style.transform = "translateX(" + dx + "px)";
+    swipeNeighbor.style.transform = "translateX(" + (swipeDir * swipeWidth + dx) + "px)";
   } else {
-    swipePanel.style.transform = "translateX(" + -dx * 0.25 + "px)";
+    swipePanel.style.transform = "translateX(" + dx * 0.25 + "px)";
   }
 }
 
@@ -827,7 +839,7 @@ function finishSwipeDrag(dx) {
   const neighbor = swipeNeighbor;
   const dir = swipeDir;
   const nextPos = swipePos + dir;
-  const shouldSwitch = !!neighbor && Math.abs(dx) >= 60 && Math.sign(dx) === dir;
+  const shouldSwitch = !!neighbor && Math.abs(dx) >= 60 && Math.sign(dx) === -dir;
   const nextTab = shouldSwitch ? swipeTabs[nextPos] : null;
 
   if (panel) panel.style.transition = "transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1)";
@@ -906,7 +918,7 @@ document.addEventListener("touchend", (event) => {
   if (!target) return;
 }, { passive: true });
 
-// เลื่อนแนวนอนด้วยแทร็กแพด/ล้อเมาส์: เลื่อนขวา = แท็บถัดไป (สไลด์ซ้าย), เลื่อนซ้าย = แท็บก่อนหน้า (สไลด์ขวา)
+// เลื่อนแนวนอนด้วยแทร็กแพด/ล้อเมาส์: เลื่อนไปทางซ้าย = แท็บถัดไป (หน้าจอเลื่อนซ้าย), เลื่อนไปทางขวา = แท็บก่อนหน้า (หน้าจอเลื่อนขวา)
 let wheelAccum = 0;
 let wheelLocked = false;
 let wheelTimer = null;
@@ -2330,6 +2342,7 @@ function setLang(lang) {
   updateStudyFormMode();
   renderStreak(streakCount);
   renderProfilePage();
+  if (guestMode) fillWelcome();
   if (currentUser) loadMembers();
   searchInput.placeholder = translations[lang].searchPlaceholder;
   renderSearch(searchInput.value);
@@ -2344,7 +2357,23 @@ function goToLoginPage() {
 }
 
 function fillWelcome() {
-  if (!currentUser) return;
+  if (!currentUser) {
+    if (!guestMode) return;
+    const name = translations[currentLang].guestName;
+    document.getElementById("welcome-name").textContent = name;
+    [document.getElementById("welcome-avatar"), document.getElementById("topbar-avatar")].forEach((el) => {
+      el.style.backgroundImage = "";
+      el.textContent = name.trim().charAt(0).toUpperCase();
+    });
+    const logoutButton = document.getElementById("logout-button");
+    logoutButton.dataset.i18n = "guestAuth";
+    logoutButton.textContent = translations[currentLang].guestAuth;
+    updateDate();
+    return;
+  }
+  const logoutButton = document.getElementById("logout-button");
+  logoutButton.dataset.i18n = "logoutButton";
+  logoutButton.textContent = translations[currentLang].logoutButton;
   document.getElementById("welcome-name").textContent = currentUser.fullname;
   applyAvatarPhoto(document.getElementById("welcome-avatar"));
   applyAvatarPhoto(document.getElementById("topbar-avatar"));
@@ -2354,6 +2383,11 @@ function fillWelcome() {
 async function loadUser() {
   const token = localStorage.getItem(TOKEN_KEY);
   if (!token) {
+    if (sessionStorage.getItem(GUEST_KEY) === "1") {
+      guestMode = true;
+      fillWelcome();
+      return;
+    }
     goToLoginPage();
     return;
   }
@@ -2361,6 +2395,11 @@ async function loadUser() {
     const response = await fetch("/api/me", { headers: { Authorization: "Bearer " + token } });
     if (!response.ok) {
       localStorage.removeItem(TOKEN_KEY);
+      if (sessionStorage.getItem(GUEST_KEY) === "1") {
+        guestMode = true;
+        fillWelcome();
+        return;
+      }
       goToLoginPage();
       return;
     }
@@ -2567,6 +2606,12 @@ function renderStudyItems() {
 }
 
 async function loadStudyItems() {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) {
+    studyItems = [];
+    renderStudyItems();
+    return;
+  }
   try {
     const response = await fetch(STUDY_API, { headers: authHeaders() });
     if (!response.ok) throw new Error();
@@ -2664,7 +2709,7 @@ loadUser().then(loadMembers);
 
 // เปิดหน้าแรกพร้อมแท็บที่กำหนด เช่น home.html?tab=arabic (ลิงก์กลับจากหน้าคลังคำศัพท์)
 const urlTab = new URLSearchParams(window.location.search).get("tab");
-if (urlTab && document.getElementById("panel-" + urlTab)) setTab(urlTab);
+if (urlTab && document.getElementById("panel-" + urlTab)) setTab(urlTab, null);
 
 const sparklesLayer = document.getElementById("sparkles");
 const sparkleCount = 24;

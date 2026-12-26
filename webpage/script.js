@@ -22,6 +22,7 @@ const translations = {
     signinLink: "Sign in",
     createPrefix: "Don't have an account?",
     createLink: "Create one",
+    skipSignup: "Skip signup",
     errName: "Please enter your full name",
     errEmail: "Please enter a valid email address",
     errPassword: "Password must be at least 8 characters",
@@ -54,6 +55,7 @@ const translations = {
     signinLink: "เข้าสู่ระบบ",
     createPrefix: "ยังไม่มีบัญชี?",
     createLink: "สร้างบัญชี",
+    skipSignup: "ข้ามการสมัคร",
     errName: "กรุณากรอกชื่อ-นามสกุล",
     errEmail: "กรุณากรอกอีเมลให้ถูกต้อง",
     errPassword: "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร",
@@ -86,6 +88,7 @@ const translations = {
     signinLink: "تسجيل الدخول",
     createPrefix: "ليس لديك حساب؟",
     createLink: "أنشئ حسابًا",
+    skipSignup: "تخطي التسجيل",
     errName: "الرجاء إدخال الاسم الكامل",
     errEmail: "الرجاء إدخال بريد إلكتروني صحيح",
     errPassword: "كلمة المرور يجب أن تكون 8 أحرف على الأقل",
@@ -164,6 +167,7 @@ function apiErrorText(code) {
 }
 
 function goHome() {
+  sessionStorage.removeItem("alfaris_guest");
   window.location.replace("home.html");
 }
 
@@ -249,6 +253,11 @@ document.getElementById("signin-link").addEventListener("click", (event) => {
 document.getElementById("create-link").addEventListener("click", (event) => {
   event.preventDefault();
   setMode("signup");
+});
+
+document.getElementById("skip-button").addEventListener("click", () => {
+  sessionStorage.setItem("alfaris_guest", "1");
+  window.location.replace("home.html");
 });
 
 function setError(fieldId, message) {
