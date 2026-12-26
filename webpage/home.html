@@ -563,10 +563,9 @@
                 <button type="button" class="accent-dot rose" data-set-accent="rose" aria-label="rose"></button>
               </div>
               <p class="settings-card-title" data-i18n="fontTitle">FONT SIZE</p>
-              <div class="font-row">
-                <button type="button" class="font-btn" data-set-font="small" data-i18n="fontSmall">Small</button>
-                <button type="button" class="font-btn" data-set-font="normal" data-i18n="fontNormal">Normal</button>
-                <button type="button" class="font-btn" data-set-font="large" data-i18n="fontLarge">Large</button>
+              <div class="font-slider">
+                <input type="range" id="font-size-range" class="font-range" min="11" max="50" step="1" value="16" aria-label="Font size">
+                <p class="font-slider-meta"><span id="font-size-value">16</span> px</p>
               </div>
             </div>
           </div>
@@ -730,6 +729,7 @@
   </nav>
   <div class="home-indicator" aria-hidden="true"></div>
 
+  <script src="font-size.js"></script>
   <script src="home.js"></script>
 </body>
 </html>

@@ -1496,6 +1496,30 @@ function showToast(text) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
 }
 
+// ขนาดตัวอักษร: สไลเดอร์ 11-50 px (ค่าเดิม small/normal/large แปลงให้อัตโนมัติ)
+function normalizeFontSize(value) {
+  if (value === "small") return 15;
+  if (value === "normal") return 16;
+  if (value === "large") return 18;
+  const num = Number(value);
+  if (value !== null && value !== "" && Number.isFinite(num)) {
+    return Math.min(50, Math.max(11, Math.round(num)));
+  }
+  return 16;
+}
+
+function applyFontSize(value) {
+  const size = normalizeFontSize(value);
+  localStorage.setItem("alfaris_font_size", String(size));
+  document.documentElement.dataset.font = String(size);
+  document.documentElement.style.setProperty("--font-scale", String(size / 16));
+  const range = document.getElementById("font-size-range");
+  if (range) range.value = String(size);
+  const label = document.getElementById("font-size-value");
+  if (label) label.textContent = String(size);
+  return size;
+}
+
 // นำค่าหน้าตาจากบัญชีมาใช้จริง (ธีม / สีหลัก / ขนาดอักษร)
 function applyAccountAppearance() {
   const settings = (currentUser && currentUser.settings) || {};
@@ -1506,7 +1530,7 @@ function applyAccountAppearance() {
   }
   applyTheme();
   document.documentElement.dataset.accent = settings.accent || "gold";
-  document.documentElement.dataset.font = settings.font || "normal";
+  applyFontSize(settings.font);
 }
 
 // ย่อย-ขยายหัวข้อช่วยเหลือ
@@ -1638,9 +1662,10 @@ function initSettingsPage() {
   document.querySelectorAll("[data-set-accent]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.setAccent === (settings.accent || "gold"));
   });
-  document.querySelectorAll("[data-set-font]").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.setFont === (settings.font || "normal"));
-  });
+  const fontRange = document.getElementById("font-size-range");
+  if (fontRange) fontRange.value = String(normalizeFontSize(settings.font));
+  const fontValue = document.getElementById("font-size-value");
+  if (fontValue) fontValue.textContent = String(normalizeFontSize(settings.font));
   document.querySelectorAll("[data-set-lang]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.setLang === currentLang);
   });
@@ -1879,13 +1904,16 @@ document.querySelectorAll("[data-set-accent]").forEach((button) => {
   });
 });
 
-document.querySelectorAll("[data-set-font]").forEach((button) => {
-  button.addEventListener("click", async () => {
-    document.documentElement.dataset.font = button.dataset.setFont;
-    document.querySelectorAll("[data-set-font]").forEach((b) => b.classList.toggle("active", b === button));
-    await saveSetting("font", button.dataset.setFont);
+const fontSizeRange = document.getElementById("font-size-range");
+if (fontSizeRange) {
+  fontSizeRange.addEventListener("input", () => {
+    applyFontSize(fontSizeRange.value);
   });
-});
+  fontSizeRange.addEventListener("change", async () => {
+    const size = applyFontSize(fontSizeRange.value);
+    await saveSetting("font", size);
+  });
+}
 
 // ภาษา: เปลี่ยนข้อความทั้งเว็บ + บันทึกลงบัญชี
 document.querySelectorAll("[data-set-lang]").forEach((button) => {

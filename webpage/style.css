@@ -158,7 +158,7 @@ body::before {
   background: transparent;
   color: var(--text-label);
   font-family: inherit;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   padding: 4px 10px;
   border-radius: 999px;
   cursor: pointer;
@@ -272,7 +272,7 @@ body::before {
 .site-name {
   margin: 0;
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 34px;
+  font-size: calc(34px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 0.35em;
   padding-inline-start: 0.35em;
@@ -281,7 +281,7 @@ body::before {
 
 .site-subtitle {
   margin: 6px 0 0;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   letter-spacing: 0.32em;
   padding-inline-start: 0.32em;
   color: var(--gold);
@@ -290,14 +290,14 @@ body::before {
 .form-title {
   margin: 26px 0 0;
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 27px;
+  font-size: calc(27px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
 
 .form-subtitle {
   margin: 6px 0 24px;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -317,7 +317,7 @@ body::before {
   background: transparent;
   color: var(--text-label);
   font-family: inherit;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.6px;
   padding: 10px 6px;
@@ -345,7 +345,7 @@ form {
 
 .field > label {
   display: block;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 500;
   letter-spacing: 1.6px;
   color: var(--text-label);
@@ -363,7 +363,7 @@ form {
   border-radius: 10px;
   color: var(--text-strong);
   font-family: inherit;
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
   padding: 12px 14px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -402,7 +402,7 @@ form {
 
 .error {
   display: none;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--error-text);
   margin-top: 6px;
 }
@@ -416,7 +416,7 @@ form {
   align-items: flex-start;
   gap: 10px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-soft);
 }
 
@@ -440,7 +440,7 @@ form {
   border-radius: 10px;
   padding: 14px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 2.4px;
   cursor: pointer;
@@ -487,7 +487,7 @@ form {
 .form-message {
   display: none;
   margin: 14px 0 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: var(--gold);
 }
 
@@ -502,7 +502,7 @@ form {
 .welcome-text {
   margin: 0 0 16px;
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 22px;
+  font-size: calc(22px * var(--font-scale));
   color: var(--text-strong);
 }
 
@@ -518,7 +518,7 @@ form {
   border-radius: 10px;
   padding: 12px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 2.4px;
   cursor: pointer;
@@ -532,7 +532,7 @@ form {
 
 .members-title {
   margin: 20px 0 8px;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 500;
   letter-spacing: 1.6px;
   color: var(--text-label);
@@ -554,7 +554,7 @@ form {
   gap: 10px;
   padding: 8px 2px;
   border-bottom: 1px solid var(--card-border);
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
 }
 
 .members-list li:last-child {
@@ -567,12 +567,12 @@ form {
 
 .member-email {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
 }
 
 .signin-text {
   margin: 22px 0 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -685,11 +685,11 @@ form {
   }
 
   .site-name {
-    font-size: 29px;
+    font-size: calc(29px * var(--font-scale));
   }
 
   .form-title {
-    font-size: 24px;
+    font-size: calc(24px * var(--font-scale));
   }
 }
 
@@ -734,7 +734,7 @@ body.home-body {
   border: 1px solid var(--gold);
   color: var(--gold);
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 16px;
+  font-size: calc(16px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -791,14 +791,14 @@ body.home-body {
 }
 
 .home-header.compact .site-name {
-  font-size: 20px;
+  font-size: calc(20px * var(--font-scale));
   letter-spacing: 0.22em;
   padding-inline-start: 0.22em;
 }
 
 .home-header.compact .site-subtitle {
   margin-top: 2px;
-  font-size: 8.5px;
+  font-size: calc(8.5px * var(--font-scale));
   letter-spacing: 0.24em;
   padding-inline-start: 0.24em;
 }
@@ -819,7 +819,7 @@ body.home-body {
 }
 
 .home-header .site-name {
-  font-size: 40px;
+  font-size: calc(40px * var(--font-scale));
 }
 
 .tab-panels {
@@ -839,7 +839,7 @@ body.home-body {
 
 .section-title {
   margin: 26px 2px 10px;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.8px;
   color: var(--text-label);
@@ -918,7 +918,7 @@ button.content-card {
 
 .card-tag {
   display: inline-block;
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.6px;
   color: var(--gold);
@@ -932,7 +932,7 @@ button.content-card {
   display: block;
   margin: 0 0 6px;
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 19px;
+  font-size: calc(19px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
@@ -940,7 +940,7 @@ button.content-card {
 .card-text {
   display: block;
   margin: 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.6;
   color: var(--text-muted);
 }
@@ -948,7 +948,7 @@ button.content-card {
 .card-cta {
   display: inline-block;
   margin-top: 12px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.6px;
   color: var(--gold);
@@ -984,7 +984,7 @@ button.content-card {
 .sub-list li {
   position: relative;
   padding-inline-start: 16px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--text-soft);
 }
 
@@ -1026,7 +1026,7 @@ button.content-card {
 .vocab-ar {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 26px;
+  font-size: calc(26px * var(--font-scale));
   line-height: 1.5;
   color: var(--gold);
   direction: rtl;
@@ -1034,14 +1034,14 @@ button.content-card {
 
 .vocab-translit {
   margin: 4px 0 0;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   font-style: italic;
   color: var(--text-muted);
 }
 
 .vocab-meaning {
   margin: 8px 0 0;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   color: var(--text-strong);
 }
 
@@ -1063,14 +1063,14 @@ button.content-card {
 
 .lesson-list h4 {
   margin: 0 0 5px;
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
 
 .lesson-list p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   line-height: 1.55;
   color: var(--text-muted);
 }
@@ -1110,7 +1110,7 @@ a.row-link.has-cta {
   align-items: center;
   background: var(--gold);
   color: var(--gold-ink);
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 600;
   padding: 12px 20px;
 }
@@ -1131,7 +1131,7 @@ a.row-link:hover .row-cta {
 .hadith-ar {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 19px;
+  font-size: calc(19px * var(--font-scale));
   line-height: 2.1;
   color: var(--text-strong);
   direction: rtl;
@@ -1140,7 +1140,7 @@ a.row-link:hover .row-cta {
 
 .hadith-source {
   margin: 10px 0 0;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--gold);
@@ -1148,7 +1148,7 @@ a.row-link:hover .row-cta {
 
 .hadith-translation {
   margin: 10px 0 0;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   line-height: 1.65;
   color: var(--text-strong);
 }
@@ -1157,7 +1157,7 @@ a.row-link:hover .row-cta {
   margin: 10px 0 0;
   padding-top: 10px;
   border-top: 1px solid var(--card-border);
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   line-height: 1.6;
   color: var(--text-muted);
 }
@@ -1206,7 +1206,7 @@ a.row-link:hover .row-cta {
   align-items: center;
   gap: 6px;
   color: #7d7d82;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   font-weight: 700;
 }
 
@@ -1246,7 +1246,7 @@ a.row-link:hover .row-cta {
   border: 1px solid #d2ae72;
   color: #e2c186;
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 26px;
+  font-size: calc(26px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -1256,21 +1256,21 @@ a.row-link:hover .row-cta {
 .welcome-salam {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale));
   color: #8a6f3c;
 }
 
 .welcome-name {
   margin: 2px 0 0;
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 22px;
+  font-size: calc(22px * var(--font-scale));
   font-weight: 700;
   color: #14241f;
 }
 
 .welcome-date {
   margin: 3px 0 0;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: #5c6f63;
 }
 
@@ -1306,7 +1306,7 @@ a.row-link:hover .row-cta {
 .daily-ar {
   margin: 4px 0 0;
   font-family: "Amiri", serif;
-  font-size: 20px;
+  font-size: calc(20px * var(--font-scale));
   line-height: 2;
   color: var(--text-strong);
   direction: rtl;
@@ -1315,21 +1315,21 @@ a.row-link:hover .row-cta {
 
 .daily-translit {
   margin: 6px 0 0;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   font-style: italic;
   color: var(--text-muted);
 }
 
 .daily-translation {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.65;
   color: var(--text-soft);
 }
 
 .daily-source {
   margin: 8px 0 0;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--gold);
@@ -1340,14 +1340,14 @@ a.row-link:hover .row-cta {
   align-items: center;
   gap: 5px;
   margin-top: 12px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.6px;
   color: var(--gold);
 }
 
 .daily-arrow {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   transition: transform 0.3s;
 }
 
@@ -1360,7 +1360,7 @@ a.row-link:hover .row-cta {
   margin: 12px 0 0;
   padding-top: 12px;
   border-top: 1px dashed var(--card-border);
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   line-height: 1.65;
   color: var(--text-muted);
 }
@@ -1391,7 +1391,7 @@ a.row-link:hover .row-cta {
 .rec-title {
   display: block;
   margin: 0;
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
@@ -1399,7 +1399,7 @@ a.row-link:hover .row-cta {
 .rec-desc {
   display: block;
   margin: 3px 0 0;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -1414,7 +1414,7 @@ a.row-link:hover .row-cta {
 
 .row-badge {
   display: inline-block;
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.2px;
   padding: 3px 8px;
@@ -1435,7 +1435,7 @@ a.row-link:hover .row-cta {
 }
 
 .row-time {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--text-label);
 }
 
@@ -1450,7 +1450,7 @@ a.row-link:hover .row-cta {
   border-radius: 999px;
   padding: 9px 16px;
   font-family: inherit;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.2px;
   cursor: pointer;
@@ -1475,7 +1475,7 @@ a.row-link:hover .row-cta {
 
 .progress-big {
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 38px;
+  font-size: calc(38px * var(--font-scale));
   font-weight: 700;
   color: var(--gold);
   line-height: 1;
@@ -1483,7 +1483,7 @@ a.row-link:hover .row-cta {
 
 .progress-note {
   margin: 0;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -1513,7 +1513,7 @@ a.row-link:hover .row-cta {
 .progress-label {
   width: 74px;
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.2px;
   color: var(--text-label);
@@ -1527,7 +1527,7 @@ a.row-link:hover .row-cta {
   width: 36px;
   flex-shrink: 0;
   text-align: end;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   color: var(--gold);
 }
 
@@ -1543,7 +1543,7 @@ a.row-link:hover .row-cta {
 
 .current-label {
   display: block;
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--gold);
@@ -1551,7 +1551,7 @@ a.row-link:hover .row-cta {
 
 .current-lesson-title {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-strong);
 }
 
@@ -1563,7 +1563,7 @@ a.row-link:hover .row-cta {
   border-radius: 999px;
   padding: 7px 16px;
   font-family: inherit;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   cursor: pointer;
@@ -1593,7 +1593,7 @@ a.row-link:hover .row-cta {
   gap: 6px;
   color: var(--text-label);
   font-family: inherit;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1px;
   cursor: pointer;
@@ -1618,7 +1618,7 @@ a.row-link:hover .row-cta {
 
 .feature-count {
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 16px;
+  font-size: calc(16px * var(--font-scale));
   font-weight: 700;
   color: var(--gold-bright);
 }
@@ -1641,7 +1641,7 @@ a.row-link:hover .row-cta {
   gap: 10px;
   padding: 10px 2px;
   border-bottom: 1px solid var(--card-border);
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   margin: 0;
 }
 
@@ -1655,14 +1655,14 @@ a.row-link:hover .row-cta {
 
 .drawer-ar {
   font-family: "Amiri", serif;
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale));
   color: var(--gold);
   margin-inline-end: 8px;
 }
 
 .drawer-sub {
   color: var(--text-label);
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   flex-shrink: 0;
 }
 
@@ -1707,7 +1707,7 @@ a.row-link:hover .row-cta {
 .poster-ar-title {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 34px;
+  font-size: calc(34px * var(--font-scale));
   font-size: 8.6cqw;
   line-height: 1.3;
   color: #f3e9d2;
@@ -1717,7 +1717,7 @@ a.row-link:hover .row-cta {
   margin: 3px 0 0;
   margin: 0.8cqw 0 0;
   font-family: "Inter", sans-serif;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-size: 2.5cqw;
   font-weight: 600;
   letter-spacing: 0.42em;
@@ -1754,7 +1754,7 @@ a.row-link:hover .row-cta {
 .poster-letter {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 27px;
+  font-size: calc(27px * var(--font-scale));
   font-size: 6.8cqw;
   line-height: 1.2;
   color: #12392a;
@@ -1763,7 +1763,7 @@ a.row-link:hover .row-cta {
 .poster-name {
   margin: 0;
   font-family: "Noto Sans Thai", "Amiri", sans-serif;
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale));
   font-size: 2.2cqw;
   line-height: 1.2;
   color: #97794d;
@@ -1774,7 +1774,7 @@ a.row-link:hover .row-cta {
   margin: 1.6cqw 0 0.4cqw;
   text-align: center;
   font-family: "Cormorant Garamond", serif;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-size: 2.6cqw;
   font-weight: 600;
   letter-spacing: 0.5em;
@@ -1822,7 +1822,7 @@ a.row-link:hover .row-cta {
 .dposter-ar-title {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 20px;
+  font-size: calc(20px * var(--font-scale));
   font-size: 4.9cqw;
   line-height: 1.35;
   color: #f3e9d2;
@@ -1832,7 +1832,7 @@ a.row-link:hover .row-cta {
   margin: 3px 0 0;
   margin: 0.7cqw 0 0;
   font-family: "Inter", sans-serif;
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale));
   font-size: 2.2cqw;
   font-weight: 600;
   letter-spacing: 0.35em;
@@ -1844,7 +1844,7 @@ a.row-link:hover .row-cta {
   margin: 2px 0 0;
   margin: 0.5cqw 0 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-size: 2.3cqw;
   color: rgba(243, 233, 210, 0.85);
 }
@@ -1868,7 +1868,7 @@ a.row-link:hover .row-cta {
 
 .dposter-sec-title span:first-child {
   font-family: "Amiri", serif;
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   font-size: 3.3cqw;
   line-height: 1.3;
   color: #12392a;
@@ -1876,7 +1876,7 @@ a.row-link:hover .row-cta {
 
 .dposter-sec-title span:last-child {
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-size: 2.2cqw;
   font-weight: 600;
   color: #97794d;
@@ -1904,7 +1904,7 @@ a.row-link:hover .row-cta {
 .dposter-sym {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 21px;
+  font-size: calc(21px * var(--font-scale));
   font-size: 5cqw;
   line-height: 1.25;
   color: #12392a;
@@ -1913,7 +1913,7 @@ a.row-link:hover .row-cta {
 .dposter-name-ar {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   font-size: 2.7cqw;
   line-height: 1.3;
   color: #12392a;
@@ -1922,7 +1922,7 @@ a.row-link:hover .row-cta {
 .dposter-name-th {
   margin: 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale));
   font-size: 2.1cqw;
   line-height: 1.25;
   color: #97794d;
@@ -1931,7 +1931,7 @@ a.row-link:hover .row-cta {
 .dposter-note {
   margin: 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale));
   font-size: 2cqw;
   line-height: 1.35;
   color: #6f6252;
@@ -1956,7 +1956,7 @@ a.row-link:hover .row-cta {
   flex-shrink: 0;
   width: 8.5cqw;
   text-align: center;
-  font-size: 19px;
+  font-size: calc(19px * var(--font-scale));
   font-size: 4.4cqw;
 }
 
@@ -1999,7 +1999,7 @@ a.row-link:hover .row-cta {
 
 .dposter-chip span:first-child {
   font-family: "Amiri", serif;
-  font-size: 16px;
+  font-size: calc(16px * var(--font-scale));
   font-size: 3.7cqw;
   line-height: 1.25;
   color: #12392a;
@@ -2007,7 +2007,7 @@ a.row-link:hover .row-cta {
 
 .dposter-chip-label {
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale));
   font-size: 1.9cqw;
   color: #97794d;
 }
@@ -2016,7 +2016,7 @@ a.row-link:hover .row-cta {
   margin: 1.2cqw 0 0.2cqw;
   text-align: center;
   font-family: "Cormorant Garamond", serif;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-size: 2.4cqw;
   font-weight: 600;
   letter-spacing: 0.5em;
@@ -2039,7 +2039,7 @@ a.row-link:hover .row-cta {
 
 .cat-count {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 600;
   color: var(--gold);
   border: 1px solid rgba(210, 174, 114, 0.45);
@@ -2144,7 +2144,7 @@ a.cat-row:active {
   background: transparent;
   color: var(--text-strong);
   font-family: inherit;
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
   padding: 11px 0;
 }
 
@@ -2176,7 +2176,7 @@ a.cat-row:active {
 }
 
 .result-tag {
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--gold);
@@ -2186,25 +2186,25 @@ a.cat-row:active {
 }
 
 .result-main {
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-strong);
   text-align: start;
 }
 
 .result-ar {
   font-family: "Amiri", serif;
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale));
   color: var(--gold);
 }
 
 .result-sub {
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
   text-align: start;
 }
 
 .result-view {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--gold);
@@ -2214,7 +2214,7 @@ a.cat-row:active {
   margin: 0;
   padding: 26px 16px;
   text-align: center;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -2233,7 +2233,7 @@ a.cat-row:active {
   border: 1px solid var(--gold);
   color: var(--gold);
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 30px;
+  font-size: calc(30px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -2243,20 +2243,20 @@ a.cat-row:active {
 .profile-name {
   margin: 0;
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 24px;
+  font-size: calc(24px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
 
 .profile-email {
   margin: 6px 0 0;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   color: var(--text-muted);
 }
 
 .profile-since {
   margin: 4px 0 0;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-label);
 }
 
@@ -2325,11 +2325,11 @@ a.cat-row:active {
   }
 
   .home-header.compact .site-name {
-    font-size: 17px;
+    font-size: calc(17px * var(--font-scale));
   }
 
   .home-header .site-name {
-    font-size: 30px;
+    font-size: calc(30px * var(--font-scale));
   }
 }
 
@@ -2438,7 +2438,7 @@ a.cat-row:active {
 
 .points-p {
   font-weight: 800;
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
   color: #0a7cff;
 }
 
@@ -2452,7 +2452,7 @@ a.cat-row:active {
   border-radius: 999px;
   background: #0a7cff;
   color: #fff;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -2491,7 +2491,7 @@ a.cat-row:active {
 
 .profile-username {
   margin: 0;
-  font-size: 22px;
+  font-size: calc(22px * var(--font-scale));
   font-weight: 800;
   color: #141419;
   overflow-wrap: break-word;
@@ -2500,7 +2500,7 @@ a.cat-row:active {
 .level-badge {
   display: inline-block;
   margin-top: 6px;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 1px;
   color: #0a7cff;
@@ -2511,7 +2511,7 @@ a.cat-row:active {
 
 .profile-handle {
   margin: 5px 0 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: #8a8a92;
   overflow-wrap: break-word;
 }
@@ -2527,7 +2527,7 @@ a.cat-row:active {
   border-radius: 50%;
   border: 4px solid #fdfdfc;
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 40px;
+  font-size: calc(40px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -2588,7 +2588,7 @@ a.cat-row:active {
 
 .profile-bio {
   margin: 16px 0 0;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   line-height: 1.7;
   color: #3c3c44;
   white-space: pre-line;
@@ -2635,7 +2635,7 @@ a.cat-row:active {
 
 .sheet-title {
   margin: 0 0 16px;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 1.8px;
   color: var(--gold);
@@ -2644,7 +2644,7 @@ a.cat-row:active {
 .sheet-label {
   display: block;
   margin: 0 0 6px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--text-label);
@@ -2658,7 +2658,7 @@ a.cat-row:active {
   border-radius: 10px;
   color: var(--text-strong);
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--font-scale));
   padding: 11px 13px;
   margin-bottom: 14px;
 }
@@ -2697,7 +2697,7 @@ a.cat-row:active {
   border: 1px solid var(--gold);
   color: var(--gold);
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 28px;
+  font-size: calc(28px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -2720,7 +2720,7 @@ a.cat-row:active {
   border-radius: 999px;
   padding: 8px 16px;
   font-family: inherit;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.2px;
   cursor: pointer;
@@ -2829,7 +2829,7 @@ a.cat-row:active {
   border-radius: 999px;
   padding: 10px 24px;
   font-family: inherit;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 1.4px;
   cursor: pointer;
@@ -2876,7 +2876,7 @@ a.cat-row:active {
   gap: 10px;
   padding: 10px 12px;
   border-bottom: 1px solid var(--card-border);
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-strong);
 }
 
@@ -2905,7 +2905,7 @@ a.cat-row:active {
   margin: 0;
   padding: 18px 14px;
   text-align: center;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -2925,7 +2925,7 @@ a.cat-row:active {
   background: transparent;
   color: var(--text-label);
   font-family: inherit;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1px;
   padding: 6px 13px;
@@ -2971,7 +2971,7 @@ a.cat-row:active {
   .profile-avatar-big {
     width: 76px;
     height: 76px;
-    font-size: 35px;
+    font-size: calc(35px * var(--font-scale));
   }
 }
 
@@ -2994,13 +2994,13 @@ a.cat-row:active {
   --gold-deep: #c24d6c;
 }
 
-/* ขนาดตัวอักษรตามที่ผู้ใช้เลือก */
-:root[data-font="small"] body {
-  zoom: 0.95;
+/* ขนาดตัวอักษรตามที่ผู้ใช้เลือก (สไลเดอร์ 11-50 px) — ขยายเฉพาะตัวอักษร ไม่ซูมทั้งหน้า */
+:root {
+  --font-scale: 1;
 }
 
-:root[data-font="large"] body {
-  zoom: 1.12;
+body {
+  font-size: calc(16px * var(--font-scale, 1));
 }
 
 /* ===== เมนูผู้ใช้ (User Menu) ===== */
@@ -3014,7 +3014,7 @@ a.cat-row:active {
   border: none;
   color: var(--text-strong);
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   padding: 11px 14px;
   border-radius: 10px;
   cursor: pointer;
@@ -3066,7 +3066,7 @@ a.cat-row:active {
   border: 1px solid var(--gold);
   color: var(--gold);
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 21px;
+  font-size: calc(21px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -3082,7 +3082,7 @@ a.cat-row:active {
 
 .user-menu-name {
   margin: 0;
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
   overflow-wrap: break-word;
@@ -3090,20 +3090,20 @@ a.cat-row:active {
 
 .user-menu-handle {
   margin: 2px 0 0;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--gold);
 }
 
 .user-menu-email {
   margin: 2px 0 0;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   color: var(--text-muted);
   overflow-wrap: break-word;
 }
 
 .user-menu-status {
   margin: 5px 0 0;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--text-label);
   display: flex;
   align-items: center;
@@ -3193,7 +3193,7 @@ a.cat-row:active {
 .settings-title {
   margin: 0;
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 26px;
+  font-size: calc(26px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
@@ -3212,7 +3212,7 @@ a.cat-row:active {
   border: 1px solid var(--gold);
   color: var(--gold);
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 27px;
+  font-size: calc(27px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -3224,7 +3224,7 @@ a.cat-row:active {
 
 .settings-user-name {
   margin: 0;
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale));
   font-weight: 700;
   color: var(--text-strong);
   overflow-wrap: break-word;
@@ -3232,13 +3232,13 @@ a.cat-row:active {
 
 .settings-user-handle {
   margin: 2px 0 0;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--gold);
 }
 
 .settings-user-email {
   margin: 2px 0 0;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
   overflow-wrap: break-word;
 }
@@ -3257,7 +3257,7 @@ a.cat-row:active {
   background: var(--card-bg);
   color: var(--text-label);
   font-family: inherit;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.2px;
   padding: 8px 15px;
@@ -3292,7 +3292,7 @@ a.cat-row:active {
 .settings-label {
   display: block;
   margin: 14px 0 6px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--text-label);
@@ -3309,7 +3309,7 @@ a.cat-row:active {
   border-radius: 10px;
   color: var(--text-strong);
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--font-scale));
   padding: 11px 13px;
   transition: border-color 0.2s;
 }
@@ -3334,7 +3334,7 @@ textarea.settings-input {
   top: 50%;
   transform: translateY(-50%);
   color: var(--gold);
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--font-scale));
   font-weight: 600;
 }
 
@@ -3348,7 +3348,7 @@ textarea.settings-input {
   border: 1px dashed var(--card-border);
   border-radius: 10px;
   padding: 11px 13px;
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-soft);
   overflow-wrap: break-word;
 }
@@ -3361,7 +3361,7 @@ textarea.settings-input {
   border-radius: 999px;
   padding: 12px 26px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.6px;
   cursor: pointer;
@@ -3404,7 +3404,7 @@ textarea.settings-input {
 .settings-msg {
   margin: 10px 0 0;
   min-height: 18px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--gold);
 }
 
@@ -3414,7 +3414,7 @@ textarea.settings-input {
 
 .settings-card-title {
   margin: 0 0 6px;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 1.6px;
   color: var(--gold);
@@ -3431,7 +3431,7 @@ textarea.settings-input {
   gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid var(--card-border);
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   color: var(--text-strong);
 }
 
@@ -3442,7 +3442,7 @@ textarea.settings-input {
 
 .settings-value {
   color: var(--gold);
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   text-align: end;
 }
@@ -3496,7 +3496,7 @@ textarea.settings-input {
 
 .strength-label {
   margin: 6px 0 0;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   color: var(--text-label);
 }
 
@@ -3525,19 +3525,19 @@ textarea.settings-input {
 }
 
 .device-name {
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
 
 .device-time {
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   color: var(--text-muted);
 }
 
 .device-badge {
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--gold);
@@ -3549,13 +3549,13 @@ textarea.settings-input {
 .device-empty {
   margin: 0;
   padding: 12px 0 6px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--text-muted);
 }
 
 .soon-badge {
   flex-shrink: 0;
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 1.2px;
   color: var(--text-label);
@@ -3639,7 +3639,7 @@ textarea.settings-input {
   border-radius: 12px;
   padding: 12px 8px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-soft);
   cursor: pointer;
   display: grid;
@@ -3714,38 +3714,26 @@ textarea.settings-input {
   transform: scale(1.14);
 }
 
-.font-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+.font-slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.font-btn {
-  border: 1px solid var(--card-border);
-  background: var(--card-bg-deep);
-  border-radius: 10px;
-  padding: 10px 6px;
-  font-family: inherit;
-  color: var(--text-soft);
+.font-range {
+  flex: 1;
+  width: 100%;
+  accent-color: var(--gold);
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
+  height: 24px;
 }
 
-.font-btn:nth-child(1) {
-  font-size: 11px;
-}
-
-.font-btn:nth-child(2) {
-  font-size: 13px;
-}
-
-.font-btn:nth-child(3) {
-  font-size: 15px;
-}
-
-.font-btn:hover,
-.font-btn.active {
-  border-color: var(--gold);
+.font-slider-meta {
+  margin: 0;
+  min-width: 56px;
+  text-align: end;
+  font-size: calc(13px * var(--font-scale));
+  font-weight: 600;
   color: var(--gold);
 }
 
@@ -3775,7 +3763,7 @@ textarea.settings-input {
 }
 
 .lang-native {
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
@@ -3785,7 +3773,7 @@ textarea.settings-input {
 }
 
 .lang-sub {
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -3801,7 +3789,7 @@ textarea.settings-input {
   border-bottom: 1px solid var(--card-border);
   color: var(--text-strong);
   font-family: inherit;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.2px;
   padding: 13px 0;
@@ -3833,7 +3821,7 @@ textarea.settings-input {
   margin: 0;
   padding: 0 0 14px;
   border-bottom: 1px solid var(--card-border);
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.7;
   color: var(--text-muted);
   white-space: pre-line;
@@ -3854,7 +3842,7 @@ textarea.settings-input {
   gap: 10px;
   padding: 12px 0;
   border-bottom: 1px solid var(--card-border);
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
   text-decoration: none;
@@ -3876,7 +3864,7 @@ textarea.settings-input {
   margin: 12px 0 0;
   padding-top: 12px;
   border-top: 1px solid var(--card-border);
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -3892,7 +3880,7 @@ textarea.settings-input {
 
 .danger-desc {
   margin: 4px 0 0;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   line-height: 1.6;
   color: var(--error-text);
 }
@@ -3909,7 +3897,7 @@ textarea.settings-input {
   border-radius: 999px;
   color: var(--gold);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 600;
   padding: 9px 20px;
   z-index: 80;
@@ -3948,7 +3936,7 @@ textarea.settings-input {
   .settings-user-avatar {
     width: 50px;
     height: 50px;
-    font-size: 23px;
+    font-size: calc(23px * var(--font-scale));
   }
 }
 
@@ -3976,13 +3964,13 @@ textarea.settings-input {
   margin: 0;
   flex: 1;
   font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: 24px;
+  font-size: calc(24px * var(--font-scale));
   font-weight: 600;
   color: var(--gold-bright);
 }
 
 .hadith-count {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 600;
   color: var(--gold);
   border: 1px solid rgba(210, 174, 114, 0.45);
@@ -4000,7 +3988,7 @@ textarea.settings-input {
   justify-content: space-between;
   align-items: center;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--text-soft);
   margin-bottom: 10px;
 }
@@ -4040,7 +4028,7 @@ textarea.settings-input {
   background: transparent;
   color: var(--text-label);
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   border-radius: 999px;
   padding: 7px 14px;
   cursor: pointer;
@@ -4070,7 +4058,7 @@ textarea.settings-input {
   background: rgba(210, 174, 114, 0.12);
   color: var(--gold-bright);
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 600;
   border-radius: 999px;
   padding: 8px 16px;
@@ -4118,7 +4106,7 @@ textarea.settings-input {
   border: 1px solid var(--gold-deep);
   color: var(--gold-bright);
   font-family: "Cormorant Garamond", serif;
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -4130,13 +4118,13 @@ textarea.settings-input {
   margin: 0;
   flex: 1;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
 
 .hcard-grade {
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   color: var(--gold);
   border: 1px solid rgba(210, 174, 114, 0.45);
   border-radius: 999px;
@@ -4147,7 +4135,7 @@ textarea.settings-input {
 .hcard-ar {
   margin: 6px 0 12px;
   font-family: "Amiri", serif;
-  font-size: 25px;
+  font-size: calc(25px * var(--font-scale));
   font-weight: 400;
   line-height: 2.15;
   color: var(--text-strong);
@@ -4168,7 +4156,7 @@ textarea.settings-input {
   background: transparent;
   color: var(--text-label);
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   border-radius: 999px;
   padding: 6px 13px;
   cursor: pointer;
@@ -4194,7 +4182,7 @@ textarea.settings-input {
 .hcard-th {
   margin: 0 0 10px;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--font-scale));
   line-height: 1.95;
   color: var(--text-soft);
   border-top: 1px solid var(--card-border);
@@ -4208,14 +4196,14 @@ textarea.settings-input {
 .hcard-source {
   margin: 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   color: var(--text-muted);
 }
 
 .hcard-pending {
   margin: 10px 0 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--text-muted);
   font-style: italic;
 }
@@ -4224,7 +4212,7 @@ textarea.settings-input {
   text-align: center;
   font-family: "Noto Sans Thai", sans-serif;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   padding: 30px 0;
 }
 
@@ -4239,7 +4227,7 @@ textarea.settings-input {
   border-radius: 999px;
   color: var(--gold);
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 600;
   padding: 9px 20px;
   z-index: 80;
@@ -4271,7 +4259,7 @@ textarea.settings-input {
   display: block;
   margin: 0 0 10px;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.7;
   color: var(--text-soft);
 }
@@ -4282,11 +4270,11 @@ textarea.settings-input {
   }
 
   .hadith-title {
-    font-size: 21px;
+    font-size: calc(21px * var(--font-scale));
   }
 
   .hcard-ar {
-    font-size: 22px;
+    font-size: calc(22px * var(--font-scale));
     line-height: 2.05;
   }
 }
@@ -4295,7 +4283,7 @@ textarea.settings-input {
 .game-label {
   margin: 0 0 8px;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   color: var(--text-label);
 }
@@ -4307,7 +4295,7 @@ textarea.settings-input {
 .game-hint {
   margin: 14px 0 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   line-height: 1.8;
   color: var(--text-muted);
 }
@@ -4317,7 +4305,7 @@ textarea.settings-input {
   background: #3fae6a;
   color: #0a1f14;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   font-weight: 600;
   border-radius: 999px;
   padding: 10px 24px;
@@ -4342,7 +4330,7 @@ textarea.settings-input {
 .game-best {
   margin: 12px 0 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -4360,7 +4348,7 @@ textarea.settings-input {
   padding: 10px 14px;
   margin-bottom: 12px;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--text-soft);
 }
 
@@ -4406,7 +4394,7 @@ textarea.settings-input {
 
 .match-card.ar .match-text {
   font-family: "Amiri", serif;
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale));
   line-height: 2;
   color: var(--text-strong);
   text-align: right;
@@ -4414,7 +4402,7 @@ textarea.settings-input {
 
 .match-card.th .match-text {
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   line-height: 1.8;
   color: var(--text-soft);
 }
@@ -4423,7 +4411,7 @@ textarea.settings-input {
   display: block;
   margin-bottom: 6px;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 600;
   color: var(--gold);
 }
@@ -4432,7 +4420,7 @@ textarea.settings-input {
   display: none;
   margin-top: 8px;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -4483,7 +4471,7 @@ textarea.settings-input {
 .game-result-big {
   margin: 0 0 4px;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale));
   font-weight: 600;
   color: var(--gold-bright);
 }
@@ -4491,7 +4479,7 @@ textarea.settings-input {
 .game-result-meta {
   margin: 0 0 6px;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--text-soft);
 }
 
@@ -4503,7 +4491,7 @@ textarea.settings-input {
 
 .wrong-list li {
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   line-height: 1.7;
   color: var(--error-text);
   padding: 4px 0;
@@ -4530,7 +4518,7 @@ textarea.settings-input {
   background: transparent;
   color: var(--text-label);
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   border-radius: 999px;
   padding: 7px 14px;
   cursor: pointer;
@@ -4549,7 +4537,7 @@ textarea.settings-input {
 
 @media (max-width: 480px) {
   .match-card.ar .match-text {
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale));
     line-height: 1.95;
   }
 }
@@ -4563,7 +4551,7 @@ textarea.settings-input {
 .source-ar {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 18px;
+  font-size: calc(18px * var(--font-scale));
   line-height: 2.1;
   color: var(--text-strong);
   text-align: right;
@@ -4572,7 +4560,7 @@ textarea.settings-input {
 .source-th {
   margin: 10px 0 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.8;
   color: var(--text-soft);
 }
@@ -4580,7 +4568,7 @@ textarea.settings-input {
 .source-ask {
   margin: 12px 0 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   color: var(--gold-bright);
 }
@@ -4596,7 +4584,7 @@ textarea.settings-input {
   border-radius: 14px;
   padding: 12px 14px;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   font-weight: 500;
   color: var(--text-strong);
   text-align: start;
@@ -4643,7 +4631,7 @@ textarea.settings-input {
 .source-feedback p {
   margin: 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.7;
 }
 
@@ -4658,7 +4646,7 @@ textarea.settings-input {
 
 .source-detail {
   margin-top: 4px;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -4669,7 +4657,7 @@ textarea.settings-input {
 
 @media (max-width: 480px) {
   .source-ar {
-    font-size: 17px;
+    font-size: calc(17px * var(--font-scale));
     line-height: 2;
   }
 }
@@ -4698,13 +4686,13 @@ textarea.settings-input {
 
 .word-choice-ar {
   font-family: "Amiri", serif;
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale));
   line-height: 1.9;
 }
 
 .word-choice-th {
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--text-soft);
 }
 
@@ -4754,7 +4742,7 @@ textarea.settings-input {
 .vposter-ar-title {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 18px;
+  font-size: calc(18px * var(--font-scale));
   font-size: 4.4cqw;
   line-height: 1.4;
   color: #f3e9d2;
@@ -4764,7 +4752,7 @@ textarea.settings-input {
   margin: 3px 0 0;
   margin: 0.6cqw 0 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-size: 2.3cqw;
   color: #d2ae72;
 }
@@ -4801,7 +4789,7 @@ textarea.settings-input {
   top: 0.7cqw;
   left: 0.9cqw;
   font-family: "Inter", sans-serif;
-  font-size: 8px;
+  font-size: calc(8px * var(--font-scale));
   font-size: 1.9cqw;
   font-weight: 600;
   color: #b8945a;
@@ -4857,7 +4845,7 @@ textarea.settings-input {
 .vposter-word {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 19px;
+  font-size: calc(19px * var(--font-scale));
   font-size: 4.4cqw;
   line-height: 1.7;
   color: #12392a;
@@ -4866,7 +4854,7 @@ textarea.settings-input {
 .vposter-meaning {
   margin: 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale));
   font-size: 2.1cqw;
   line-height: 1.4;
   color: #6f6252;
@@ -4877,7 +4865,7 @@ textarea.settings-input {
   margin: 1.2cqw 0 0.2cqw;
   text-align: center;
   font-family: "Cormorant Garamond", serif;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-size: 2.4cqw;
   font-weight: 600;
   letter-spacing: 0.5em;
@@ -4893,7 +4881,7 @@ textarea.settings-input {
 
 .al-option {
   font-family: "Amiri", "Noto Sans Thai", serif;
-  font-size: 21px;
+  font-size: calc(21px * var(--font-scale));
   line-height: 1.9;
   text-align: right;
   direction: rtl;
@@ -4901,14 +4889,14 @@ textarea.settings-input {
 
 .al-noun {
   font-family: "Amiri", "Noto Sans Thai", serif;
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale));
   font-weight: 700;
   color: var(--gold-bright);
 }
 
 @media (max-width: 480px) {
   .al-option {
-    font-size: 19px;
+    font-size: calc(19px * var(--font-scale));
   }
 }
 
@@ -4926,7 +4914,7 @@ textarea.settings-input {
   border-radius: 10px;
   color: var(--text-strong);
   font-family: inherit;
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
   padding: 12px 14px;
   cursor: pointer;
 }
@@ -4958,7 +4946,7 @@ textarea.settings-input {
   border-radius: 10px;
   padding: 12px 18px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   cursor: pointer;
@@ -4987,7 +4975,7 @@ textarea.settings-input {
   padding: 14px;
   border: 1px dashed var(--card-border);
   border-radius: 12px;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
   text-align: center;
 }
@@ -5010,7 +4998,7 @@ textarea.settings-input {
 }
 
 .study-tag {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   padding: 3px 8px;
@@ -5036,7 +5024,7 @@ textarea.settings-input {
   border-radius: 8px;
   padding: 5px 10px;
   font-family: inherit;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 600;
   cursor: pointer;
 }
@@ -5058,19 +5046,19 @@ textarea.settings-input {
 
 .study-arabic {
   font-family: "Amiri", "Noto Sans Thai", serif;
-  font-size: 22px;
+  font-size: calc(22px * var(--font-scale));
   line-height: 1.7;
   color: var(--gold-bright);
   text-align: start;
 }
 
 .study-translation {
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-strong);
 }
 
 .study-note {
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -5108,7 +5096,7 @@ textarea.settings-input {
   border: 1px dashed var(--card-border);
   border-radius: 12px;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
   text-align: center;
 }
@@ -5126,7 +5114,7 @@ textarea.settings-input {
 .my-item-tag {
   align-self: flex-start;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 0.6px;
   padding: 3px 8px;
@@ -5143,7 +5131,7 @@ textarea.settings-input {
 .my-item-ar {
   margin: 0;
   font-family: "Amiri", "Noto Sans Thai", serif;
-  font-size: 22px;
+  font-size: calc(22px * var(--font-scale));
   line-height: 1.7;
   color: var(--gold-bright);
   text-align: start;
@@ -5152,14 +5140,14 @@ textarea.settings-input {
 .my-item-th {
   margin: 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-strong);
 }
 
 .my-item-note {
   margin: 0;
   font-family: "Noto Sans Thai", sans-serif;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -5182,56 +5170,56 @@ textarea.settings-input {
 }
 
 .form-subtitle {
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale));
 }
 
 .daily-detail {
-  font-size: 16px;
+  font-size: calc(16px * var(--font-scale));
 }
 
 .rec-desc {
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
   line-height: 1.65;
 }
 
 .drawer-sub {
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--font-scale));
 }
 
 .library-desc {
-  font-size: 16.5px;
+  font-size: calc(16.5px * var(--font-scale));
 }
 
 .game-hint {
-  font-size: 16px;
+  font-size: calc(16px * var(--font-scale));
 }
 
 .source-detail {
-  font-size: 15.5px;
+  font-size: calc(15.5px * var(--font-scale));
 }
 
 .hadith-note {
-  font-size: 16px;
+  font-size: calc(16px * var(--font-scale));
 }
 
 .result-sub {
-  font-size: 15.5px;
+  font-size: calc(15.5px * var(--font-scale));
 }
 
 .progress-note {
-  font-size: 16px;
+  font-size: calc(16px * var(--font-scale));
 }
 
 .danger-desc {
-  font-size: 16px;
+  font-size: calc(16px * var(--font-scale));
 }
 
 .study-note {
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
 }
 
 .my-item-note {
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
 }
 
 .dposter-note {

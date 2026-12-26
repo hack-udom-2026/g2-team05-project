@@ -16,7 +16,9 @@ const COVER_PRESETS = ["emerald", "gold", "teal", "violet", "rose"];
 const AVATAR_COLORS = ["gold", "blue", "green", "rose"];
 const ACCENTS = ["gold", "blue", "green", "rose"];
 const THEMES = ["system", "light", "dark"];
-const FONTS = ["small", "normal", "large"];
+const FONT_MIN = 11;
+const FONT_MAX = 50;
+const FONT_DEFAULT = 16;
 const LANGS = ["en", "th", "ar"];
 
 // ค่าตั้งค่าเริ่มต้นของผู้ใช้ (แจ้งเตือน / หน้าตา / ภาษา / ความเป็นส่วนตัว)
@@ -28,11 +30,20 @@ const DEFAULT_SETTINGS = {
   notify_account: true,
   theme: "system",
   accent: "gold",
-  font: "normal",
+  font: FONT_DEFAULT,
   lang: null,
   privacy_show_email: true,
   privacy_data: true,
 };
+
+function cleanFont(value) {
+  if (value === "small") return 15;
+  if (value === "normal") return 16;
+  if (value === "large") return 18;
+  const num = Number(value);
+  if (value !== null && value !== "" && Number.isInteger(num) && num >= FONT_MIN && num <= FONT_MAX) return num;
+  return null;
+}
 
 // รับเฉพาะคีย์ที่รู้จักและค่าที่ถูกชนิดเท่านั้น (กันการแก้ไขโดยไม่ได้รับอนุญาต)
 function cleanSettings(input) {
@@ -43,7 +54,8 @@ function cleanSettings(input) {
   }
   if (THEMES.includes(raw.theme)) out.theme = raw.theme;
   if (ACCENTS.includes(raw.accent)) out.accent = raw.accent;
-  if (FONTS.includes(raw.font)) out.font = raw.font;
+  const font = cleanFont(raw.font);
+  if (font !== null) out.font = font;
   if (LANGS.includes(raw.lang)) out.lang = raw.lang;
   return out;
 }
