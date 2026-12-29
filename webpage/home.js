@@ -731,7 +731,6 @@ function setTab(name, slideDir) {
   });
   setNav(name);
   updateMenuActive();
-  document.getElementById("home-header").classList.toggle("compact", name === "profile" || name === "settings");
   window.scrollTo({ top: 0 });
   if (name === "search") {
     setTimeout(() => document.getElementById("search-input").focus(), 200);
