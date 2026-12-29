@@ -8,6 +8,7 @@ import wordsData from "../webpage/words.json";
 import alData from "../webpage/al.json";
 import lessonsData from "./lessons.json";
 import homeData from "./home.json";
+import { hasInappropriateText } from "./moderation.js";
 
 const app = express();
 app.use(express.json({ limit: "512kb" }));
@@ -470,6 +471,9 @@ app.post("/api/items", async (req, res) => {
   if (!data || data.arabic === "" || data.translation === "") {
     return res.status(400).json({ error: "invalid_input" });
   }
+  if (hasInappropriateText(data.arabic, data.translation, data.note)) {
+    return res.status(400).json({ error: "inappropriate_text" });
+  }
   const row = await env.DB.prepare(
     `INSERT INTO items (owner_id, type, category, arabic, translation, note, payload)
      VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING *`
@@ -490,6 +494,9 @@ app.put("/api/items/:id", async (req, res) => {
   const data = cleanItem(req.body, rowToItem(row));
   if (!data || data.arabic === "" || data.translation === "") {
     return res.status(400).json({ error: "invalid_input" });
+  }
+  if (hasInappropriateText(data.arabic, data.translation, data.note)) {
+    return res.status(400).json({ error: "inappropriate_text" });
   }
   const updated = await env.DB.prepare(
     `UPDATE items
@@ -546,6 +553,9 @@ app.post("/api/signup", async (req, res) => {
 
   if (fullname === "" || !email.includes("@") || password.length < 8) {
     return res.status(400).json({ error: "invalid_input" });
+  }
+  if (hasInappropriateText(fullname)) {
+    return res.status(400).json({ error: "inappropriate_text" });
   }
 
   const existing = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
@@ -653,6 +663,9 @@ app.put("/api/profile", async (req, res) => {
 
   if (fullname === "" ) {
     return res.status(400).json({ error: "invalid_input" });
+  }
+  if (hasInappropriateText(fullname, bio, username)) {
+    return res.status(400).json({ error: "inappropriate_text" });
   }
   if (cover && !COVER_PRESETS.includes(cover)) {
     return res.status(400).json({ error: "invalid_cover" });

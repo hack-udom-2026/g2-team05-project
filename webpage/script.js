@@ -32,6 +32,7 @@ const translations = {
     errEmailTaken: "This email is already registered",
     errInvalidLogin: "Wrong email or password",
     errInvalidInput: "Please check your details (password must be at least 8 characters)",
+    errInappropriate: "Please use polite language — inappropriate words are not allowed",
     errServer: "Something went wrong, please try again",
   },
   th: {
@@ -65,6 +66,7 @@ const translations = {
     errEmailTaken: "อีเมลนี้ถูกใช้สมัครแล้ว",
     errInvalidLogin: "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
     errInvalidInput: "กรุณาตรวจข้อมูลอีกครั้ง (รหัสผ่านอย่างน้อย 8 ตัวอักษร)",
+    errInappropriate: "ตรวจพบคำไม่เหมาะสม กรุณาใช้ถ้อยคำสุภาพ",
     errServer: "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง",
   },
   ar: {
@@ -98,6 +100,7 @@ const translations = {
     errEmailTaken: "هذا البريد الإلكتروني مسجل بالفعل",
     errInvalidLogin: "البريد الإلكتروني أو كلمة المرور غير صحيحة",
     errInvalidInput: "تحقق من بياناتك (كلمة المرور 8 أحرف على الأقل)",
+    errInappropriate: "تم رصد كلمات غير لائقة. الرجاء استخدام أسلوب مهذب",
     errServer: "حدث خطأ ما، حاول مرة أخرى",
   },
 };
@@ -163,6 +166,7 @@ function apiErrorText(code) {
   if (code === "email_taken") return t.errEmailTaken;
   if (code === "invalid_login") return t.errInvalidLogin;
   if (code === "invalid_input") return t.errInvalidInput;
+  if (code === "inappropriate_text") return t.errInappropriate;
   return t.errServer;
 }
 

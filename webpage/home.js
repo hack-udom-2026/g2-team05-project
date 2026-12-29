@@ -114,6 +114,7 @@ const translations = {
     saving: "SAVING...",
     savedOk: "Saved",
     errGeneric: "Something went wrong, please try again",
+    errInappropriate: "Please use polite language — inappropriate words are not allowed",
     errNameRequired: "Please enter your full name",
     errUsernameTaken: "This username is already taken",
     errUsernameFormat: "Username: 3-20 characters, a-z, 0-9 or _ only",
@@ -310,6 +311,7 @@ const translations = {
     saving: "กำลังบันทึก...",
     savedOk: "บันทึกเรียบร้อย",
     errGeneric: "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง",
+    errInappropriate: "ตรวจพบคำไม่เหมาะสม กรุณาใช้ถ้อยคำสุภาพ",
     errNameRequired: "กรุณากรอกชื่อ-นามสกุล",
     errUsernameTaken: "ชื่อผู้ใช้นี้ถูกใช้แล้ว",
     errUsernameFormat: "ชื่อผู้ใช้: อักษร a-z 0-9 หรือ _ ยาว 3-20 ตัว",
@@ -506,6 +508,7 @@ const translations = {
     saving: "جارٍ الحفظ...",
     savedOk: "تم الحفظ",
     errGeneric: "حدث خطأ ما، حاول مرة أخرى",
+    errInappropriate: "تم رصد كلمات غير لائقة. الرجاء استخدام أسلوب مهذب",
     errNameRequired: "الرجاء إدخال الاسم الكامل",
     errUsernameTaken: "اسم المستخدم هذا مستخدم بالفعل",
     errUsernameFormat: "اسم المستخدم: 3-20 حرفًا، a-z أو 0-9 أو _ فقط",
@@ -737,6 +740,64 @@ function setTab(name, slideDir) {
 
 navButtons.forEach((button) => {
   button.addEventListener("click", () => setTab(button.dataset.nav));
+});
+
+// ลากนิ้วไปตามกล่องเมนูลอยด้านล่าง: หยุดนิ้วที่กล่องไหนก็เปิดหน้านั้น
+let navDragActive = false;
+let navDragMoved = false;
+let navDragStartX = 0;
+let navDragStartY = 0;
+let navHovered = null;
+
+function navButtonAt(x, y) {
+  const el = document.elementFromPoint(x, y);
+  return el && el.closest ? el.closest(".float-nav button") : null;
+}
+
+function setNavHover(button) {
+  if (navHovered === button) return;
+  if (navHovered) navHovered.classList.remove("nav-hover");
+  navHovered = button;
+  if (navHovered) navHovered.classList.add("nav-hover");
+}
+
+const navBar = document.querySelector(".float-nav");
+
+navBar.addEventListener("touchstart", (event) => {
+  if (event.touches.length !== 1) return;
+  navDragActive = true;
+  navDragMoved = false;
+  navDragStartX = event.touches[0].clientX;
+  navDragStartY = event.touches[0].clientY;
+  setNavHover(navButtonAt(navDragStartX, navDragStartY));
+}, { passive: true });
+
+navBar.addEventListener("touchmove", (event) => {
+  if (!navDragActive || event.touches.length !== 1) return;
+  const touch = event.touches[0];
+  const dx = touch.clientX - navDragStartX;
+  const dy = touch.clientY - navDragStartY;
+  if (Math.abs(dx) > 6 || Math.abs(dy) > 6) navDragMoved = true;
+  if (navDragMoved && event.cancelable) event.preventDefault();
+  setNavHover(navButtonAt(touch.clientX, touch.clientY));
+}, { passive: false });
+
+navBar.addEventListener("touchend", (event) => {
+  if (!navDragActive) return;
+  navDragActive = false;
+  const touch = event.changedTouches[0];
+  const button = navButtonAt(touch.clientX, touch.clientY);
+  setNavHover(null);
+  if (!button) return;
+  if (navDragMoved) {
+    if (event.cancelable) event.preventDefault();
+    setTab(button.dataset.nav);
+  }
+}, { passive: false });
+
+navBar.addEventListener("touchcancel", () => {
+  navDragActive = false;
+  setNavHover(null);
 });
 
 // ปุ่มที่พาไปแท็บอื่น (ทั้งปุ่มใน HTML และที่สร้างด้วย JS)
@@ -1176,20 +1237,6 @@ searchInput.addEventListener("input", () => renderSearch(searchInput.value));
 const COVER_PRESETS = ["emerald", "gold", "teal", "violet", "rose"];
 let selectedAvatarColor = "gold";
 
-const profileInlineForm = document.getElementById("profile-inline-form");
-const profileInlineFullname = document.getElementById("profile-inline-fullname");
-const profileInlineUsername = document.getElementById("profile-inline-username");
-const profileInlineBio = document.getElementById("profile-inline-bio");
-
-function fillProfileInlineForm() {
-  if (!currentUser) return;
-  const active = document.activeElement;
-  if (active && profileInlineForm.contains(active) && active.matches("input, textarea")) return;
-  profileInlineFullname.value = currentUser.fullname || "";
-  profileInlineUsername.value = currentUser.username || "";
-  profileInlineBio.value = currentUser.bio || "";
-}
-
 function renderProfilePage() {
   if (!currentUser) return;
   const lang = currentLang;
@@ -1214,7 +1261,6 @@ function renderProfilePage() {
     cover.style.backgroundImage = "";
   }
   document.getElementById("points-count").textContent = currentUser.points || 0;
-  fillProfileInlineForm();
 }
 
 async function loadStats() {
@@ -1338,6 +1384,7 @@ function openEditSheet() {
   if (!currentUser) return;
   closeAllProfilePanels();
   document.getElementById("edit-fullname").value = currentUser.fullname;
+  document.getElementById("edit-username").value = currentUser.username || "";
   document.getElementById("edit-bio").value = currentUser.bio || "";
   selectedAvatarColor = currentUser.avatar_color || "gold";
   selectedPhoto = null;
@@ -1393,51 +1440,26 @@ document.getElementById("avatar-plus-btn").addEventListener("click", openEditShe
 document.getElementById("edit-cancel").addEventListener("click", () => document.getElementById("edit-sheet").classList.add("hidden"));
 
 document.getElementById("edit-save").addEventListener("click", async () => {
+  const t = translations[currentLang];
   const fullname = document.getElementById("edit-fullname").value.trim();
-  if (fullname === "") return;
+  const username = document.getElementById("edit-username").value.trim().toLowerCase();
+  if (fullname === "") return showToast(t.errNameRequired);
+  if (username !== "" && !/^[a-z0-9_]{3,20}$/.test(username)) return showToast(t.errUsernameFormat);
   const fields = {
     fullname,
+    username,
     bio: document.getElementById("edit-bio").value.trim(),
     avatar_color: selectedAvatarColor,
   };
   if (selectedPhoto !== null) fields.avatar_url = selectedPhoto;
   const err = await saveProfile(fields);
-  if (!err) document.getElementById("edit-sheet").classList.add("hidden");
-});
-
-// ฟอร์มแก้ไขโปรไฟล์ในหน้าบัญชีผู้ใช้ (ชื่อ / ชื่อผู้ใช้ / แนะนำตัว)
-profileInlineForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!currentUser) return;
-  const t = translations[currentLang];
-  const fullname = profileInlineFullname.value.trim();
-  const username = profileInlineUsername.value.trim().toLowerCase();
-  const bio = profileInlineBio.value.trim();
-
-  if (fullname === "") {
-    setMsg("profile-inline-msg", t.errNameRequired, true);
-    return;
-  }
-  if (username !== "" && !/^[a-z0-9_]{3,20}$/.test(username)) {
-    setMsg("profile-inline-msg", t.errUsernameFormat, true);
-    return;
-  }
-
-  const button = document.getElementById("profile-inline-save");
-  setMsg("profile-inline-msg", "");
-  setLoading(button, true, t.saving);
-  const err = await saveProfile({ fullname, username, bio });
-  setLoading(button, false);
   if (!err) {
-    fillProfileInlineForm();
-    setMsg("profile-inline-msg", t.savedOk);
-  } else if (err === "username_taken") {
-    setMsg("profile-inline-msg", t.errUsernameTaken, true);
-  } else if (err === "invalid_username") {
-    setMsg("profile-inline-msg", t.errUsernameFormat, true);
-  } else {
-    setMsg("profile-inline-msg", t.errGeneric, true);
-  }
+    document.getElementById("edit-sheet").classList.add("hidden");
+    showToast(t.savedOk);
+  } else if (err === "username_taken") showToast(t.errUsernameTaken);
+  else if (err === "invalid_username") showToast(t.errUsernameFormat);
+  else if (err === "inappropriate_text") showToast(t.errInappropriate);
+  else showToast(t.errGeneric);
 });
 
 // เลือกภาพปก (ไล่เฉดสำเร็จรูปหลายแบบ)
@@ -1759,6 +1781,8 @@ document.getElementById("account-save").addEventListener("click", async () => {
     setMsg("account-msg", t.errUsernameTaken, true);
   } else if (err === "invalid_username") {
     setMsg("account-msg", t.errUsernameFormat, true);
+  } else if (err === "inappropriate_text") {
+    setMsg("account-msg", t.errInappropriate, true);
   } else {
     setMsg("account-msg", t.errGeneric, true);
   }
@@ -2342,8 +2366,6 @@ function setLang(lang) {
   renderRecommended();
   renderProgress();
   renderContent();
-  renderStudyItems();
-  updateStudyFormMode();
   renderStreak(streakCount);
   renderProfilePage();
   if (guestMode) fillWelcome();
@@ -2500,223 +2522,6 @@ document.getElementById("menu-logout").addEventListener("click", doLogout);
 document.querySelectorAll(".lang-switch button").forEach((button) => {
   button.addEventListener("click", () => setLang(button.dataset.lang));
 });
-
-// ===== คลังคำศัพท์และหะดีษของฉัน: เพิ่ม/แก้ไข/ลบ ผ่าน /api/items =====
-const STUDY_API = "/api/items";
-const studyForm = document.getElementById("study-form");
-const studyType = document.getElementById("study-type");
-const studyArabicInput = document.getElementById("study-arabic");
-const studyTranslationInput = document.getElementById("study-translation");
-const studyNoteInput = document.getElementById("study-note");
-const studySaveButton = document.getElementById("study-save-button");
-const studyCancelButton = document.getElementById("study-cancel-button");
-const studyList = document.getElementById("study-list");
-const studyMessage = document.getElementById("study-message");
-
-let studyItems = [];
-let editingStudyId = null;
-
-function clearStudyMessage() {
-  studyMessage.classList.remove("show", "error");
-}
-
-function showStudyMessage(text, isError) {
-  studyMessage.textContent = text;
-  studyMessage.classList.toggle("error", isError);
-  studyMessage.classList.add("show");
-}
-
-function setStudyError(fieldId, message) {
-  const field = document.getElementById(fieldId);
-  field.classList.add("invalid");
-  field.querySelector(".error").textContent = message;
-}
-
-function clearStudyError(fieldId) {
-  document.getElementById(fieldId).classList.remove("invalid");
-}
-
-function clearStudyErrors() {
-  clearStudyError("field-study-arabic");
-  clearStudyError("field-study-translation");
-}
-
-function updateStudyFormMode() {
-  const editing = editingStudyId !== null;
-  const t = translations[currentLang];
-  studySaveButton.textContent = editing ? t.studyUpdate : t.studyAdd;
-  studyCancelButton.classList.toggle("hidden", !editing);
-}
-
-function renderStudyItems() {
-  const t = translations[currentLang];
-  studyList.textContent = "";
-  if (studyItems.length === 0) {
-    const li = document.createElement("li");
-    li.className = "study-empty";
-    li.textContent = t.studyEmpty;
-    studyList.appendChild(li);
-    return;
-  }
-  for (const item of studyItems) {
-    const li = document.createElement("li");
-    li.className = "study-item";
-
-    const header = document.createElement("div");
-    header.className = "study-item-header";
-
-    const typeTag = document.createElement("span");
-    typeTag.className = "study-tag " + (item.type === "hadith" ? "tag-hadith" : "tag-vocab");
-    typeTag.textContent = item.type === "hadith" ? t.typeHadith : t.typeVocab;
-
-    const actions = document.createElement("span");
-    actions.className = "study-actions";
-
-    const editButton = document.createElement("button");
-    editButton.type = "button";
-    editButton.className = "study-mini-button";
-    editButton.textContent = t.editButton;
-    editButton.addEventListener("click", () => startEditStudyItem(item.id));
-
-    const deleteButton = document.createElement("button");
-    deleteButton.type = "button";
-    deleteButton.className = "study-mini-button danger";
-    deleteButton.textContent = t.deleteButton;
-    deleteButton.addEventListener("click", () => deleteStudyItem(item.id));
-
-    actions.append(editButton, deleteButton);
-    header.append(typeTag, actions);
-
-    const arabic = document.createElement("span");
-    arabic.className = "study-arabic";
-    arabic.dir = "rtl";
-    arabic.lang = "ar";
-    arabic.textContent = item.arabic;
-
-    const translation = document.createElement("div");
-    translation.className = "study-translation";
-    translation.textContent = item.translation;
-
-    li.append(header, arabic, translation);
-
-    if (item.note) {
-      const note = document.createElement("div");
-      note.className = "study-note";
-      note.textContent = item.note;
-      li.appendChild(note);
-    }
-    studyList.appendChild(li);
-  }
-}
-
-async function loadStudyItems() {
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (!token) {
-    studyItems = [];
-    renderStudyItems();
-    return;
-  }
-  try {
-    const response = await fetch(STUDY_API, { headers: authHeaders() });
-    if (!response.ok) throw new Error();
-    const data = await response.json();
-    studyItems = Array.isArray(data) ? data : [];
-  } catch {
-    studyItems = [];
-  }
-  renderStudyItems();
-}
-
-function startEditStudyItem(id) {
-  const item = studyItems.find((row) => row.id === id);
-  if (!item) return;
-  editingStudyId = id;
-  studyType.value = item.type === "hadith" ? "hadith" : "vocabulary";
-  studyArabicInput.value = item.arabic;
-  studyTranslationInput.value = item.translation;
-  studyNoteInput.value = item.note || "";
-  clearStudyErrors();
-  clearStudyMessage();
-  updateStudyFormMode();
-  studyArabicInput.focus();
-}
-
-function resetStudyForm() {
-  editingStudyId = null;
-  studyForm.reset();
-  clearStudyErrors();
-  updateStudyFormMode();
-}
-
-async function deleteStudyItem(id) {
-  const item = studyItems.find((row) => row.id === id);
-  if (!item) return;
-  const t = translations[currentLang];
-  if (!confirm(t.confirmDelete + "\n\n" + item.arabic + "\n" + item.translation)) return;
-  try {
-    const response = await fetch(STUDY_API + "/" + id, { method: "DELETE", headers: authHeaders() });
-    if (!response.ok) throw new Error();
-    if (editingStudyId === id) resetStudyForm();
-    await loadStudyItems();
-    showStudyMessage(t.studySaved, false);
-  } catch {
-    showStudyMessage(t.errStudyGeneric, true);
-  }
-}
-
-studyForm.addEventListener("click", (event) => {
-  if (window.alfarisLoggedIn()) return;
-  event.preventDefault();
-  window.showSignupRequired();
-}, true);
-
-studyForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!window.alfarisLoggedIn()) {
-    window.showSignupRequired();
-    return;
-  }
-  const t = translations[currentLang];
-  clearStudyErrors();
-  clearStudyMessage();
-
-  const type = studyType.value === "hadith" ? "hadith" : "vocabulary";
-  const arabic = studyArabicInput.value.trim();
-  const translation = studyTranslationInput.value.trim();
-  const note = studyNoteInput.value.trim();
-
-  if (arabic === "") setStudyError("field-study-arabic", t.errArabicRequired);
-  if (translation === "") setStudyError("field-study-translation", t.errTranslationRequired);
-  if (arabic === "" || translation === "") return;
-
-  const editing = editingStudyId !== null;
-  studySaveButton.disabled = true;
-  try {
-    const response = await fetch(editing ? STUDY_API + "/" + editingStudyId : STUDY_API, {
-      method: editing ? "PUT" : "POST",
-      headers: { "Content-Type": "application/json", ...authHeaders() },
-      body: JSON.stringify({ type, arabic, translation, note }),
-    });
-    if (!response.ok) throw new Error();
-    resetStudyForm();
-    await loadStudyItems();
-    showStudyMessage(t.studySaved, false);
-  } catch {
-    showStudyMessage(t.errStudyGeneric, true);
-  } finally {
-    studySaveButton.disabled = false;
-    updateStudyFormMode();
-  }
-});
-
-studyArabicInput.addEventListener("input", () => clearStudyError("field-study-arabic"));
-studyTranslationInput.addEventListener("input", () => clearStudyError("field-study-translation"));
-studyCancelButton.addEventListener("click", () => {
-  resetStudyForm();
-  clearStudyMessage();
-});
-
-loadStudyItems();
 
 setLang(currentLang);
 loadUser().then(loadMembers);

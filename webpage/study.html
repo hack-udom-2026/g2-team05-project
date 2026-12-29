@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>คลังคำศัพท์และหะดีษของฉัน | AL-FARIS</title>
+  <link rel="icon" type="image/png" sizes="1024x1024" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="hadith-body">
+  <div class="calligraphy-bg" aria-hidden="true">
+    <img class="calligraphy-light" src="calligraphy.png" alt="" width="667" height="290">
+  </div>
+  <main class="hadith-page">
+    <div class="hadith-topbar">
+      <a class="icon-button hadith-back" href="home.html" aria-label="กลับหน้าหลัก">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </a>
+      <h1 class="hadith-title">คลังคำศัพท์และหะดีษของฉัน</h1>
+      <span class="hadith-count" id="study-total">0</span>
+    </div>
+
+    <form id="study-form" class="study-form" novalidate>
+      <div class="field">
+        <label for="study-type">ประเภท</label>
+        <select id="study-type" class="study-select">
+          <option value="vocabulary">คำศัพท์</option>
+          <option value="hadith">หะดีษ</option>
+        </select>
+      </div>
+      <div class="field" id="field-study-arabic">
+        <label for="study-arabic">ข้อความภาษาอาหรับ</label>
+        <input type="text" id="study-arabic" dir="rtl" lang="ar" maxlength="500" autocomplete="off">
+        <span class="error"></span>
+      </div>
+      <div class="field" id="field-study-translation">
+        <label for="study-translation">คำแปล (ไทย)</label>
+        <input type="text" id="study-translation" maxlength="500" autocomplete="off">
+        <span class="error"></span>
+      </div>
+      <div class="field">
+        <label for="study-note">หมายเหตุ (ไม่บังคับ)</label>
+        <input type="text" id="study-note" maxlength="500" autocomplete="off">
+      </div>
+      <div class="study-form-actions">
+        <button type="submit" class="create-button" id="study-save-button">เพิ่มรายการ</button>
+        <button type="button" class="study-cancel hidden" id="study-cancel-button">ยกเลิกการแก้ไข</button>
+      </div>
+    </form>
+    <ul class="study-list" id="study-list"></ul>
+    <p class="form-message" id="study-message"></p>
+  </main>
+
+  <script src="font-size.js"></script>
+  <script src="study.js"></script>
+</body>
+</html>

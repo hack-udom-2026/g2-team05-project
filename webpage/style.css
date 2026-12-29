@@ -128,6 +128,65 @@ body::before {
     radial-gradient(circle at 50% 40%, var(--page-bg-center) 0%, var(--page-bg) var(--fade-end, 68%));
 }
 
+/* ===== อักษรวิจิตรอาหรับเรืองแสง (หน้าสมัคร/เข้าสู่ระบบ) ===== */
+body {
+  background-color: #061a14;
+}
+
+body::before {
+  background-image: none;
+}
+
+.calligraphy-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.calligraphy-light {
+  display: block;
+  width: 70vw;
+  height: auto;
+  opacity: 0.15;
+  filter:
+    drop-shadow(0 0 18px rgba(217, 181, 108, 0.55))
+    drop-shadow(0 0 48px rgba(217, 181, 108, 0.35));
+  animation: calligraphy-breathe 6s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@keyframes calligraphy-breathe {
+  0%, 100% {
+    opacity: 0.15;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 768px) {
+  .calligraphy-light {
+    width: 90vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calligraphy-light {
+    animation: none;
+    opacity: 0.32;
+  }
+}
+
+.signup-page .signup-card {
+  background: rgba(12, 28, 23, 0.84);
+}
+
 .signup-card {
   position: relative;
   z-index: 1;
@@ -2156,6 +2215,12 @@ a.cat-row:active {
 
 .float-nav button:active {
   transform: scale(0.92);
+}
+
+.float-nav button.nav-hover {
+  background: rgba(44, 44, 50, 0.88);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .float-nav button.active {
@@ -4972,6 +5037,11 @@ textarea.settings-input {
 }
 
 /* ===== คลังคำศัพท์และหะดีษของฉัน (เพิ่ม/แก้ไข/ลบ ผ่าน /api/items) ===== */
+.study-library-link {
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
+
 .study-form {
   max-width: 560px;
   margin: 0 0 14px;
