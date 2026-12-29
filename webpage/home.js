@@ -6,6 +6,9 @@ const translations = {
     logoutButton: "LOG OUT",
     guestName: "Guest",
     guestAuth: "SIGN IN / CREATE ACCOUNT",
+    loginBtn: "SIGN IN",
+    checkinTag: "DAILY CHECK-IN",
+    checkinSummary: "Checked in {n} day(s) this week",
     welcomeBack: "Welcome back to AL-FARIS",
     dailyTitle: "DAILY INSPIRATION",
     ayahTag: "AYAH OF THE DAY",
@@ -220,6 +223,9 @@ const translations = {
     logoutButton: "ออกจากระบบ",
     guestName: "ผู้เยี่ยมชม",
     guestAuth: "เข้าสู่ระบบ / สมัครสมาชิก",
+    loginBtn: "เข้าสู่ระบบ",
+    checkinTag: "เช็กอินรายวัน",
+    checkinSummary: "เช็กอินสัปดาห์นี้ {n} วัน",
     welcomeBack: "ยินดีต้อนรับกลับสู่ AL-FARIS",
     dailyTitle: "แรงบันดาลใจประจำวัน",
     ayahTag: "อายะฮ์ประจำวัน",
@@ -434,6 +440,9 @@ const translations = {
     logoutButton: "تسجيل الخروج",
     guestName: "ضيف",
     guestAuth: "تسجيل الدخول / إنشاء حساب",
+    loginBtn: "تسجيل الدخول",
+    checkinTag: "الحضور اليومي",
+    checkinSummary: "سجّلت الحضور {n} يومًا هذا الأسبوع",
     welcomeBack: "مرحبًا بعودتك إلى الفارس",
     dailyTitle: "إلهام يومي",
     ayahTag: "آية اليوم",
@@ -688,12 +697,16 @@ let guestMode = false;
 let openFeature = null;
 let streakCount = 0;
 
-// สถานะ streak: นับวันที่เข้าใช้เว็บติดต่อกัน (เข้าวันนี้แล้ววันเดียว = 1, ข้ามวัน = เริ่มนับใหม่)
+// สถานะ streak + ตารางเช็กอินการเข้าเว็บรายวัน
 const STREAK_KEY = "alfaris_streak";
+const CHECKIN_KEY = "alfaris_checkins";
+
+function formatDate(date) {
+  return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+}
 
 function todayString() {
-  const now = new Date();
-  return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  return formatDate(new Date());
 }
 
 function daysBetween(dateA, dateB) {
@@ -702,22 +715,96 @@ function daysBetween(dateA, dateB) {
   return Math.round((b - a) / 86400000);
 }
 
+function loadCheckinDates() {
+  let dates = [];
+  const raw = localStorage.getItem(CHECKIN_KEY);
+  if (raw !== null) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) dates = parsed.filter((d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d));
+    } catch {
+      dates = [];
+    }
+  } else {
+    try {
+      const record = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
+      if (record && record.last && record.count > 0) {
+        const base = new Date(record.last + "T00:00:00");
+        for (let i = 0; i < record.count; i++) {
+          const d = new Date(base);
+          d.setDate(base.getDate() - i);
+          dates.push(formatDate(d));
+        }
+      }
+    } catch {}
+  }
+  return [...new Set(dates)].sort();
+}
+
+function setStateIfChanged(key, value) {
+  if (localStorage.getItem(key) === value) return;
+  saveLocalState(key, value);
+}
+
 function updateStreak() {
   const today = todayString();
-  let record = null;
-  try {
-    record = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
-  } catch {
-    record = null;
+  const dates = loadCheckinDates();
+  if (!dates.includes(today)) {
+    dates.push(today);
+    dates.sort();
   }
-  if (!record || !record.last) {
-    record = { last: today, count: 1 };
-  } else if (record.last !== today) {
-    const gap = daysBetween(record.last, today);
-    record = { last: today, count: gap === 1 ? record.count + 1 : 1 };
+  setStateIfChanged(CHECKIN_KEY, JSON.stringify(dates));
+  const checked = new Set(dates);
+  let count = 0;
+  const cursor = new Date(today + "T00:00:00");
+  while (checked.has(formatDate(cursor))) {
+    count++;
+    cursor.setDate(cursor.getDate() - 1);
   }
-  saveLocalState(STREAK_KEY, JSON.stringify(record));
-  return record.count;
+  setStateIfChanged(STREAK_KEY, JSON.stringify({ last: today, count }));
+  return count;
+}
+
+function renderCheckinCalendar() {
+  const grid = document.getElementById("checkin-grid");
+  const weekdaysEl = document.getElementById("checkin-weekdays");
+  const monthEl = document.getElementById("checkin-month");
+  if (!grid || !weekdaysEl || !monthEl) return;
+  const weekdaysByLang = {
+    en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    th: ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"],
+    ar: ["أحد", "إثن", "ثلا", "أرب", "خمي", "جمع", "سبت"],
+  };
+  const locale = { en: "en-GB", th: "th-TH", ar: "ar" }[currentLang] || "en-GB";
+  const weekdays = weekdaysByLang[currentLang] || weekdaysByLang.en;
+  const dates = loadCheckinDates();
+  const checked = new Set(dates);
+  const today = todayString();
+  const now = new Date();
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+
+  const weekEnd = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+  const formatShort = (d) => d.toLocaleDateString(locale, { day: "numeric", month: "short" });
+  monthEl.textContent = formatShort(start) + " – " + formatShort(weekEnd);
+  weekdaysEl.innerHTML = weekdays.map((day) => "<span>" + day + "</span>").join("");
+
+  let html = "";
+  let weekCount = 0;
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const dateStr = formatDate(date);
+    const isChecked = checked.has(dateStr);
+    if (isChecked) weekCount++;
+    const classes = ["checkin-day"];
+    if (isChecked) classes.push("checked");
+    if (dateStr === today) classes.push("today");
+    if (dateStr > today) classes.push("future");
+    html += '<span class="' + classes.join(" ") + '" title="' + dateStr + '">' + (isChecked ? '<span class="checkin-num">' + date.getDate() + '</span><span class="checkin-mark">✓</span>' : date.getDate()) + "</span>";
+  }
+  grid.innerHTML = html;
+
+  const summary = document.getElementById("checkin-summary");
+  if (summary) summary.textContent = translations[currentLang].checkinSummary.replace("{n}", weekCount);
 }
 
 // โชว์จำนวนวันข้างลูกไฟเสมอ: 1-2 วันสีเทา, ครบ 3 วันขึ้นไปเปลี่ยนเป็นสีส้ม
@@ -731,6 +818,12 @@ function renderStreak(count) {
   streakBadge.classList.remove("hidden");
   streakBadge.classList.toggle("hot", count >= 3);
   document.getElementById("streak-count").textContent = translations[currentLang].streakDays.replace("{n}", count);
+}
+
+function initCheckin() {
+  streakCount = updateStreak();
+  renderStreak(streakCount);
+  renderCheckinCalendar();
 }
 
 // ธีมเว็บ: ตามระบบ → สว่าง → มืด (กดปุ่มไอคอนข้างปุ่มภาษาเพื่อสลับ)
@@ -885,6 +978,7 @@ let swipeWidth = 0;
 let swipeAxis = null;
 let swipeDragging = false;
 let swipeChrome = [];
+const SWIPE_GAP = 28;
 
 function canSwipeFrom(target) {
   if (!target.closest(".tab-panels")) return null;
@@ -954,7 +1048,7 @@ function startSwipeDrag(dx) {
   });
   swipePanel.style.transform = "translateX(0px)";
   if (swipeNeighbor) {
-    swipeNeighbor.style.transform = "translateX(" + (swipeDir * swipeWidth) + "px)";
+    swipeNeighbor.style.transform = "translateX(" + (swipeDir * (swipeWidth + SWIPE_GAP)) + "px)";
   }
   swipeChrome = [".home-header"]
     .map((sel) => document.querySelector(sel))
@@ -974,7 +1068,7 @@ function startSwipeDrag(dx) {
         clone.style.pointerEvents = "none";
         clone.style.zIndex = "5";
         clone.style.transition = "none";
-        clone.style.transform = "translateX(" + (swipeDir * swipeWidth) + "px)";
+        clone.style.transform = "translateX(" + (swipeDir * (swipeWidth + SWIPE_GAP)) + "px)";
         document.body.appendChild(clone);
       }
       el.style.transition = "none";
@@ -987,13 +1081,13 @@ function updateSwipeDrag(dx) {
   if (!swipePanel) return;
   if (swipeNeighbor) {
     swipePanel.style.transform = "translateX(" + dx + "px)";
-    swipeNeighbor.style.transform = "translateX(" + (swipeDir * swipeWidth + dx) + "px)";
+    swipeNeighbor.style.transform = "translateX(" + (swipeDir * (swipeWidth + SWIPE_GAP) + dx) + "px)";
   } else {
     swipePanel.style.transform = "translateX(" + dx * 0.25 + "px)";
   }
   swipeChrome.forEach(({ el, clone }) => {
     el.style.transform = "translateX(" + (swipeNeighbor ? dx : dx * 0.25) + "px)";
-    if (clone) clone.style.transform = "translateX(" + (swipeDir * swipeWidth + dx) + "px)";
+    if (clone) clone.style.transform = "translateX(" + (swipeDir * (swipeWidth + SWIPE_GAP) + dx) + "px)";
   });
 }
 
@@ -1008,22 +1102,22 @@ function finishSwipeDrag(dx) {
   if (panel) panel.style.transition = "transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1)";
   if (neighbor) neighbor.style.transition = "transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1)";
   if (shouldSwitch) {
-    if (panel) panel.style.transform = "translateX(" + (-dir * swipeWidth) + "px)";
+    if (panel) panel.style.transform = "translateX(" + (-dir * (swipeWidth + SWIPE_GAP)) + "px)";
     if (neighbor) neighbor.style.transform = "translateX(0px)";
   } else {
     if (panel) panel.style.transform = "translateX(0px)";
-    if (neighbor) neighbor.style.transform = "translateX(" + (dir * swipeWidth) + "px)";
+    if (neighbor) neighbor.style.transform = "translateX(" + (dir * (swipeWidth + SWIPE_GAP)) + "px)";
   }
   swipeChrome.forEach(({ el, clone }) => {
     const timing = "transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1)";
     el.style.transition = timing;
     if (clone) clone.style.transition = timing;
     if (shouldSwitch) {
-      el.style.transform = "translateX(" + (-dir * swipeWidth) + "px)";
+      el.style.transform = "translateX(" + (-dir * (swipeWidth + SWIPE_GAP)) + "px)";
       if (clone) clone.style.transform = "translateX(0px)";
     } else {
       el.style.transform = "translateX(0px)";
-      if (clone) clone.style.transform = "translateX(" + (dir * swipeWidth) + "px)";
+      if (clone) clone.style.transform = "translateX(" + (dir * (swipeWidth + SWIPE_GAP)) + "px)";
     }
   });
 
@@ -1807,8 +1901,8 @@ function applyFontSize(value) {
   document.documentElement.style.setProperty("--font-scale", String(size / 16));
   const range = document.getElementById("font-size-range");
   if (range) range.value = String(size);
-  const label = document.getElementById("font-size-value");
-  if (label) label.textContent = String(size);
+  const valueInput = document.getElementById("font-size-value");
+  if (valueInput) valueInput.value = String(size);
   return size;
 }
 
@@ -1962,7 +2056,7 @@ function initSettingsPage() {
   const fontRange = document.getElementById("font-size-range");
   if (fontRange) fontRange.value = String(normalizeFontSize(settings.font));
   const fontValue = document.getElementById("font-size-value");
-  if (fontValue) fontValue.textContent = String(normalizeFontSize(settings.font));
+  if (fontValue) fontValue.value = String(normalizeFontSize(settings.font));
   document.querySelectorAll("[data-set-lang]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.setLang === currentLang);
   });
@@ -2213,6 +2307,34 @@ if (fontSizeRange) {
   fontSizeRange.addEventListener("change", async () => {
     const size = applyFontSize(fontSizeRange.value);
     await saveSetting("font", size);
+  });
+}
+
+const fontSizeValue = document.getElementById("font-size-value");
+if (fontSizeValue) {
+  fontSizeValue.addEventListener("input", () => {
+    const raw = fontSizeValue.value;
+    if (raw === "") return;
+    const num = Number(raw);
+    if (!Number.isFinite(num) || num < 11 || num > 50) return;
+    applyFontSize(num);
+  });
+  fontSizeValue.addEventListener("change", async () => {
+    const raw = fontSizeValue.value;
+    const num = Number(raw);
+    if (raw === "" || !Number.isFinite(num)) {
+      applyFontSize(normalizeFontSize(localStorage.getItem("alfaris_font_size")));
+      return;
+    }
+    const size = applyFontSize(num);
+    fontSizeValue.value = String(size);
+    await saveSetting("font", size);
+  });
+  fontSizeValue.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      fontSizeValue.blur();
+    }
   });
 }
 
@@ -2592,6 +2714,7 @@ function setLang(lang) {
   renderContent();
   applyTheme();
   renderStreak(streakCount);
+  renderCheckinCalendar();
   renderProfilePage();
   if (guestMode) fillWelcome();
   if (currentUser) loadMembers();
@@ -2608,6 +2731,11 @@ function goToLoginPage() {
 }
 
 function fillWelcome() {
+  const isGuest = !currentUser && guestMode;
+  const topbarLogin = document.getElementById("topbar-login");
+  const topbarAvatar = document.querySelector(".home-topbar .avatar-button");
+  if (topbarLogin) topbarLogin.classList.toggle("hidden", !isGuest);
+  if (topbarAvatar) topbarAvatar.classList.toggle("hidden", isGuest);
   if (!currentUser) {
     if (!guestMode) return;
     const name = translations[currentLang].guestName;
@@ -2637,6 +2765,7 @@ async function loadUser() {
     if (sessionStorage.getItem(GUEST_KEY) === "1") {
       guestMode = true;
       fillWelcome();
+      initCheckin();
       return;
     }
     goToLoginPage();
@@ -2649,6 +2778,7 @@ async function loadUser() {
       if (sessionStorage.getItem(GUEST_KEY) === "1") {
         guestMode = true;
         fillWelcome();
+        initCheckin();
         return;
       }
       goToLoginPage();
@@ -2677,9 +2807,8 @@ async function loadUser() {
     loadStats();
     const notifData = await fetchNotifications();
     if (notifData) updateNotifBadge(notifData.count);
-    if (window.alfarisState) await window.alfarisState.load([STREAK_KEY]);
-    streakCount = updateStreak();
-    renderStreak(streakCount);
+    if (window.alfarisState) await window.alfarisState.load([STREAK_KEY, CHECKIN_KEY]);
+    initCheckin();
   } catch {}
 }
 
@@ -2752,6 +2881,8 @@ async function doLogout() {
 document.querySelectorAll(".logout-button").forEach((button) => {
   button.addEventListener("click", doLogout);
 });
+
+document.getElementById("topbar-login").addEventListener("click", goToLoginPage);
 
 document.getElementById("menu-logout").addEventListener("click", doLogout);
 

@@ -168,72 +168,10 @@
 
   updateFullscreenButton();
 
-  const FONT_MIN = 11;
-  const FONT_MAX = 50;
-  const FONT_STEP = 2;
-  const minusIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
-  const plusIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>';
-
-  const zoomControls = document.createElement("div");
-  zoomControls.className = "zoom-controls";
-  const zoomOutButton = document.createElement("button");
-  zoomOutButton.type = "button";
-  zoomOutButton.id = "zoom-out";
-  zoomOutButton.className = "icon-button zoom-button";
-  zoomOutButton.innerHTML = minusIcon;
-  zoomOutButton.setAttribute("aria-label", "ย่อหน้าจอ");
-  zoomOutButton.title = "ย่อหน้าจอ";
-  const zoomInButton = document.createElement("button");
-  zoomInButton.type = "button";
-  zoomInButton.id = "zoom-in";
-  zoomInButton.className = "icon-button zoom-button";
-  zoomInButton.innerHTML = plusIcon;
-  zoomInButton.setAttribute("aria-label", "ขยายหน้าจอ");
-  zoomInButton.title = "ขยายหน้าจอ";
-  zoomControls.append(zoomOutButton, zoomInButton);
-
-  function clampFontSize(value) {
-    const num = Number(value);
-    if (!Number.isFinite(num)) return 16;
-    return Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(num)));
-  }
-
-  function syncZoomButtons() {
-    const size = clampFontSize(normalize(localStorage.getItem(KEY)));
-    zoomOutButton.disabled = size <= FONT_MIN;
-    zoomInButton.disabled = size >= FONT_MAX;
-  }
-
-  function changeFontSize(delta) {
-    const range = document.getElementById("font-size-range");
-    const current = clampFontSize(range ? range.value : normalize(localStorage.getItem(KEY)));
-    const next = clampFontSize(current + delta);
-    if (next === current) return syncZoomButtons();
-    if (range) {
-      range.value = String(next);
-      range.dispatchEvent(new Event("input", { bubbles: true }));
-      range.dispatchEvent(new Event("change", { bubbles: true }));
-    } else {
-      stateSave(KEY, String(next));
-      document.documentElement.dataset.font = String(next);
-      document.documentElement.style.setProperty("--font-scale", String(next / 16));
-    }
-    syncZoomButtons();
-  }
-
-  zoomOutButton.addEventListener("click", () => changeFontSize(-FONT_STEP));
-  zoomInButton.addEventListener("click", () => changeFontSize(FONT_STEP));
-  document.addEventListener("input", (event) => {
-    if (event.target && event.target.id === "font-size-range") syncZoomButtons();
-  });
-  syncZoomButtons();
-
   const topbarSlot = document.querySelector(".home-topbar .topbar-right") || document.querySelector(".hadith-topbar") || document.querySelector(".signup-card");
   if (topbarSlot) {
-    topbarSlot.appendChild(zoomControls);
     topbarSlot.appendChild(fullscreenButton);
   } else {
-    document.body.appendChild(zoomControls);
     document.body.appendChild(fullscreenButton);
   }
 
@@ -338,7 +276,6 @@
       ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
       : savedTheme;
     document.documentElement.dataset.theme = resolvedTheme;
-    syncZoomButtons();
   }
 
   if (window.alfarisLoggedIn()) {

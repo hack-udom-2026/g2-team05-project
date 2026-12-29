@@ -29,6 +29,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
         <button type="button" class="icon-button" id="theme-button" aria-label="switch theme"></button>
+        <button type="button" class="topbar-login hidden" id="topbar-login" data-i18n="loginBtn">SIGN IN</button>
         <button type="button" class="avatar-button" data-goto="profile" aria-label="Profile">
           <span id="topbar-avatar"></span>
         </button>
@@ -320,6 +321,18 @@
           </div>
         </div>
 
+        <div class="content-card checkin-card" id="checkin-card">
+          <div class="checkin-head">
+            <div>
+              <span class="card-tag" data-i18n="checkinTag">DAILY CHECK-IN</span>
+              <h3 class="checkin-month" id="checkin-month"></h3>
+            </div>
+          </div>
+          <div class="checkin-weekdays" id="checkin-weekdays"></div>
+          <div class="checkin-grid" id="checkin-grid"></div>
+          <p class="checkin-summary" id="checkin-summary"></p>
+        </div>
+
         <!-- เมนูผู้ใช้: แสดงข้อมูลและรายการตั้งค่าไว้ใต้กรอบโปรไฟล์ตลอดเวลา -->
         <div class="menu-below">
           <div class="dropdown user-menu" id="profile-menu">
@@ -536,7 +549,7 @@
               <p class="settings-card-title" data-i18n="fontTitle">FONT SIZE</p>
               <div class="font-slider">
                 <input type="range" id="font-size-range" class="font-range" min="11" max="50" step="1" value="16" aria-label="Font size">
-                <p class="font-slider-meta"><span id="font-size-value">16</span> px</p>
+                <p class="font-slider-meta"><input type="number" id="font-size-value" class="font-number" min="11" max="50" step="1" value="16" inputmode="numeric" aria-label="Font size in pixels"><span>px</span></p>
               </div>
             </div>
           </div>

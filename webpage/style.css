@@ -784,6 +784,33 @@ body.home-body {
   flex-shrink: 0;
 }
 
+.topbar-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--bar-ink-hover);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bar-ink-hover);
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.topbar-login:hover {
+  background: rgba(210, 174, 114, 0.18);
+}
+
+.topbar-login.hidden {
+  display: none;
+}
+
 /* รูปโปรไฟล์มุมขวาบน (กดแล้วไปหน้าข้อมูลผู้ใช้) */
 .avatar-button {
   width: 34px;
@@ -1391,6 +1418,159 @@ a.row-link:hover .row-cta {
   background: #14241f;
   border-color: #14241f;
   color: #e2c186;
+}
+
+/* ===== ตารางเช็กอินการเข้าเว็บรายวัน (กรอบสไตล์ปฏิทินตั้งโต๊ะ) ===== */
+.checkin-card {
+  position: relative;
+  overflow: hidden;
+  margin-top: 12px;
+  padding: 0;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+}
+
+.checkin-card::before,
+.checkin-card::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  z-index: 2;
+  width: 8px;
+  height: 16px;
+  border: 2px solid rgba(20, 36, 31, 0.45);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.settings-section .checkin-card {
+  margin-top: 0;
+}
+
+.checkin-card::before {
+  left: 26px;
+}
+
+.checkin-card::after {
+  right: 26px;
+}
+
+.checkin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 14px 8px;
+  background: linear-gradient(135deg, var(--gold-deep), var(--gold-bright));
+  border-bottom: 1px solid rgba(20, 36, 31, 0.18);
+  color: var(--gold-ink);
+}
+
+.home-page .checkin-card .checkin-head .card-tag {
+  margin-bottom: 2px;
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.checkin-month {
+  margin: 0;
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(15px * var(--font-scale));
+  font-weight: 600;
+  color: var(--gold-ink);
+}
+
+.home-page .checkin-card .checkin-head .checkin-month {
+  color: #ffffff;
+}
+
+.checkin-weekdays,
+.checkin-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.checkin-weekdays {
+  padding: 9px 14px 0;
+  margin-bottom: 4px;
+}
+
+.checkin-grid {
+  padding: 0 14px;
+}
+
+.checkin-weekdays span {
+  text-align: center;
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(11px * var(--font-scale));
+  font-weight: 600;
+  color: var(--text-label);
+}
+
+.checkin-day {
+  position: relative;
+  width: 100%;
+  max-width: 32px;
+  aspect-ratio: 1 / 1;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  background: var(--card-bg-deep);
+  color: var(--text-soft);
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 600;
+}
+
+.checkin-day.empty {
+  background: transparent;
+  border-color: transparent;
+}
+
+.checkin-day.future {
+  opacity: 0.45;
+}
+
+.checkin-day.today {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  box-shadow: 0 0 0 2px rgba(210, 174, 114, 0.22);
+}
+
+.checkin-day.checked {
+  background: linear-gradient(135deg, var(--gold-deep), var(--gold-bright));
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+
+.checkin-day.checked .checkin-num {
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 5px;
+  font-size: calc(8px * var(--font-scale));
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.checkin-mark {
+  font-size: calc(15px * var(--font-scale));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.checkin-summary {
+  margin: 7px 14px 11px;
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(12px * var(--font-scale));
+  color: var(--text-muted);
 }
 
 /* เนื้อหาประจำวัน */
@@ -3855,10 +4035,32 @@ textarea.settings-input {
 .font-slider-meta {
   margin: 0;
   min-width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
   text-align: end;
   font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   color: var(--gold);
+}
+
+.font-number {
+  width: 52px;
+  background: var(--card-bg-deep);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 5px 6px;
+  color: var(--gold);
+  font-family: inherit;
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 600;
+  text-align: center;
+}
+
+.font-number:focus {
+  outline: none;
+  border-color: var(--gold);
 }
 
 /* ภาษา */
@@ -5405,52 +5607,7 @@ textarea.settings-input {
   height: 20px;
 }
 
-/* ===== ปุ่มขยาย/ย่อหน้าจอ (ใช้ได้ทุกหน้า) ===== */
-.zoom-controls {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.zoom-button {
-  width: 34px;
-  height: 34px;
-  min-height: 34px;
-  padding: 0;
-}
-
-.zoom-button svg {
-  width: 16px;
-  height: 16px;
-  display: block;
-}
-
-.zoom-button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.home-topbar .zoom-button,
-.hadith-topbar .zoom-button {
-  background: transparent;
-  border-color: var(--bar-border);
-  color: var(--bar-ink);
-}
-
-.home-topbar .zoom-button:hover,
-.hadith-topbar .zoom-button:hover {
-  border-color: var(--bar-ink-hover);
-  color: var(--bar-ink-hover);
-}
-
-.home-topbar .zoom-button:disabled,
-.hadith-topbar .zoom-button:disabled {
-  border-color: var(--bar-border);
-  color: var(--bar-ink);
-}
-
-/* แถบด้านบนโปร่งแสง */
+/* แถบด้านบนกระจกใส เบลอเนื้อหาที่เลื่อนผ่าน */
 .home-topbar,
 .hadith-topbar {
   position: sticky;
@@ -5459,11 +5616,11 @@ textarea.settings-input {
   width: calc(100% - 16px);
   margin: 6px 8px 14px;
   padding: 8px 12px;
-  background: color-mix(in srgb, var(--card-bg) 4%, transparent);
-  border: 1px solid var(--card-border);
+  background: var(--bar-bg);
+  border: 1px solid var(--bar-border);
   border-radius: 18px;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
 }
 
 .home-topbar .fullscreen-toggle,
@@ -5510,29 +5667,6 @@ textarea.settings-input {
 .signup-card .fullscreen-toggle svg {
   width: 15px;
   height: 15px;
-}
-
-.signup-card .zoom-controls {
-  position: absolute;
-  top: 16px;
-  inset-inline-start: 60px;
-  gap: 4px;
-}
-
-.signup-card .zoom-controls .icon-button {
-  position: static;
-  width: 30px;
-  height: 30px;
-  min-height: 30px;
-  background: transparent;
-  border-color: var(--card-border);
-  color: var(--text-label);
-  box-shadow: none;
-}
-
-.signup-card .zoom-controls .icon-button svg {
-  width: 14px;
-  height: 14px;
 }
 
 /* ===== เลือกตำแหน่งรูปโปรไฟล์ (ลากรูปในวงกลม) ===== */
@@ -5983,13 +6117,13 @@ button,
   background: #8a9a91;
 }
 
-/* ===== แถบด้านบน: ธีมมืดเป็นแถบสว่าง ธีมสว่างเป็นแถบมืด ===== */
+/* ===== แถบด้านบนแบบกระจกใส ===== */
 .home-topbar,
 .hadith-topbar {
-  --bar-bg: rgba(246, 239, 220, 0.35);
-  --bar-border: rgba(246, 239, 220, 0.5);
-  --bar-ink: #14241f;
-  --bar-ink-hover: #6f5524;
+  --bar-bg: rgba(12, 25, 19, 0.18);
+  --bar-border: rgba(255, 255, 255, 0.2);
+  --bar-ink: #e9f0ea;
+  --bar-ink-hover: #e2c186;
   background: var(--bar-bg);
   border-color: var(--bar-border);
 }
@@ -6019,19 +6153,19 @@ button,
 
 :root[data-theme="light"] .home-topbar,
 :root[data-theme="light"] .hadith-topbar {
-  --bar-bg: rgba(18, 36, 29, 0.4);
-  --bar-border: rgba(233, 240, 234, 0.35);
-  --bar-ink: #e9f0ea;
-  --bar-ink-hover: #e2c186;
+  --bar-bg: rgba(255, 255, 255, 0.18);
+  --bar-border: rgba(20, 50, 38, 0.2);
+  --bar-ink: #14241f;
+  --bar-ink-hover: #9a7433;
 }
 
 @media (prefers-color-scheme: light) {
   :root[data-theme="system"] .home-topbar,
   :root[data-theme="system"] .hadith-topbar {
-    --bar-bg: rgba(18, 36, 29, 0.4);
-    --bar-border: rgba(233, 240, 234, 0.35);
-    --bar-ink: #e9f0ea;
-    --bar-ink-hover: #e2c186;
+    --bar-bg: rgba(255, 255, 255, 0.18);
+    --bar-border: rgba(20, 50, 38, 0.2);
+    --bar-ink: #14241f;
+    --bar-ink-hover: #9a7433;
   }
 }
 
@@ -6066,28 +6200,15 @@ button,
     min-height: 30px;
   }
 
+  .topbar-login {
+    height: 30px;
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: calc(11px * var(--font-scale));
+  }
+
   .hadith-topbar {
     gap: 8px;
-  }
-
-  .zoom-controls {
-    gap: 3px;
-  }
-
-  .zoom-button {
-    width: 30px;
-    height: 30px;
-    min-height: 30px;
-  }
-
-  .signup-card .zoom-controls {
-    inset-inline-start: 56px;
-  }
-
-  .signup-card .zoom-controls .icon-button {
-    width: 27px;
-    height: 30px;
-    min-height: 30px;
   }
 
   .signup-card .lang-switch {
@@ -6117,18 +6238,11 @@ button,
     min-height: 28px;
   }
 
-  .zoom-button {
-    width: 28px;
+  .topbar-login {
     height: 28px;
     min-height: 28px;
-  }
-
-  .signup-card .zoom-controls {
-    inset-inline-start: 52px;
-  }
-
-  .signup-card .zoom-controls .icon-button {
-    width: 24px;
+    padding: 0 7px;
+    font-size: calc(10px * var(--font-scale));
   }
 
   .signup-card .lang-switch button {
