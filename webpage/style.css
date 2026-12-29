@@ -926,12 +926,16 @@ body.home-body {
   display: block;
 }
 
-.tab-panel.active.slide-left {
+.home-page.slide-left {
   animation: tab-slide-left 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-.tab-panel.active.slide-right {
+.home-page.slide-right {
   animation: tab-slide-right 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+body.home-body {
+  overflow-x: hidden;
 }
 
 @keyframes tab-slide-left {

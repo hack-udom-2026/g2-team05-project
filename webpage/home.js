@@ -725,12 +725,17 @@ function setTab(name, slideDir) {
   }
   document.querySelectorAll(".tab-panel").forEach((panel) => {
     panel.classList.remove("slide-left", "slide-right");
-    const active = panel.id === "panel-" + name;
-    panel.classList.toggle("active", active);
-    if (active && slideDir) panel.classList.add("slide-" + slideDir);
+    panel.classList.toggle("active", panel.id === "panel-" + name);
   });
+  const page = document.getElementById("home-card");
+  page.classList.remove("slide-left", "slide-right");
+  if (slideDir) {
+    void page.offsetWidth;
+    page.classList.add("slide-" + slideDir);
+  }
   setNav(name);
   updateMenuActive();
+  document.getElementById("home-header").classList.toggle("compact", name === "profile" || name === "settings");
   window.scrollTo({ top: 0 });
   if (name === "search") {
     setTimeout(() => document.getElementById("search-input").focus(), 200);
@@ -818,6 +823,7 @@ let swipeDir = 0;
 let swipeWidth = 0;
 let swipeAxis = null;
 let swipeDragging = false;
+let swipeChrome = [];
 
 function canSwipeFrom(target) {
   if (!target.closest(".tab-panels")) return null;
@@ -853,6 +859,14 @@ function cleanupSwipeDrag() {
     container.style.height = "";
     container.style.position = "";
   }
+  swipeChrome.forEach(({ el, clone }) => {
+    if (el) {
+      el.style.transform = "";
+      el.style.transition = "";
+    }
+    if (clone) clone.remove();
+  });
+  swipeChrome = [];
   swipeDragging = false;
   swipeNeighbor = null;
   swipePanel = null;
@@ -881,6 +895,30 @@ function startSwipeDrag(dx) {
   if (swipeNeighbor) {
     swipeNeighbor.style.transform = "translateX(" + (swipeDir * swipeWidth) + "px)";
   }
+  swipeChrome = [".home-topbar", ".home-header"]
+    .map((sel) => document.querySelector(sel))
+    .filter(Boolean)
+    .map((el) => {
+      const rect = el.getBoundingClientRect();
+      let clone = null;
+      if (swipeNeighbor) {
+        clone = el.cloneNode(true);
+        clone.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+        clone.removeAttribute("id");
+        clone.style.position = "fixed";
+        clone.style.left = rect.left + "px";
+        clone.style.top = rect.top + "px";
+        clone.style.width = rect.width + "px";
+        clone.style.margin = "0";
+        clone.style.pointerEvents = "none";
+        clone.style.zIndex = "5";
+        clone.style.transition = "none";
+        clone.style.transform = "translateX(" + (swipeDir * swipeWidth) + "px)";
+        document.body.appendChild(clone);
+      }
+      el.style.transition = "none";
+      return { el, clone };
+    });
   swipeDragging = true;
 }
 
@@ -892,6 +930,10 @@ function updateSwipeDrag(dx) {
   } else {
     swipePanel.style.transform = "translateX(" + dx * 0.25 + "px)";
   }
+  swipeChrome.forEach(({ el, clone }) => {
+    el.style.transform = "translateX(" + (swipeNeighbor ? dx : dx * 0.25) + "px)";
+    if (clone) clone.style.transform = "translateX(" + (swipeDir * swipeWidth + dx) + "px)";
+  });
 }
 
 function finishSwipeDrag(dx) {
@@ -911,6 +953,18 @@ function finishSwipeDrag(dx) {
     if (panel) panel.style.transform = "translateX(0px)";
     if (neighbor) neighbor.style.transform = "translateX(" + (dir * swipeWidth) + "px)";
   }
+  swipeChrome.forEach(({ el, clone }) => {
+    const timing = "transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1)";
+    el.style.transition = timing;
+    if (clone) clone.style.transition = timing;
+    if (shouldSwitch) {
+      el.style.transform = "translateX(" + (-dir * swipeWidth) + "px)";
+      if (clone) clone.style.transform = "translateX(0px)";
+    } else {
+      el.style.transform = "translateX(0px)";
+      if (clone) clone.style.transform = "translateX(" + (dir * swipeWidth) + "px)";
+    }
+  });
 
   let done = false;
   const once = () => {
