@@ -938,7 +938,8 @@ body.home-body {
   animation: tab-slide-right 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-body.home-body {
+body.home-body,
+body.hadith-body {
   overflow-x: clip;
 }
 
@@ -5420,19 +5421,81 @@ textarea.settings-input {
 .home-topbar,
 .hadith-topbar {
   position: sticky;
-  top: 8px;
+  top: 0;
   z-index: 20;
-  padding: 8px 10px;
-  padding-right: 56px;
+  width: 100vw;
+  max-width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 24px 8px;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 18px;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
+.home-topbar {
+  margin-top: -20px;
+}
+
+.hadith-topbar {
+  margin-top: -18px;
+  padding-inline: max(16px, calc((100vw - 720px) / 2 + 16px));
+}
+
+@media (max-width: 480px) {
+  .home-topbar {
+    margin-top: -16px;
+    padding-inline: 16px;
+  }
+
+  .hadith-topbar {
+    margin-top: -14px;
+    padding-inline: 12px;
+  }
+}
+
+.home-topbar .fullscreen-toggle,
+.hadith-topbar .fullscreen-toggle {
+  position: static;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: transparent;
+  border-color: var(--card-border);
+  color: var(--text-label);
+  box-shadow: none;
+}
+
+.home-topbar .fullscreen-toggle svg,
+.hadith-topbar .fullscreen-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
 .signup-card .lang-switch {
   inset-inline-end: 64px;
+}
+
+.signup-card .fullscreen-toggle {
+  position: absolute;
+  top: 16px;
+  right: auto;
+  inset-inline-end: 16px;
+  width: 38px;
+  height: 30px;
+  background: transparent;
+  border-color: var(--card-border);
+  color: var(--text-label);
+  box-shadow: none;
+}
+
+.signup-card .fullscreen-toggle svg {
+  width: 15px;
+  height: 15px;
 }
 
 /* ===== เลือกตำแหน่งรูปโปรไฟล์ (ลากรูปในวงกลม) ===== */
@@ -5881,4 +5944,106 @@ button,
 
 :root[data-theme="light"] .home-indicator {
   background: #8a9a91;
+}
+
+/* ===== แถบด้านบนสลับสีตามธีม: ธีมมืด = แถบสว่าง, ธีมสว่าง = แถบมืด ===== */
+.home-topbar,
+.hadith-topbar {
+  --bar-bg: rgba(246, 239, 220, 0.97);
+  --bar-border: rgba(20, 36, 31, 0.22);
+  --bar-ink: #14241f;
+  --bar-ink-hover: #8a6f3c;
+  background: var(--bar-bg);
+  border-color: var(--bar-border);
+}
+
+.home-topbar .lang-switch button,
+.home-topbar .icon-button,
+.home-topbar .avatar-button,
+.home-topbar .fullscreen-toggle,
+.hadith-topbar .icon-button,
+.hadith-topbar .fullscreen-toggle,
+.hadith-topbar .hadith-title,
+.hadith-topbar .hadith-count {
+  color: var(--bar-ink);
+  border-color: var(--bar-border);
+}
+
+.home-topbar .avatar-button {
+  background: transparent;
+}
+
+.home-topbar .lang-switch button:hover,
+.home-topbar .lang-switch button.active,
+.home-topbar .icon-button:hover,
+.home-topbar .avatar-button:hover,
+.home-topbar .fullscreen-toggle:hover,
+.hadith-topbar .icon-button:hover,
+.hadith-topbar .fullscreen-toggle:hover {
+  color: var(--bar-ink-hover);
+  border-color: var(--bar-ink-hover);
+}
+
+:root[data-theme="light"] .home-topbar,
+:root[data-theme="light"] .hadith-topbar {
+  --bar-bg: rgba(18, 36, 29, 0.96);
+  --bar-border: rgba(210, 174, 114, 0.45);
+  --bar-ink: #e9f0ea;
+  --bar-ink-hover: #e2c186;
+}
+
+:root[data-theme="light"] .home-topbar .lang-switch button,
+:root[data-theme="light"] .home-topbar .icon-button,
+:root[data-theme="light"] .home-topbar .avatar-button,
+:root[data-theme="light"] .home-topbar .fullscreen-toggle,
+:root[data-theme="light"] .hadith-topbar .icon-button,
+:root[data-theme="light"] .hadith-topbar .fullscreen-toggle,
+:root[data-theme="light"] .hadith-topbar .hadith-title,
+:root[data-theme="light"] .hadith-topbar .hadith-count {
+  color: var(--bar-ink);
+  border-color: var(--bar-border);
+}
+
+:root[data-theme="light"] .home-topbar .lang-switch button:hover,
+:root[data-theme="light"] .home-topbar .lang-switch button.active,
+:root[data-theme="light"] .home-topbar .icon-button:hover,
+:root[data-theme="light"] .home-topbar .avatar-button:hover,
+:root[data-theme="light"] .home-topbar .fullscreen-toggle:hover,
+:root[data-theme="light"] .hadith-topbar .icon-button:hover,
+:root[data-theme="light"] .hadith-topbar .fullscreen-toggle:hover {
+  color: var(--bar-ink-hover);
+  border-color: var(--bar-ink-hover);
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] .home-topbar,
+  :root[data-theme="system"] .hadith-topbar {
+    --bar-bg: rgba(18, 36, 29, 0.96);
+    --bar-border: rgba(210, 174, 114, 0.45);
+    --bar-ink: #e9f0ea;
+    --bar-ink-hover: #e2c186;
+  }
+
+  :root[data-theme="system"] .home-topbar .lang-switch button,
+  :root[data-theme="system"] .home-topbar .icon-button,
+  :root[data-theme="system"] .home-topbar .avatar-button,
+  :root[data-theme="system"] .home-topbar .fullscreen-toggle,
+  :root[data-theme="system"] .hadith-topbar .icon-button,
+  :root[data-theme="system"] .hadith-topbar .fullscreen-toggle,
+  :root[data-theme="system"] .hadith-topbar .hadith-title,
+  :root[data-theme="system"] .hadith-topbar .hadith-count {
+    color: var(--bar-ink);
+    border-color: var(--bar-border);
+  }
+
+  :root[data-theme="system"] .home-topbar .lang-switch button:hover,
+  :root[data-theme="system"] .home-topbar .lang-switch button.active,
+  :root[data-theme="system"] .home-topbar .icon-button:hover,
+  :root[data-theme="system"] .home-topbar .avatar-button:hover,
+  :root[data-theme="system"] .home-topbar .fullscreen-toggle:hover,
+  :root[data-theme="system"] .hadith-topbar .icon-button:hover,
+  :root[data-theme="system"] .hadith-topbar .fullscreen-toggle:hover {
+    color: var(--bar-ink-hover);
+    border-color: var(--bar-ink-hover);
+  }
 }
