@@ -47,19 +47,6 @@
   color: #a9c2b4;
 }
 
-:root[data-theme="light"] .home-topbar .lang-switch button,
-:root[data-theme="light"] .home-topbar .icon-button {
-  color: #22312a;
-  border-color: rgba(34, 49, 42, 0.45);
-}
-
-:root[data-theme="light"] .home-topbar .lang-switch button:hover,
-:root[data-theme="light"] .home-topbar .lang-switch button.active,
-:root[data-theme="light"] .home-topbar .icon-button:hover {
-  color: #8a6f3c;
-  border-color: #b8945a;
-}
-
 /* ตามระบบ: ใช้ธีมสว่างเมื่อเครื่องตั้งค่าไว้ */
 @media (prefers-color-scheme: light) {
   :root[data-theme="system"] {
@@ -86,18 +73,6 @@
     color: #a9c2b4;
   }
 
-  :root[data-theme="system"] .home-topbar .lang-switch button,
-  :root[data-theme="system"] .home-topbar .icon-button {
-    color: #22312a;
-    border-color: rgba(34, 49, 42, 0.45);
-  }
-
-  :root[data-theme="system"] .home-topbar .lang-switch button:hover,
-  :root[data-theme="system"] .home-topbar .lang-switch button.active,
-  :root[data-theme="system"] .home-topbar .icon-button:hover {
-    color: #8a6f3c;
-    border-color: #b8945a;
-  }
 }
 
 * {
@@ -5417,7 +5392,7 @@ textarea.settings-input {
   height: 20px;
 }
 
-/* แถบด้านบนโปร่งแสง + เว้นที่มุมขวาบนไว้ให้ปุ่มเต็มจอ */
+/* แถบด้านบนโปร่งแสง */
 .home-topbar,
 .hadith-topbar {
   position: sticky;
@@ -5425,7 +5400,7 @@ textarea.settings-input {
   z-index: 20;
   width: calc(100% - 16px);
   margin: 6px 8px 14px;
-  padding: 8px 52px 8px 12px;
+  padding: 8px 12px;
   background: color-mix(in srgb, var(--card-bg) 4%, transparent);
   border: 1px solid var(--card-border);
   border-radius: 18px;
@@ -5433,8 +5408,50 @@ textarea.settings-input {
   backdrop-filter: blur(4px);
 }
 
+.home-topbar .fullscreen-toggle,
+.hadith-topbar .fullscreen-toggle {
+  position: static;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: transparent;
+  border-color: var(--bar-border);
+  color: var(--bar-ink);
+  box-shadow: none;
+}
+
+.home-topbar .fullscreen-toggle:hover,
+.hadith-topbar .fullscreen-toggle:hover {
+  border-color: var(--bar-ink-hover);
+  color: var(--bar-ink-hover);
+}
+
+.home-topbar .fullscreen-toggle svg,
+.hadith-topbar .fullscreen-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
 .signup-card .lang-switch {
   inset-inline-end: 64px;
+}
+
+.signup-card .fullscreen-toggle {
+  position: absolute;
+  top: 16px;
+  right: auto;
+  inset-inline-end: 16px;
+  width: 38px;
+  height: 30px;
+  background: transparent;
+  border-color: var(--card-border);
+  color: var(--text-label);
+  box-shadow: none;
+}
+
+.signup-card .fullscreen-toggle svg {
+  width: 15px;
+  height: 15px;
 }
 
 /* ===== เลือกตำแหน่งรูปโปรไฟล์ (ลากรูปในวงกลม) ===== */
@@ -5883,4 +5900,56 @@ button,
 
 :root[data-theme="light"] .home-indicator {
   background: #8a9a91;
+}
+
+/* ===== แถบด้านบน: ธีมมืดเป็นแถบสว่าง ธีมสว่างเป็นแถบมืด ===== */
+.home-topbar,
+.hadith-topbar {
+  --bar-bg: rgba(246, 239, 220, 0.35);
+  --bar-border: rgba(246, 239, 220, 0.5);
+  --bar-ink: #14241f;
+  --bar-ink-hover: #6f5524;
+  background: var(--bar-bg);
+  border-color: var(--bar-border);
+}
+
+.home-topbar .lang-switch button,
+.home-topbar .icon-button,
+.home-topbar .avatar-button,
+.hadith-topbar .icon-button,
+.hadith-topbar .hadith-title,
+.hadith-topbar .hadith-count {
+  color: var(--bar-ink);
+  border-color: var(--bar-border);
+}
+
+.home-topbar .avatar-button {
+  background: transparent;
+}
+
+.home-topbar .lang-switch button:hover,
+.home-topbar .lang-switch button.active,
+.home-topbar .icon-button:hover,
+.home-topbar .avatar-button:hover,
+.hadith-topbar .icon-button:hover {
+  color: var(--bar-ink-hover);
+  border-color: var(--bar-ink-hover);
+}
+
+:root[data-theme="light"] .home-topbar,
+:root[data-theme="light"] .hadith-topbar {
+  --bar-bg: rgba(18, 36, 29, 0.4);
+  --bar-border: rgba(233, 240, 234, 0.35);
+  --bar-ink: #e9f0ea;
+  --bar-ink-hover: #e2c186;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] .home-topbar,
+  :root[data-theme="system"] .hadith-topbar {
+    --bar-bg: rgba(18, 36, 29, 0.4);
+    --bar-border: rgba(233, 240, 234, 0.35);
+    --bar-ink: #e9f0ea;
+    --bar-ink-hover: #e2c186;
+  }
 }
