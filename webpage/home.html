@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="home-body">
@@ -69,6 +69,7 @@
             <div class="welcome-info">
               <p class="welcome-salam">السلام عليكم</p>
               <h3 class="welcome-name" id="welcome-name"></h3>
+              <p class="welcome-greeting" data-i18n="welcomeBack">Welcome back to AL-FARIS</p>
               <p class="welcome-date" id="welcome-date"></p>
             </div>
             <div class="streak-badge hidden" id="streak-badge" title="streak">
@@ -199,10 +200,10 @@
         </div>
 
         <a class="content-card hadith-library-link study-library-link" href="study.html">
-          <span class="card-tag">คลังของฉัน</span>
-          <span class="card-title">คลังคำศัพท์และหะดีษของฉัน</span>
-          <span class="library-desc">ดู เพิ่ม แก้ไข และลบคำศัพท์หรือหะดีษที่คุณบันทึกไว้</span>
-          <span class="card-cta">เปิดคลังของฉัน →</span>
+          <span class="card-tag" data-i18n="studyCardTag">คลังของฉัน</span>
+          <span class="card-title" data-i18n="studyCardTitle">คลังคำศัพท์และหะดีษของฉัน</span>
+          <span class="library-desc" data-i18n="studyCardDesc">ดู เพิ่ม แก้ไข และลบคำศัพท์หรือหะดีษที่คุณบันทึกไว้</span>
+          <span class="card-cta" data-i18n="studyCardCta">เปิดคลังของฉัน →</span>
         </a>
 
         <h2 class="section-title" data-i18n="membersTitle">MEMBERS</h2>
@@ -214,7 +215,7 @@
         <div class="alphabet-poster" id="alphabet-poster">
           <div class="poster-head">
             <p class="poster-ar-title" dir="rtl" lang="ar">الحروف الهجائية</p>
-            <p class="poster-en-title">ARABIC ALPHABET</p>
+            <p class="poster-en-title" data-i18n="posterAlphabetTitle">ARABIC ALPHABET</p>
           </div>
           <div class="poster-grid" id="alphabet-list"></div>
           <p class="poster-foot">AL-FARIS</p>
@@ -222,21 +223,21 @@
         <div class="diacritics-poster" id="diacritics-poster">
           <div class="dposter-head">
             <p class="dposter-ar-title" dir="rtl" lang="ar">الحَرَكَاتُ فِي اللُّغَةِ الْعَرَبِيَّةِ</p>
-            <p class="dposter-en-title">ARABIC DIACRITICS &amp; VOWELS</p>
-            <p class="dposter-th-title">สระและสัญลักษณ์ในภาษาอาหรับ</p>
+            <p class="dposter-en-title" data-i18n="posterDiacriticsTitle">ARABIC DIACRITICS &amp; VOWELS</p>
+            <p class="dposter-th-title" data-i18n="posterDiacriticsTitle">สระและสัญลักษณ์ในภาษาอาหรับ</p>
           </div>
           <div id="diacritics-sections"></div>
-          <p class="dposter-sec-title"><span dir="rtl" lang="ar">أَمْثِلَةٌ عَمَلِيَّةٌ</span><span>ตัวอย่างการอ่าน ด้วยตัว ب</span></p>
+          <p class="dposter-sec-title"><span dir="rtl" lang="ar">أَمْثِلَةٌ عَمَلِيَّةٌ</span><span data-i18n="posterExamplesTitle">ตัวอย่างการอ่าน ด้วยตัว ب</span></p>
           <div class="dposter-ex-row" id="diacritics-examples"></div>
           <p class="dposter-foot">AL-FARIS</p>
         </div>
         <h2 class="section-title" data-i18n="vocabTitle">VOCABULARY</h2>
         <div class="vocab-grid" id="vocab-preview"></div>
         <a class="content-card hadith-library-link" href="vocab.html">
-          <span class="card-tag">คลังคำศัพท์</span>
-          <span class="card-title">คำศัพท์ภาษาอาหรับ 180 คำ</span>
-          <span class="library-desc">9 หมวด หมวดละ 20 คำ พร้อมเครื่องหมายสระและคำแปลไทยทุกคำ</span>
-          <span class="card-cta">ดูคำศัพท์ทั้งหมด →</span>
+          <span class="card-tag" data-i18n="vocabLibTag">คลังคำศัพท์</span>
+          <span class="card-title" data-i18n="vocabLibTitle">คำศัพท์ภาษาอาหรับ 180 คำ</span>
+          <span class="library-desc" data-i18n="vocabLibDesc">9 หมวด หมวดละ 20 คำ พร้อมเครื่องหมายสระและคำแปลไทยทุกคำ</span>
+          <span class="card-cta" data-i18n="vocabLibCta">ดูคำศัพท์ทั้งหมด →</span>
         </a>
         <h2 class="section-title" data-i18n="grammarTitle">GRAMMAR</h2>
         <ul class="lesson-list" id="grammar-list"></ul>
@@ -249,10 +250,10 @@
       <!-- แท็บเรียนหะดีษ -->
       <section class="tab-panel" id="panel-hadith">
         <a class="content-card hadith-library-link" href="hadith.html">
-          <span class="card-tag">คลังฮะดีษ</span>
-          <span class="card-title">คลังฮะดีษ 50 ฮะดีษ</span>
-          <span class="library-desc">อ่าน ค้นหา ฝึกท่องจำ และติดตามความคืบหน้าของคุณเอง</span>
-          <span class="card-cta">เปิดคลังฮะดีษ →</span>
+          <span class="card-tag" data-i18n="hadithLibTag">คลังฮะดีษ</span>
+          <span class="card-title" data-i18n="hadithLibTitle">คลังฮะดีษ 50 ฮะดีษ</span>
+          <span class="library-desc" data-i18n="hadithLibDesc">อ่าน ค้นหา ฝึกท่องจำ และติดตามความคืบหน้าของคุณเอง</span>
+          <span class="card-cta" data-i18n="hadithLibCta">เปิดคลังฮะดีษ →</span>
         </a>
         <h2 class="section-title" data-i18n="hadithTitle">SELECTED HADITH</h2>
         <div class="hadith-stack" id="hadith-list"></div>
@@ -429,6 +430,10 @@
                   <label class="photo-pick" for="set-avatar-input" data-i18n="photoPick">CHOOSE FROM DEVICE</label>
                   <input type="file" id="set-avatar-input" accept="image/*" hidden>
                 </div>
+              </div>
+              <div class="avatar-crop hidden" id="set-avatar-crop">
+                <p class="avatar-crop-hint" data-i18n="avatarCropHint">Drag the photo to choose the part shown as your profile</p>
+                <div class="avatar-crop-box" id="set-avatar-crop-box"></div>
               </div>
               <p class="settings-label" data-i18n="labelCover">COVER PHOTO</p>
               <div class="photo-row">
@@ -653,6 +658,10 @@
           <input type="file" id="photo-input" accept="image/*" hidden>
           <button type="button" class="photo-remove hidden" id="photo-remove" data-i18n="photoRemove">REMOVE</button>
         </div>
+      </div>
+      <div class="avatar-crop hidden" id="photo-crop">
+        <p class="avatar-crop-hint" data-i18n="avatarCropHint">Drag the photo to choose the part shown as your profile</p>
+        <div class="avatar-crop-box" id="photo-crop-box"></div>
       </div>
       <p class="sheet-label" data-i18n="labelAvatarColor">AVATAR COLOR</p>
       <div class="color-row" id="avatar-color-row">

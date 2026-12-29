@@ -6,9 +6,9 @@
   --page-bg: #070f0c;
   --page-bg-center: #163a2e;
   --fade-end: 68%;
-  --card-bg: #14241f;
-  --card-bg-deep: #0c1913;
-  --card-border: rgba(255, 255, 255, 0.45);
+  --card-bg: rgba(20, 36, 31, 0.64);
+  --card-bg-deep: rgba(12, 25, 19, 0.6);
+  --card-border: rgba(255, 255, 255, 0.15);
   --text-strong: #e9f0ea;
   --text-soft: #a9c2b4;
   --text-muted: #8faea0;
@@ -27,7 +27,7 @@
   --page-bg: #d7e6d5;
   --page-bg-center: #1b4433;
   --fade-end: 62%;
-  --card-border: #24453a;
+  --card-border: rgba(36, 69, 58, 0.45);
 }
 
 /* ข้อความ/ปุ่มที่อยู่บนพื้นหลังโดยตรง (นอกการ์ด) ใช้สีอ่อนเพราะกลางจอเป็นเขียวเข้ม */
@@ -111,7 +111,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 24px 16px;
-  font-family: "Inter", "Noto Sans Thai", "Amiri", sans-serif;
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
   color: var(--text-strong);
   background-color: var(--page-bg);
 }
@@ -130,7 +130,7 @@ body::before {
 
 /* ===== อักษรวิจิตรอาหรับเรืองแสง (หน้าสมัคร/เข้าสู่ระบบ) ===== */
 body {
-  background-color: #061a14;
+  background-color: var(--page-bg);
 }
 
 body::before {
@@ -184,7 +184,9 @@ body::before {
 }
 
 .signup-page .signup-card {
-  background: rgba(12, 28, 23, 0.84);
+  background: var(--card-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .signup-card {
@@ -194,14 +196,14 @@ body::before {
   max-width: 420px;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 20px;
+  border-radius: 26px;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
   padding: 42px 36px 30px;
   text-align: center;
 }
 
 .lang-ar {
-  font-family: "Amiri", "Noto Sans Thai", sans-serif;
+  font-family: "Amiri", "Inter", "IBM Plex Sans Thai", serif;
 }
 
 .lang-switch {
@@ -217,7 +219,7 @@ body::before {
   background: transparent;
   color: var(--text-label);
   font-family: inherit;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   padding: 4px 10px;
   border-radius: 999px;
   cursor: pointer;
@@ -330,7 +332,7 @@ body::before {
 
 .site-name {
   margin: 0;
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
   font-size: calc(34px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 0.35em;
@@ -340,7 +342,7 @@ body::before {
 
 .site-subtitle {
   margin: 6px 0 0;
-  font-size: calc(10px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   letter-spacing: 0.32em;
   padding-inline-start: 0.32em;
   color: var(--gold);
@@ -348,15 +350,15 @@ body::before {
 
 .form-title {
   margin: 26px 0 0;
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(27px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(28px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
 
 .form-subtitle {
   margin: 6px 0 24px;
-  font-size: calc(13.5px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -365,7 +367,7 @@ body::before {
   gap: 4px;
   background: var(--card-bg-deep);
   border: 1px solid var(--card-border);
-  border-radius: 12px;
+  border-radius: 18px;
   padding: 4px;
   margin: 0 0 22px;
 }
@@ -376,11 +378,11 @@ body::before {
   background: transparent;
   color: var(--text-label);
   font-family: inherit;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.6px;
   padding: 10px 6px;
-  border-radius: 9px;
+  border-radius: 15px;
   cursor: pointer;
   transition: background 0.3s, color 0.3s;
 }
@@ -404,7 +406,7 @@ form {
 
 .field > label {
   display: block;
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 500;
   letter-spacing: 1.6px;
   color: var(--text-label);
@@ -419,10 +421,10 @@ form {
   width: 100%;
   background: var(--card-bg-deep);
   border: 1px solid var(--card-border);
-  border-radius: 10px;
+  border-radius: 16px;
   color: var(--text-strong);
   font-family: inherit;
-  font-size: calc(15px * var(--font-scale));
+  font-size: calc(16px * var(--font-scale));
   padding: 12px 14px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -461,7 +463,7 @@ form {
 
 .error {
   display: none;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--error-text);
   margin-top: 6px;
 }
@@ -475,7 +477,7 @@ form {
   align-items: flex-start;
   gap: 10px;
   cursor: pointer;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-soft);
 }
 
@@ -496,10 +498,10 @@ form {
   background: var(--gold);
   color: var(--gold-ink);
   border: none;
-  border-radius: 10px;
+  border-radius: 16px;
   padding: 14px;
   font-family: inherit;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 2.4px;
   cursor: pointer;
@@ -531,7 +533,7 @@ form {
   padding: 10px;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
@@ -565,7 +567,7 @@ form {
 .form-message {
   display: none;
   margin: 14px 0 0;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   color: var(--gold);
 }
 
@@ -579,8 +581,8 @@ form {
 
 .welcome-text {
   margin: 0 0 16px;
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(22px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(24px * var(--font-scale));
   color: var(--text-strong);
 }
 
@@ -593,10 +595,10 @@ form {
   background: transparent;
   color: var(--gold);
   border: 1px solid var(--gold);
-  border-radius: 10px;
+  border-radius: 16px;
   padding: 12px;
   font-family: inherit;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 2.4px;
   cursor: pointer;
@@ -610,7 +612,7 @@ form {
 
 .members-title {
   margin: 20px 0 8px;
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 500;
   letter-spacing: 1.6px;
   color: var(--text-label);
@@ -632,7 +634,7 @@ form {
   gap: 10px;
   padding: 8px 2px;
   border-bottom: 1px solid var(--card-border);
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
 }
 
 .members-list li:last-child {
@@ -645,12 +647,12 @@ form {
 
 .member-email {
   color: var(--text-muted);
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
 }
 
 .signin-text {
   margin: 22px 0 0;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -764,11 +766,11 @@ form {
   }
 
   .site-name {
-    font-size: calc(29px * var(--font-scale));
+    font-size: calc(30px * var(--font-scale));
   }
 
   .form-title {
-    font-size: calc(24px * var(--font-scale));
+    font-size: calc(26px * var(--font-scale));
   }
 }
 
@@ -812,7 +814,7 @@ body.home-body {
   background: var(--card-bg);
   border: 1px solid var(--gold);
   color: var(--gold);
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
   font-size: calc(16px * var(--font-scale));
   font-weight: 700;
   display: flex;
@@ -881,14 +883,14 @@ body.home-body {
 }
 
 .home-header.compact .site-name {
-  font-size: calc(20px * var(--font-scale));
+  font-size: calc(22px * var(--font-scale));
   letter-spacing: 0.22em;
   padding-inline-start: 0.22em;
 }
 
 .home-header.compact .site-subtitle {
   margin-top: 2px;
-  font-size: calc(8.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   letter-spacing: 0.24em;
   padding-inline-start: 0.24em;
 }
@@ -962,7 +964,7 @@ body.home-body {
 
 .section-title {
   margin: 26px 2px 10px;
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.8px;
   color: var(--text-label);
@@ -1028,7 +1030,7 @@ body.home-body {
 .content-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 16px;
+  border-radius: 22px;
   padding: 16px;
   text-align: start;
 }
@@ -1041,7 +1043,7 @@ button.content-card {
 
 .card-tag {
   display: inline-block;
-  font-size: calc(9.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.6px;
   color: var(--gold);
@@ -1054,8 +1056,8 @@ button.content-card {
 .card-title {
   display: block;
   margin: 0 0 6px;
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(19px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(20px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
@@ -1063,7 +1065,7 @@ button.content-card {
 .card-text {
   display: block;
   margin: 0;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   line-height: 1.6;
   color: var(--text-muted);
 }
@@ -1071,7 +1073,7 @@ button.content-card {
 .card-cta {
   display: inline-block;
   margin-top: 12px;
-  font-size: calc(10.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.6px;
   color: var(--gold);
@@ -1107,7 +1109,7 @@ button.content-card {
 .sub-list li {
   position: relative;
   padding-inline-start: 16px;
-  font-size: calc(12.5px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-soft);
 }
 
@@ -1149,7 +1151,7 @@ button.content-card {
 .vocab-ar {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: calc(26px * var(--font-scale));
+  font-size: calc(28px * var(--font-scale));
   line-height: 1.5;
   color: var(--gold);
   direction: rtl;
@@ -1157,14 +1159,14 @@ button.content-card {
 
 .vocab-translit {
   margin: 4px 0 0;
-  font-size: calc(11.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-style: italic;
   color: var(--text-muted);
 }
 
 .vocab-meaning {
   margin: 8px 0 0;
-  font-size: calc(13.5px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-strong);
 }
 
@@ -1179,21 +1181,21 @@ button.content-card {
 .lesson-list li {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 14px;
+  border-radius: 20px;
   padding: 14px 16px;
   text-align: start;
 }
 
 .lesson-list h4 {
   margin: 0 0 5px;
-  font-size: calc(14.5px * var(--font-scale));
+  font-size: calc(15px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
 
 .lesson-list p {
   margin: 0;
-  font-size: calc(12.5px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.55;
   color: var(--text-muted);
 }
@@ -1233,7 +1235,7 @@ a.row-link.has-cta {
   align-items: center;
   background: var(--gold);
   color: var(--gold-ink);
-  font-size: calc(12.5px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   padding: 12px 20px;
 }
@@ -1254,7 +1256,7 @@ a.row-link:hover .row-cta {
 .hadith-ar {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: calc(19px * var(--font-scale));
+  font-size: calc(20px * var(--font-scale));
   line-height: 2.1;
   color: var(--text-strong);
   direction: rtl;
@@ -1263,7 +1265,7 @@ a.row-link:hover .row-cta {
 
 .hadith-source {
   margin: 10px 0 0;
-  font-size: calc(10.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--gold);
@@ -1271,7 +1273,7 @@ a.row-link:hover .row-cta {
 
 .hadith-translation {
   margin: 10px 0 0;
-  font-size: calc(13.5px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   line-height: 1.65;
   color: var(--text-strong);
 }
@@ -1280,7 +1282,7 @@ a.row-link:hover .row-cta {
   margin: 10px 0 0;
   padding-top: 10px;
   border-top: 1px solid var(--card-border);
-  font-size: calc(12.5px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.6;
   color: var(--text-muted);
 }
@@ -1300,7 +1302,7 @@ a.row-link:hover .row-cta {
   gap: 3px;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 12px;
+  border-radius: 18px;
   padding: 12px 16px;
 }
 
@@ -1329,7 +1331,7 @@ a.row-link:hover .row-cta {
   align-items: center;
   gap: 6px;
   color: #7d7d82;
-  font-size: calc(13.5px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   font-weight: 700;
 }
 
@@ -1368,8 +1370,8 @@ a.row-link:hover .row-cta {
   background: #14241f;
   border: 1px solid #d2ae72;
   color: #e2c186;
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(26px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(28px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -1379,21 +1381,21 @@ a.row-link:hover .row-cta {
 .welcome-salam {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: calc(17px * var(--font-scale));
+  font-size: calc(18px * var(--font-scale));
   color: #8a6f3c;
 }
 
 .welcome-name {
   margin: 2px 0 0;
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(22px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(24px * var(--font-scale));
   font-weight: 700;
   color: #14241f;
 }
 
 .welcome-date {
   margin: 3px 0 0;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: #5c6f63;
 }
 
@@ -1429,7 +1431,7 @@ a.row-link:hover .row-cta {
 .daily-ar {
   margin: 4px 0 0;
   font-family: "Amiri", serif;
-  font-size: calc(20px * var(--font-scale));
+  font-size: calc(22px * var(--font-scale));
   line-height: 2;
   color: var(--text-strong);
   direction: rtl;
@@ -1438,21 +1440,21 @@ a.row-link:hover .row-cta {
 
 .daily-translit {
   margin: 6px 0 0;
-  font-size: calc(11.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-style: italic;
   color: var(--text-muted);
 }
 
 .daily-translation {
   margin: 8px 0 0;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   line-height: 1.65;
   color: var(--text-soft);
 }
 
 .daily-source {
   margin: 8px 0 0;
-  font-size: calc(10.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--gold);
@@ -1463,14 +1465,14 @@ a.row-link:hover .row-cta {
   align-items: center;
   gap: 5px;
   margin-top: 12px;
-  font-size: calc(10.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.6px;
   color: var(--gold);
 }
 
 .daily-arrow {
-  font-size: calc(10px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   transition: transform 0.3s;
 }
 
@@ -1483,7 +1485,7 @@ a.row-link:hover .row-cta {
   margin: 12px 0 0;
   padding-top: 12px;
   border-top: 1px dashed var(--card-border);
-  font-size: calc(12.5px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.65;
   color: var(--text-muted);
 }
@@ -1514,7 +1516,7 @@ a.row-link:hover .row-cta {
 .rec-title {
   display: block;
   margin: 0;
-  font-size: calc(14.5px * var(--font-scale));
+  font-size: calc(15px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
@@ -1522,7 +1524,7 @@ a.row-link:hover .row-cta {
 .rec-desc {
   display: block;
   margin: 3px 0 0;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -1537,7 +1539,7 @@ a.row-link:hover .row-cta {
 
 .row-badge {
   display: inline-block;
-  font-size: calc(9px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.2px;
   padding: 3px 8px;
@@ -1558,7 +1560,7 @@ a.row-link:hover .row-cta {
 }
 
 .row-time {
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-label);
 }
 
@@ -1573,7 +1575,7 @@ a.row-link:hover .row-cta {
   border-radius: 999px;
   padding: 9px 16px;
   font-family: inherit;
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.2px;
   cursor: pointer;
@@ -1597,8 +1599,8 @@ a.row-link:hover .row-cta {
 }
 
 .progress-big {
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(38px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(40px * var(--font-scale));
   font-weight: 700;
   color: var(--gold);
   line-height: 1;
@@ -1606,7 +1608,7 @@ a.row-link:hover .row-cta {
 
 .progress-note {
   margin: 0;
-  font-size: calc(12.5px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -1636,7 +1638,7 @@ a.row-link:hover .row-cta {
 .progress-label {
   width: 74px;
   flex-shrink: 0;
-  font-size: calc(10px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.2px;
   color: var(--text-label);
@@ -1650,7 +1652,7 @@ a.row-link:hover .row-cta {
   width: 36px;
   flex-shrink: 0;
   text-align: end;
-  font-size: calc(11.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   color: var(--gold);
 }
 
@@ -1666,7 +1668,7 @@ a.row-link:hover .row-cta {
 
 .current-label {
   display: block;
-  font-size: calc(9.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--gold);
@@ -1674,7 +1676,7 @@ a.row-link:hover .row-cta {
 
 .current-lesson-title {
   margin: 4px 0 0;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-strong);
 }
 
@@ -1686,7 +1688,7 @@ a.row-link:hover .row-cta {
   border-radius: 999px;
   padding: 7px 16px;
   font-family: inherit;
-  font-size: calc(10.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   cursor: pointer;
@@ -1708,7 +1710,7 @@ a.row-link:hover .row-cta {
 .feature-tile {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 14px;
+  border-radius: 20px;
   padding: 14px 8px 12px;
   display: flex;
   flex-direction: column;
@@ -1716,7 +1718,7 @@ a.row-link:hover .row-cta {
   gap: 6px;
   color: var(--text-label);
   font-family: inherit;
-  font-size: calc(10px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1px;
   cursor: pointer;
@@ -1740,7 +1742,7 @@ a.row-link:hover .row-cta {
 }
 
 .feature-count {
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
   font-size: calc(16px * var(--font-scale));
   font-weight: 700;
   color: var(--gold-bright);
@@ -1764,7 +1766,7 @@ a.row-link:hover .row-cta {
   gap: 10px;
   padding: 10px 2px;
   border-bottom: 1px solid var(--card-border);
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   margin: 0;
 }
 
@@ -1778,14 +1780,14 @@ a.row-link:hover .row-cta {
 
 .drawer-ar {
   font-family: "Amiri", serif;
-  font-size: calc(17px * var(--font-scale));
+  font-size: calc(18px * var(--font-scale));
   color: var(--gold);
   margin-inline-end: 8px;
 }
 
 .drawer-sub {
   color: var(--text-label);
-  font-size: calc(11.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   flex-shrink: 0;
 }
 
@@ -1800,7 +1802,7 @@ a.row-link:hover .row-cta {
   padding: 3cqw;
   background-color: #f6efdc;
   border: 1px solid #b8945a;
-  border-radius: 16px;
+  border-radius: 22px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
   overflow: hidden;
 }
@@ -1811,7 +1813,7 @@ a.row-link:hover .row-cta {
   inset: 7px;
   inset: 1.8cqw;
   border: 1px solid rgba(18, 57, 42, 0.3);
-  border-radius: 11px;
+  border-radius: 17px;
   pointer-events: none;
 }
 
@@ -1824,7 +1826,7 @@ a.row-link:hover .row-cta {
   padding: 2.6cqw 1cqw 2.2cqw;
   background-color: #12392a;
   border: 1px solid rgba(210, 174, 114, 0.55);
-  border-radius: 8px;
+  border-radius: 14px;
 }
 
 .poster-ar-title {
@@ -1840,7 +1842,7 @@ a.row-link:hover .row-cta {
   margin: 3px 0 0;
   margin: 0.8cqw 0 0;
   font-family: "Inter", sans-serif;
-  font-size: calc(10px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-size: 2.5cqw;
   font-weight: 600;
   letter-spacing: 0.42em;
@@ -1870,14 +1872,14 @@ a.row-link:hover .row-cta {
   min-height: 0;
   background: #fffdf7;
   border: 1px solid rgba(18, 57, 42, 0.18);
-  border-radius: 7px;
+  border-radius: 13px;
   box-shadow: 0 1.5px 4px rgba(18, 57, 42, 0.1);
 }
 
 .poster-letter {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: calc(27px * var(--font-scale));
+  font-size: calc(28px * var(--font-scale));
   font-size: 6.8cqw;
   line-height: 1.2;
   color: #12392a;
@@ -1885,8 +1887,8 @@ a.row-link:hover .row-cta {
 
 .poster-name {
   margin: 0;
-  font-family: "Noto Sans Thai", "Amiri", sans-serif;
-  font-size: calc(9px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-size: 2.2cqw;
   line-height: 1.2;
   color: #97794d;
@@ -1896,8 +1898,8 @@ a.row-link:hover .row-cta {
   margin: 6px 0 1px;
   margin: 1.6cqw 0 0.4cqw;
   text-align: center;
-  font-family: "Cormorant Garamond", serif;
-  font-size: calc(10px * var(--font-scale));
+  font-family: "Inter", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-size: 2.6cqw;
   font-weight: 600;
   letter-spacing: 0.5em;
@@ -1918,7 +1920,7 @@ a.row-link:hover .row-cta {
   padding: 2.8cqw;
   background-color: #f6efdc;
   border: 1px solid #b8945a;
-  border-radius: 16px;
+  border-radius: 22px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
 }
 
@@ -1928,7 +1930,7 @@ a.row-link:hover .row-cta {
   inset: 7px;
   inset: 1.7cqw;
   border: 1px solid rgba(18, 57, 42, 0.3);
-  border-radius: 11px;
+  border-radius: 17px;
   pointer-events: none;
 }
 
@@ -1939,13 +1941,13 @@ a.row-link:hover .row-cta {
   padding: 2.4cqw 1cqw 2.1cqw;
   background-color: #12392a;
   border: 1px solid rgba(210, 174, 114, 0.55);
-  border-radius: 8px;
+  border-radius: 14px;
 }
 
 .dposter-ar-title {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: calc(20px * var(--font-scale));
+  font-size: calc(22px * var(--font-scale));
   font-size: 4.9cqw;
   line-height: 1.35;
   color: #f3e9d2;
@@ -1955,7 +1957,7 @@ a.row-link:hover .row-cta {
   margin: 3px 0 0;
   margin: 0.7cqw 0 0;
   font-family: "Inter", sans-serif;
-  font-size: calc(9px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-size: 2.2cqw;
   font-weight: 600;
   letter-spacing: 0.35em;
@@ -1966,8 +1968,8 @@ a.row-link:hover .row-cta {
 .dposter-th-title {
   margin: 2px 0 0;
   margin: 0.5cqw 0 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(10px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-size: 2.3cqw;
   color: rgba(243, 233, 210, 0.85);
 }
@@ -1991,15 +1993,15 @@ a.row-link:hover .row-cta {
 
 .dposter-sec-title span:first-child {
   font-family: "Amiri", serif;
-  font-size: calc(14px * var(--font-scale));
+  font-size: calc(15px * var(--font-scale));
   font-size: 3.3cqw;
   line-height: 1.3;
   color: #12392a;
 }
 
 .dposter-sec-title span:last-child {
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(10px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-size: 2.2cqw;
   font-weight: 600;
   color: #97794d;
@@ -2019,7 +2021,7 @@ a.row-link:hover .row-cta {
   gap: 0.4cqw;
   background: #fffdf7;
   border: 1px solid rgba(18, 57, 42, 0.18);
-  border-radius: 7px;
+  border-radius: 13px;
   box-shadow: 0 1.5px 4px rgba(18, 57, 42, 0.1);
   padding: 1.1cqw 0.6cqw 1cqw;
 }
@@ -2027,7 +2029,7 @@ a.row-link:hover .row-cta {
 .dposter-sym {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: calc(21px * var(--font-scale));
+  font-size: calc(22px * var(--font-scale));
   font-size: 5cqw;
   line-height: 1.25;
   color: #12392a;
@@ -2036,7 +2038,7 @@ a.row-link:hover .row-cta {
 .dposter-name-ar {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   font-size: 2.7cqw;
   line-height: 1.3;
   color: #12392a;
@@ -2044,8 +2046,8 @@ a.row-link:hover .row-cta {
 
 .dposter-name-th {
   margin: 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(9px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-size: 2.1cqw;
   line-height: 1.25;
   color: #97794d;
@@ -2053,8 +2055,8 @@ a.row-link:hover .row-cta {
 
 .dposter-note {
   margin: 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(9px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-size: 2cqw;
   line-height: 1.35;
   color: #6f6252;
@@ -2071,7 +2073,7 @@ a.row-link:hover .row-cta {
   gap: 1.6cqw;
   background: #fffdf7;
   border: 1px solid rgba(18, 57, 42, 0.18);
-  border-radius: 7px;
+  border-radius: 13px;
   padding: 0.6cqw 1.4cqw;
 }
 
@@ -2079,7 +2081,7 @@ a.row-link:hover .row-cta {
   flex-shrink: 0;
   width: 8.5cqw;
   text-align: center;
-  font-size: calc(19px * var(--font-scale));
+  font-size: calc(20px * var(--font-scale));
   font-size: 4.4cqw;
 }
 
@@ -2129,8 +2131,8 @@ a.row-link:hover .row-cta {
 }
 
 .dposter-chip-label {
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(9px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-size: 1.9cqw;
   color: #97794d;
 }
@@ -2138,8 +2140,8 @@ a.row-link:hover .row-cta {
 .dposter-foot {
   margin: 1.2cqw 0 0.2cqw;
   text-align: center;
-  font-family: "Cormorant Garamond", serif;
-  font-size: calc(10px * var(--font-scale));
+  font-family: "Inter", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-size: 2.4cqw;
   font-weight: 600;
   letter-spacing: 0.5em;
@@ -2162,7 +2164,7 @@ a.row-link:hover .row-cta {
 
 .cat-count {
   flex-shrink: 0;
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   color: var(--gold);
   border: 1px solid rgba(210, 174, 114, 0.45);
@@ -2198,7 +2200,7 @@ a.cat-row:active {
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
+  border-radius: 24px;
   background: rgba(32, 32, 36, 0.78);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
@@ -2257,7 +2259,7 @@ a.cat-row:active {
   gap: 10px;
   background: var(--card-bg-deep);
   border: 1px solid var(--card-border);
-  border-radius: 12px;
+  border-radius: 18px;
   padding: 4px 14px;
 }
 
@@ -2274,7 +2276,7 @@ a.cat-row:active {
   background: transparent;
   color: var(--text-strong);
   font-family: inherit;
-  font-size: calc(15px * var(--font-scale));
+  font-size: calc(16px * var(--font-scale));
   padding: 11px 0;
 }
 
@@ -2306,7 +2308,7 @@ a.cat-row:active {
 }
 
 .result-tag {
-  font-size: calc(9px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--gold);
@@ -2316,25 +2318,25 @@ a.cat-row:active {
 }
 
 .result-main {
-  font-size: calc(14px * var(--font-scale));
+  font-size: calc(15px * var(--font-scale));
   color: var(--text-strong);
   text-align: start;
 }
 
 .result-ar {
   font-family: "Amiri", serif;
-  font-size: calc(17px * var(--font-scale));
+  font-size: calc(18px * var(--font-scale));
   color: var(--gold);
 }
 
 .result-sub {
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
   text-align: start;
 }
 
 .result-view {
-  font-size: calc(10px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--gold);
@@ -2344,7 +2346,7 @@ a.cat-row:active {
   margin: 0;
   padding: 26px 16px;
   text-align: center;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -2362,7 +2364,7 @@ a.cat-row:active {
   background: var(--card-bg-deep);
   border: 1px solid var(--gold);
   color: var(--gold);
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
   font-size: calc(30px * var(--font-scale));
   font-weight: 700;
   display: flex;
@@ -2372,21 +2374,21 @@ a.cat-row:active {
 
 .profile-name {
   margin: 0;
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(24px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(26px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
 
 .profile-email {
   margin: 6px 0 0;
-  font-size: calc(13.5px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-muted);
 }
 
 .profile-since {
   margin: 4px 0 0;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-label);
 }
 
@@ -2427,7 +2429,7 @@ a.cat-row:active {
   .float-nav button {
     width: 52px;
     height: 52px;
-    border-radius: 16px;
+    border-radius: 22px;
   }
 
   .home-header {
@@ -2455,7 +2457,7 @@ a.cat-row:active {
   }
 
   .home-header.compact .site-name {
-    font-size: calc(17px * var(--font-scale));
+    font-size: calc(18px * var(--font-scale));
   }
 
   .home-header .site-name {
@@ -2486,7 +2488,7 @@ a.cat-row:active {
 
 .profile-page {
   background: #fdfdfc;
-  border-radius: 24px;
+  border-radius: 30px;
   overflow: hidden;
   color: #1f1f24;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
@@ -2567,8 +2569,8 @@ a.cat-row:active {
 }
 
 .points-p {
-  font-weight: 800;
-  font-size: calc(15px * var(--font-scale));
+  font-weight: 700;
+  font-size: calc(16px * var(--font-scale));
   color: #0a7cff;
 }
 
@@ -2582,7 +2584,7 @@ a.cat-row:active {
   border-radius: 999px;
   background: #0a7cff;
   color: #fff;
-  font-size: calc(10px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -2621,8 +2623,8 @@ a.cat-row:active {
 
 .profile-username {
   margin: 0;
-  font-size: calc(22px * var(--font-scale));
-  font-weight: 800;
+  font-size: calc(24px * var(--font-scale));
+  font-weight: 700;
   color: #141419;
   overflow-wrap: break-word;
 }
@@ -2630,18 +2632,18 @@ a.cat-row:active {
 .level-badge {
   display: inline-block;
   margin-top: 6px;
-  font-size: calc(10px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 1px;
   color: #0a7cff;
   border: 1px solid rgba(10, 124, 255, 0.4);
   padding: 2.5px 9px;
-  border-radius: 7px;
+  border-radius: 13px;
 }
 
 .profile-handle {
   margin: 5px 0 0;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   color: #8a8a92;
   overflow-wrap: break-word;
 }
@@ -2656,7 +2658,7 @@ a.cat-row:active {
   height: 86px;
   border-radius: 50%;
   border: 4px solid #fdfdfc;
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
   font-size: calc(40px * var(--font-scale));
   font-weight: 700;
   display: flex;
@@ -2718,7 +2720,7 @@ a.cat-row:active {
 
 .profile-bio {
   margin: 16px 0 0;
-  font-size: calc(13.5px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   line-height: 1.7;
   color: #3c3c44;
   white-space: pre-line;
@@ -2757,7 +2759,7 @@ a.cat-row:active {
   width: min(92vw, 400px);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 20px;
+  border-radius: 26px;
   padding: 22px;
   text-align: start;
   animation: soft-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
@@ -2765,7 +2767,7 @@ a.cat-row:active {
 
 .sheet-title {
   margin: 0 0 16px;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 1.8px;
   color: var(--gold);
@@ -2773,7 +2775,7 @@ a.cat-row:active {
 
 .signup-required-text {
   margin: 0 0 20px;
-  font-size: calc(13.5px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   line-height: 1.7;
   color: var(--text-soft);
 }
@@ -2785,7 +2787,7 @@ a.cat-row:active {
 .sheet-label {
   display: block;
   margin: 0 0 6px;
-  font-size: calc(10.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--text-label);
@@ -2796,10 +2798,10 @@ a.cat-row:active {
   width: 100%;
   background: var(--card-bg-deep);
   border: 1px solid var(--card-border);
-  border-radius: 10px;
+  border-radius: 16px;
   color: var(--text-strong);
   font-family: inherit;
-  font-size: calc(14.5px * var(--font-scale));
+  font-size: calc(15px * var(--font-scale));
   padding: 11px 13px;
   margin-bottom: 14px;
 }
@@ -2837,7 +2839,7 @@ a.cat-row:active {
   background: var(--card-bg-deep);
   border: 1px solid var(--gold);
   color: var(--gold);
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
   font-size: calc(28px * var(--font-scale));
   font-weight: 700;
   display: flex;
@@ -2861,7 +2863,7 @@ a.cat-row:active {
   border-radius: 999px;
   padding: 8px 16px;
   font-family: inherit;
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.2px;
   cursor: pointer;
@@ -2927,7 +2929,7 @@ a.cat-row:active {
 
 .cover-option {
   height: 64px;
-  border-radius: 12px;
+  border-radius: 18px;
   border: 2px solid transparent;
   cursor: pointer;
   padding: 0;
@@ -2970,7 +2972,7 @@ a.cat-row:active {
   border-radius: 999px;
   padding: 10px 24px;
   font-family: inherit;
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 1.4px;
   cursor: pointer;
@@ -3005,7 +3007,7 @@ a.cat-row:active {
   width: min(320px, 100%);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 16px;
+  border-radius: 22px;
   padding: 8px;
   z-index: 50;
   animation: soft-in 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) both;
@@ -3017,7 +3019,7 @@ a.cat-row:active {
   gap: 10px;
   padding: 10px 12px;
   border-bottom: 1px solid var(--card-border);
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-strong);
 }
 
@@ -3046,7 +3048,7 @@ a.cat-row:active {
   margin: 0;
   padding: 18px 14px;
   text-align: center;
-  font-size: calc(12.5px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -3066,7 +3068,7 @@ a.cat-row:active {
   background: transparent;
   color: var(--text-label);
   font-family: inherit;
-  font-size: calc(10.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1px;
   padding: 6px 13px;
@@ -3112,7 +3114,7 @@ a.cat-row:active {
   .profile-avatar-big {
     width: 76px;
     height: 76px;
-    font-size: calc(35px * var(--font-scale));
+    font-size: calc(34px * var(--font-scale));
   }
 }
 
@@ -3155,9 +3157,9 @@ body {
   border: none;
   color: var(--text-strong);
   font-family: inherit;
-  font-size: calc(13.5px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   padding: 11px 14px;
-  border-radius: 10px;
+  border-radius: 16px;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
@@ -3206,8 +3208,8 @@ body {
   background: var(--card-bg-deep);
   border: 1px solid var(--gold);
   color: var(--gold);
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(21px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(22px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -3223,7 +3225,7 @@ body {
 
 .user-menu-name {
   margin: 0;
-  font-size: calc(14.5px * var(--font-scale));
+  font-size: calc(15px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
   overflow-wrap: break-word;
@@ -3231,20 +3233,20 @@ body {
 
 .user-menu-handle {
   margin: 2px 0 0;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--gold);
 }
 
 .user-menu-email {
   margin: 2px 0 0;
-  font-size: calc(11.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
   overflow-wrap: break-word;
 }
 
 .user-menu-status {
   margin: 5px 0 0;
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-label);
   display: flex;
   align-items: center;
@@ -3333,8 +3335,8 @@ body {
 
 .settings-title {
   margin: 0;
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(26px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(28px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
@@ -3352,8 +3354,8 @@ body {
   background: var(--card-bg-deep);
   border: 1px solid var(--gold);
   color: var(--gold);
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(27px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(28px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -3365,7 +3367,7 @@ body {
 
 .settings-user-name {
   margin: 0;
-  font-size: calc(17px * var(--font-scale));
+  font-size: calc(18px * var(--font-scale));
   font-weight: 700;
   color: var(--text-strong);
   overflow-wrap: break-word;
@@ -3373,13 +3375,13 @@ body {
 
 .settings-user-handle {
   margin: 2px 0 0;
-  font-size: calc(12.5px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--gold);
 }
 
 .settings-user-email {
   margin: 2px 0 0;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
   overflow-wrap: break-word;
 }
@@ -3398,7 +3400,7 @@ body {
   background: var(--card-bg);
   color: var(--text-label);
   font-family: inherit;
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.2px;
   padding: 8px 15px;
@@ -3433,7 +3435,7 @@ body {
 .settings-label {
   display: block;
   margin: 14px 0 6px;
-  font-size: calc(10.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   color: var(--text-label);
@@ -3447,10 +3449,10 @@ body {
   width: 100%;
   background: var(--card-bg-deep);
   border: 1px solid var(--card-border);
-  border-radius: 10px;
+  border-radius: 16px;
   color: var(--text-strong);
   font-family: inherit;
-  font-size: calc(14.5px * var(--font-scale));
+  font-size: calc(15px * var(--font-scale));
   padding: 11px 13px;
   transition: border-color 0.2s;
 }
@@ -3475,7 +3477,7 @@ textarea.settings-input {
   top: 50%;
   transform: translateY(-50%);
   color: var(--gold);
-  font-size: calc(14.5px * var(--font-scale));
+  font-size: calc(15px * var(--font-scale));
   font-weight: 600;
 }
 
@@ -3487,9 +3489,9 @@ textarea.settings-input {
   margin: 0;
   background: var(--card-bg-deep);
   border: 1px dashed var(--card-border);
-  border-radius: 10px;
+  border-radius: 16px;
   padding: 11px 13px;
-  font-size: calc(14px * var(--font-scale));
+  font-size: calc(15px * var(--font-scale));
   color: var(--text-soft);
   overflow-wrap: break-word;
 }
@@ -3502,7 +3504,7 @@ textarea.settings-input {
   border-radius: 999px;
   padding: 12px 26px;
   font-family: inherit;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.6px;
   cursor: pointer;
@@ -3545,7 +3547,7 @@ textarea.settings-input {
 .settings-msg {
   margin: 10px 0 0;
   min-height: 18px;
-  font-size: calc(12.5px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--gold);
 }
 
@@ -3555,7 +3557,7 @@ textarea.settings-input {
 
 .settings-card-title {
   margin: 0 0 6px;
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 1.6px;
   color: var(--gold);
@@ -3572,7 +3574,7 @@ textarea.settings-input {
   gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid var(--card-border);
-  font-size: calc(13.5px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-strong);
 }
 
@@ -3583,7 +3585,7 @@ textarea.settings-input {
 
 .settings-value {
   color: var(--gold);
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   text-align: end;
 }
@@ -3591,7 +3593,7 @@ textarea.settings-input {
 .cover-preview {
   width: 96px;
   height: 56px;
-  border-radius: 10px;
+  border-radius: 16px;
   background: linear-gradient(135deg, #0d2b1f 0%, #1b4433 55%, #2e6b4f 100%);
   border: 1px solid var(--card-border);
   flex-shrink: 0;
@@ -3637,7 +3639,7 @@ textarea.settings-input {
 
 .strength-label {
   margin: 6px 0 0;
-  font-size: calc(11.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-label);
 }
 
@@ -3666,19 +3668,19 @@ textarea.settings-input {
 }
 
 .device-name {
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
 
 .device-time {
-  font-size: calc(11.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
 }
 
 .device-badge {
   flex-shrink: 0;
-  font-size: calc(10px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--gold);
@@ -3690,13 +3692,13 @@ textarea.settings-input {
 .device-empty {
   margin: 0;
   padding: 12px 0 6px;
-  font-size: calc(12.5px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
 }
 
 .soon-badge {
   flex-shrink: 0;
-  font-size: calc(9.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 1.2px;
   color: var(--text-label);
@@ -3777,10 +3779,10 @@ textarea.settings-input {
 .theme-card {
   border: 1px solid var(--card-border);
   background: var(--card-bg-deep);
-  border-radius: 12px;
+  border-radius: 18px;
   padding: 12px 8px;
   font-family: inherit;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-soft);
   cursor: pointer;
   display: grid;
@@ -3803,7 +3805,7 @@ textarea.settings-input {
 .theme-swatch {
   width: 100%;
   height: 34px;
-  border-radius: 8px;
+  border-radius: 14px;
   border: 1px solid rgba(0, 0, 0, 0.2);
 }
 
@@ -3873,7 +3875,7 @@ textarea.settings-input {
   margin: 0;
   min-width: 56px;
   text-align: end;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   color: var(--gold);
 }
@@ -3888,7 +3890,7 @@ textarea.settings-input {
 .lang-card {
   border: 1px solid var(--card-border);
   background: var(--card-bg-deep);
-  border-radius: 12px;
+  border-radius: 18px;
   padding: 14px 8px;
   font-family: inherit;
   cursor: pointer;
@@ -3904,7 +3906,7 @@ textarea.settings-input {
 }
 
 .lang-native {
-  font-size: calc(15px * var(--font-scale));
+  font-size: calc(16px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
@@ -3914,7 +3916,7 @@ textarea.settings-input {
 }
 
 .lang-sub {
-  font-size: calc(10.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -3930,7 +3932,7 @@ textarea.settings-input {
   border-bottom: 1px solid var(--card-border);
   color: var(--text-strong);
   font-family: inherit;
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.2px;
   padding: 13px 0;
@@ -3962,7 +3964,7 @@ textarea.settings-input {
   margin: 0;
   padding: 0 0 14px;
   border-bottom: 1px solid var(--card-border);
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   line-height: 1.7;
   color: var(--text-muted);
   white-space: pre-line;
@@ -3983,7 +3985,7 @@ textarea.settings-input {
   gap: 10px;
   padding: 12px 0;
   border-bottom: 1px solid var(--card-border);
-  font-size: calc(13.5px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
   text-decoration: none;
@@ -4005,7 +4007,7 @@ textarea.settings-input {
   margin: 12px 0 0;
   padding-top: 12px;
   border-top: 1px solid var(--card-border);
-  font-size: calc(11.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -4021,7 +4023,7 @@ textarea.settings-input {
 
 .danger-desc {
   margin: 4px 0 0;
-  font-size: calc(12.5px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.6;
   color: var(--error-text);
 }
@@ -4038,7 +4040,7 @@ textarea.settings-input {
   border-radius: 999px;
   color: var(--gold);
   font-family: inherit;
-  font-size: calc(12.5px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   padding: 9px 20px;
   z-index: 10001;
@@ -4077,7 +4079,7 @@ textarea.settings-input {
   .settings-user-avatar {
     width: 50px;
     height: 50px;
-    font-size: calc(23px * var(--font-scale));
+    font-size: calc(24px * var(--font-scale));
   }
 }
 
@@ -4104,14 +4106,14 @@ textarea.settings-input {
 .hadith-title {
   margin: 0;
   flex: 1;
-  font-family: "Cormorant Garamond", "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(24px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(26px * var(--font-scale));
   font-weight: 600;
   color: var(--gold-bright);
 }
 
 .hadith-count {
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   color: var(--gold);
   border: 1px solid rgba(210, 174, 114, 0.45);
@@ -4128,8 +4130,8 @@ textarea.settings-input {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-soft);
   margin-bottom: 10px;
 }
@@ -4154,7 +4156,7 @@ textarea.settings-input {
 }
 
 #hadith-search {
-  font-family: "Noto Sans Thai", sans-serif;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
 }
 
 .hadith-chips {
@@ -4168,8 +4170,8 @@ textarea.settings-input {
   border: 1px solid var(--card-border);
   background: transparent;
   color: var(--text-label);
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   border-radius: 999px;
   padding: 7px 14px;
   cursor: pointer;
@@ -4198,8 +4200,8 @@ textarea.settings-input {
   border: 1px solid var(--gold-deep);
   background: rgba(210, 174, 114, 0.12);
   color: var(--gold-bright);
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   border-radius: 999px;
   padding: 8px 16px;
@@ -4220,7 +4222,7 @@ textarea.settings-input {
 .hcard {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 16px;
+  border-radius: 22px;
   padding: 16px;
 }
 
@@ -4246,8 +4248,8 @@ textarea.settings-input {
   border-radius: 50%;
   border: 1px solid var(--gold-deep);
   color: var(--gold-bright);
-  font-family: "Cormorant Garamond", serif;
-  font-size: calc(14px * var(--font-scale));
+  font-family: "Inter", sans-serif;
+  font-size: calc(15px * var(--font-scale));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -4258,14 +4260,14 @@ textarea.settings-input {
 .hcard-title {
   margin: 0;
   flex: 1;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(15px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(16px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
 }
 
 .hcard-grade {
-  font-size: calc(10.5px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   color: var(--gold);
   border: 1px solid rgba(210, 174, 114, 0.45);
   border-radius: 999px;
@@ -4276,7 +4278,7 @@ textarea.settings-input {
 .hcard-ar {
   margin: 6px 0 12px;
   font-family: "Amiri", serif;
-  font-size: calc(25px * var(--font-scale));
+  font-size: calc(26px * var(--font-scale));
   font-weight: 400;
   line-height: 2.15;
   color: var(--text-strong);
@@ -4296,8 +4298,8 @@ textarea.settings-input {
   border: 1px solid var(--card-border);
   background: transparent;
   color: var(--text-label);
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(11.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   border-radius: 999px;
   padding: 6px 13px;
   cursor: pointer;
@@ -4322,8 +4324,8 @@ textarea.settings-input {
 
 .hcard-th {
   margin: 0 0 10px;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(14.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(15px * var(--font-scale));
   line-height: 1.95;
   color: var(--text-soft);
   border-top: 1px solid var(--card-border);
@@ -4336,24 +4338,24 @@ textarea.settings-input {
 
 .hcard-source {
   margin: 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(11.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
 }
 
 .hcard-pending {
   margin: 10px 0 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(11px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
   font-style: italic;
 }
 
 .hadith-empty {
   text-align: center;
-  font-family: "Noto Sans Thai", sans-serif;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
   color: var(--text-muted);
-  font-size: calc(13px * var(--font-scale));
+  font-size: calc(14px * var(--font-scale));
   padding: 30px 0;
 }
 
@@ -4367,8 +4369,8 @@ textarea.settings-input {
   border: 1px solid var(--gold);
   border-radius: 999px;
   color: var(--gold);
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   padding: 9px 20px;
   z-index: 10001;
@@ -4399,8 +4401,8 @@ textarea.settings-input {
 .library-desc {
   display: block;
   margin: 0 0 10px;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(13px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(14px * var(--font-scale));
   line-height: 1.7;
   color: var(--text-soft);
 }
@@ -4411,11 +4413,11 @@ textarea.settings-input {
   }
 
   .hadith-title {
-    font-size: calc(21px * var(--font-scale));
+    font-size: calc(22px * var(--font-scale));
   }
 
   .hcard-ar {
-    font-size: calc(22px * var(--font-scale));
+    font-size: calc(24px * var(--font-scale));
     line-height: 2.05;
   }
 }
@@ -4423,8 +4425,8 @@ textarea.settings-input {
 /* ===== แบบทดสอบจับคู่ฮะดีษ (game.html) ===== */
 .game-label {
   margin: 0 0 8px;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   color: var(--text-label);
 }
@@ -4435,8 +4437,8 @@ textarea.settings-input {
 
 .game-hint {
   margin: 14px 0 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.8;
   color: var(--text-muted);
 }
@@ -4445,8 +4447,8 @@ textarea.settings-input {
   border: none;
   background: #3fae6a;
   color: #0a1f14;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(13.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   border-radius: 999px;
   padding: 10px 24px;
@@ -4470,8 +4472,8 @@ textarea.settings-input {
 
 .game-best {
   margin: 12px 0 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -4485,11 +4487,11 @@ textarea.settings-input {
   align-items: center;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 14px;
+  border-radius: 20px;
   padding: 10px 14px;
   margin-bottom: 12px;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-soft);
 }
 
@@ -4516,7 +4518,7 @@ textarea.settings-input {
   width: 100%;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 14px;
+  border-radius: 20px;
   padding: 12px 13px;
   text-align: start;
   font-family: inherit;
@@ -4535,15 +4537,15 @@ textarea.settings-input {
 
 .match-card.ar .match-text {
   font-family: "Amiri", serif;
-  font-size: calc(17px * var(--font-scale));
+  font-size: calc(18px * var(--font-scale));
   line-height: 2;
   color: var(--text-strong);
   text-align: right;
 }
 
 .match-card.th .match-text {
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.8;
   color: var(--text-soft);
 }
@@ -4551,8 +4553,8 @@ textarea.settings-input {
 .match-title {
   display: block;
   margin-bottom: 6px;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(10.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   color: var(--gold);
 }
@@ -4560,8 +4562,8 @@ textarea.settings-input {
 .match-meta {
   display: none;
   margin-top: 8px;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(10.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -4611,16 +4613,16 @@ textarea.settings-input {
 /* จอสรุปผล */
 .game-result-big {
   margin: 0 0 4px;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(17px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(18px * var(--font-scale));
   font-weight: 600;
   color: var(--gold-bright);
 }
 
 .game-result-meta {
   margin: 0 0 6px;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-soft);
 }
 
@@ -4631,8 +4633,8 @@ textarea.settings-input {
 }
 
 .wrong-list li {
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   line-height: 1.7;
   color: var(--error-text);
   padding: 4px 0;
@@ -4658,8 +4660,8 @@ textarea.settings-input {
   border: 1px solid var(--card-border);
   background: transparent;
   color: var(--text-label);
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   border-radius: 999px;
   padding: 7px 14px;
   cursor: pointer;
@@ -4692,7 +4694,7 @@ textarea.settings-input {
 .source-ar {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: calc(18px * var(--font-scale));
+  font-size: calc(20px * var(--font-scale));
   line-height: 2.1;
   color: var(--text-strong);
   text-align: right;
@@ -4700,16 +4702,16 @@ textarea.settings-input {
 
 .source-th {
   margin: 10px 0 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(13px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(14px * var(--font-scale));
   line-height: 1.8;
   color: var(--text-soft);
 }
 
 .source-ask {
   margin: 12px 0 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(13px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   color: var(--gold-bright);
 }
@@ -4722,10 +4724,10 @@ textarea.settings-input {
 .source-option {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 14px;
+  border-radius: 20px;
   padding: 12px 14px;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(13.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(14px * var(--font-scale));
   font-weight: 500;
   color: var(--text-strong);
   text-align: start;
@@ -4761,7 +4763,7 @@ textarea.settings-input {
   margin-top: 12px;
   background: var(--card-bg);
   border: 1px solid var(--error-border);
-  border-radius: 14px;
+  border-radius: 20px;
   padding: 12px 14px;
 }
 
@@ -4771,8 +4773,8 @@ textarea.settings-input {
 
 .source-feedback p {
   margin: 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(13px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(14px * var(--font-scale));
   line-height: 1.7;
 }
 
@@ -4787,7 +4789,7 @@ textarea.settings-input {
 
 .source-detail {
   margin-top: 4px;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -4798,7 +4800,7 @@ textarea.settings-input {
 
 @media (max-width: 480px) {
   .source-ar {
-    font-size: calc(17px * var(--font-scale));
+    font-size: calc(18px * var(--font-scale));
     line-height: 2;
   }
 }
@@ -4813,7 +4815,7 @@ textarea.settings-input {
 .word-fill {
   color: var(--gold-bright);
   background: rgba(210, 174, 114, 0.18);
-  border-radius: 6px;
+  border-radius: 12px;
   padding: 0 4px;
 }
 
@@ -4827,13 +4829,13 @@ textarea.settings-input {
 
 .word-choice-ar {
   font-family: "Amiri", serif;
-  font-size: calc(17px * var(--font-scale));
+  font-size: calc(18px * var(--font-scale));
   line-height: 1.9;
 }
 
 .word-choice-th {
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12.5px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-soft);
 }
 
@@ -4854,7 +4856,7 @@ textarea.settings-input {
   margin-top: 14px;
   background-color: #f6efdc;
   border: 1px solid #b8945a;
-  border-radius: 16px;
+  border-radius: 22px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
   padding: 12px;
   padding: 2.8cqw;
@@ -4866,7 +4868,7 @@ textarea.settings-input {
   inset: 7px;
   inset: 1.7cqw;
   border: 1px solid rgba(18, 57, 42, 0.3);
-  border-radius: 11px;
+  border-radius: 17px;
   pointer-events: none;
 }
 
@@ -4877,13 +4879,13 @@ textarea.settings-input {
   padding: 2.2cqw 1cqw 2cqw;
   background-color: #12392a;
   border: 1px solid rgba(210, 174, 114, 0.55);
-  border-radius: 8px;
+  border-radius: 14px;
 }
 
 .vposter-ar-title {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: calc(18px * var(--font-scale));
+  font-size: calc(20px * var(--font-scale));
   font-size: 4.4cqw;
   line-height: 1.4;
   color: #f3e9d2;
@@ -4892,8 +4894,8 @@ textarea.settings-input {
 .vposter-th-title {
   margin: 3px 0 0;
   margin: 0.6cqw 0 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(10px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-size: 2.3cqw;
   color: #d2ae72;
 }
@@ -4917,7 +4919,7 @@ textarea.settings-input {
   gap: 0.5cqw;
   background: #fffdf7;
   border: 1px solid rgba(18, 57, 42, 0.18);
-  border-radius: 7px;
+  border-radius: 13px;
   box-shadow: 0 1.5px 4px rgba(18, 57, 42, 0.1);
   padding: 6px 5px 5px;
   padding: 1.4cqw 1.2cqw 1.2cqw;
@@ -4930,7 +4932,7 @@ textarea.settings-input {
   top: 0.7cqw;
   left: 0.9cqw;
   font-family: "Inter", sans-serif;
-  font-size: calc(8px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-size: 1.9cqw;
   font-weight: 600;
   color: #b8945a;
@@ -4986,7 +4988,7 @@ textarea.settings-input {
 .vposter-word {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: calc(19px * var(--font-scale));
+  font-size: calc(20px * var(--font-scale));
   font-size: 4.4cqw;
   line-height: 1.7;
   color: #12392a;
@@ -4994,8 +4996,8 @@ textarea.settings-input {
 
 .vposter-meaning {
   margin: 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(9px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-size: 2.1cqw;
   line-height: 1.4;
   color: #6f6252;
@@ -5005,8 +5007,8 @@ textarea.settings-input {
   margin: 5px 0 1px;
   margin: 1.2cqw 0 0.2cqw;
   text-align: center;
-  font-family: "Cormorant Garamond", serif;
-  font-size: calc(10px * var(--font-scale));
+  font-family: "Inter", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-size: 2.4cqw;
   font-weight: 600;
   letter-spacing: 0.5em;
@@ -5021,23 +5023,23 @@ textarea.settings-input {
 }
 
 .al-option {
-  font-family: "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(21px * var(--font-scale));
+  font-family: "Amiri", "IBM Plex Sans Thai", serif;
+  font-size: calc(22px * var(--font-scale));
   line-height: 1.9;
   text-align: right;
   direction: rtl;
 }
 
 .al-noun {
-  font-family: "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(17px * var(--font-scale));
+  font-family: "Amiri", "IBM Plex Sans Thai", serif;
+  font-size: calc(18px * var(--font-scale));
   font-weight: 700;
   color: var(--gold-bright);
 }
 
 @media (max-width: 480px) {
   .al-option {
-    font-size: calc(19px * var(--font-scale));
+    font-size: calc(20px * var(--font-scale));
   }
 }
 
@@ -5057,10 +5059,10 @@ textarea.settings-input {
   width: 100%;
   background: var(--card-bg-deep);
   border: 1px solid var(--card-border);
-  border-radius: 10px;
+  border-radius: 16px;
   color: var(--text-strong);
   font-family: inherit;
-  font-size: calc(15px * var(--font-scale));
+  font-size: calc(16px * var(--font-scale));
   padding: 12px 14px;
   cursor: pointer;
 }
@@ -5089,10 +5091,10 @@ textarea.settings-input {
   background: transparent;
   color: var(--gold);
   border: 1px solid var(--gold);
-  border-radius: 10px;
+  border-radius: 16px;
   padding: 12px 18px;
   font-family: inherit;
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   cursor: pointer;
@@ -5120,8 +5122,8 @@ textarea.settings-input {
 .study-empty {
   padding: 14px;
   border: 1px dashed var(--card-border);
-  border-radius: 12px;
-  font-size: calc(13px * var(--font-scale));
+  border-radius: 18px;
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-muted);
   text-align: center;
 }
@@ -5129,7 +5131,7 @@ textarea.settings-input {
 .study-item {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 12px;
+  border-radius: 18px;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -5144,7 +5146,7 @@ textarea.settings-input {
 }
 
 .study-tag {
-  font-size: calc(10px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 1.4px;
   padding: 3px 8px;
@@ -5167,10 +5169,10 @@ textarea.settings-input {
   background: transparent;
   color: var(--text-strong);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: 14px;
   padding: 5px 10px;
   font-family: inherit;
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   cursor: pointer;
 }
@@ -5191,20 +5193,20 @@ textarea.settings-input {
 }
 
 .study-arabic {
-  font-family: "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(22px * var(--font-scale));
+  font-family: "Amiri", "IBM Plex Sans Thai", serif;
+  font-size: calc(24px * var(--font-scale));
   line-height: 1.7;
   color: var(--gold-bright);
   text-align: start;
 }
 
 .study-translation {
-  font-size: calc(14px * var(--font-scale));
+  font-size: calc(15px * var(--font-scale));
   color: var(--text-strong);
 }
 
 .study-note {
-  font-size: calc(12px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
 }
 
@@ -5240,9 +5242,9 @@ textarea.settings-input {
 .my-items-empty {
   padding: 14px;
   border: 1px dashed var(--card-border);
-  border-radius: 12px;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(13px * var(--font-scale));
+  border-radius: 18px;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(14px * var(--font-scale));
   color: var(--text-muted);
   text-align: center;
 }
@@ -5250,7 +5252,7 @@ textarea.settings-input {
 .my-item {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 12px;
+  border-radius: 18px;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -5259,8 +5261,8 @@ textarea.settings-input {
 
 .my-item-tag {
   align-self: flex-start;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(10px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   letter-spacing: 0.6px;
   padding: 3px 8px;
@@ -5276,8 +5278,8 @@ textarea.settings-input {
 
 .my-item-ar {
   margin: 0;
-  font-family: "Amiri", "Noto Sans Thai", serif;
-  font-size: calc(22px * var(--font-scale));
+  font-family: "Amiri", "IBM Plex Sans Thai", serif;
+  font-size: calc(24px * var(--font-scale));
   line-height: 1.7;
   color: var(--gold-bright);
   text-align: start;
@@ -5285,19 +5287,19 @@ textarea.settings-input {
 
 .my-item-th {
   margin: 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(14px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(15px * var(--font-scale));
   color: var(--text-strong);
 }
 
 .my-item-note {
   margin: 0;
-  font-family: "Noto Sans Thai", sans-serif;
-  font-size: calc(12px * var(--font-scale));
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
 }
 
-/* ===== ฟอนต์คำอธิบาย: ใช้ Prompt และขยายขนาดให้อ่านง่ายขึ้น ===== */
+/* ===== ฟอนต์คำอธิบาย: ใช้ IBM Plex Sans Thai และขยายขนาดให้อ่านง่ายขึ้น ===== */
 .form-subtitle,
 .daily-detail,
 .rec-desc,
@@ -5312,11 +5314,11 @@ textarea.settings-input {
 .study-note,
 .my-item-note,
 .dposter-note {
-  font-family: "Prompt", "Noto Sans Thai", sans-serif;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
 }
 
 .form-subtitle {
-  font-size: calc(17px * var(--font-scale));
+  font-size: calc(18px * var(--font-scale));
 }
 
 .daily-detail {
@@ -5324,16 +5326,16 @@ textarea.settings-input {
 }
 
 .rec-desc {
-  font-size: calc(15px * var(--font-scale));
+  font-size: calc(16px * var(--font-scale));
   line-height: 1.65;
 }
 
 .drawer-sub {
-  font-size: calc(14.5px * var(--font-scale));
+  font-size: calc(15px * var(--font-scale));
 }
 
 .library-desc {
-  font-size: calc(16.5px * var(--font-scale));
+  font-size: calc(18px * var(--font-scale));
 }
 
 .game-hint {
@@ -5341,7 +5343,7 @@ textarea.settings-input {
 }
 
 .source-detail {
-  font-size: calc(15.5px * var(--font-scale));
+  font-size: calc(16px * var(--font-scale));
 }
 
 .hadith-note {
@@ -5349,7 +5351,7 @@ textarea.settings-input {
 }
 
 .result-sub {
-  font-size: calc(15.5px * var(--font-scale));
+  font-size: calc(16px * var(--font-scale));
 }
 
 .progress-note {
@@ -5361,11 +5363,11 @@ textarea.settings-input {
 }
 
 .study-note {
-  font-size: calc(15px * var(--font-scale));
+  font-size: calc(16px * var(--font-scale));
 }
 
 .my-item-note {
-  font-size: calc(15px * var(--font-scale));
+  font-size: calc(16px * var(--font-scale));
 }
 
 .dposter-note {
@@ -5381,4 +5383,491 @@ textarea.settings-input {
   display: block !important;
   animation: none !important;
   will-change: transform;
+}
+
+/* ===== ปุ่มสลับโหมดเต็มจอ (ใช้ได้ทุกหน้า) ===== */
+.fullscreen-toggle {
+  position: fixed;
+  right: 12px;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  z-index: 9990;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(210, 174, 114, 0.55);
+  border-radius: 50%;
+  background: var(--card-bg-deep);
+  color: var(--gold-bright);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.fullscreen-toggle:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.fullscreen-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* เว้นที่มุมขวาบนไว้ให้ปุ่มเต็มจอ */
+.home-topbar,
+.hadith-topbar {
+  padding-right: 52px;
+}
+
+.signup-card .lang-switch {
+  inset-inline-end: 64px;
+}
+
+/* ===== เลือกตำแหน่งรูปโปรไฟล์ (ลากรูปในวงกลม) ===== */
+.avatar-crop {
+  margin: 0 0 16px;
+}
+
+.avatar-crop.hidden {
+  display: none;
+}
+
+.avatar-crop-hint {
+  margin: 0 0 8px;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
+  color: var(--text-muted);
+}
+
+.avatar-crop-box {
+  width: 180px;
+  height: 180px;
+  max-width: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background-color: var(--card-bg-deep);
+  background-size: cover;
+  background-position: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.avatar-crop-box.dragging {
+  cursor: grabbing;
+}
+
+/* กล่องข้อความโปร่งแสงเห็นพื้นหลังลางๆ */
+.content-card,
+.sheet-card,
+.signup-card,
+.search-box,
+.field input:not([type="checkbox"]),
+.field select,
+.settings-input,
+.study-select {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* ===== HOME PAGE TYPOGRAPHY & CONTENT HIERARCHY REFINEMENT ===== */
+body.home-body {
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+}
+
+.home-page .section-title {
+  margin: 32px 2px 12px;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 500;
+  letter-spacing: 1.8px;
+  color: var(--gold);
+}
+
+.home-page .section-title::before {
+  width: 14px;
+}
+
+/* การ์ดต้อนรับ: กระชับ อ่านง่าย ใช้โทนเขียวเข้มและทอง */
+.home-page .welcome-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(210, 174, 114, 0.22);
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow: none;
+}
+
+.home-page .welcome-row {
+  gap: 14px;
+}
+
+.home-page .welcome-avatar {
+  width: 50px;
+  height: 50px;
+  background: var(--card-bg-deep);
+  border: 1px solid rgba(210, 174, 114, 0.6);
+  font-size: calc(26px * var(--font-scale));
+}
+
+.home-page .welcome-salam {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: calc(16px * var(--font-scale));
+  line-height: 1.4;
+  color: var(--gold-bright);
+}
+
+.home-page .welcome-name {
+  margin: 2px 0 0;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(22px * var(--font-scale));
+  font-weight: 600;
+  color: var(--text-strong);
+  letter-spacing: 0;
+}
+
+.home-page .welcome-greeting {
+  margin: 4px 0 0;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.home-page .welcome-date {
+  margin: 6px 0 0;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.home-page .welcome-card .logout-button {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--text-soft);
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 500;
+  letter-spacing: 0.6px;
+}
+
+.home-page .welcome-card .logout-button:hover {
+  background: rgba(210, 174, 114, 0.12);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* แรงบันดาลใจประจำวัน */
+.home-page .daily-stack {
+  gap: 14px;
+}
+
+.home-page .daily-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.home-page .daily-card:hover {
+  border-color: rgba(210, 174, 114, 0.4);
+}
+
+.home-page .card-tag {
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 3px 10px;
+  border: 1px solid rgba(210, 174, 114, 0.32);
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  color: var(--gold);
+  background: transparent;
+}
+
+.home-page .daily-ar {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: calc(24px * var(--font-scale));
+  font-weight: 400;
+  line-height: 1.95;
+  color: var(--text-strong);
+  direction: rtl;
+  text-align: right;
+}
+
+.home-page .daily-translation {
+  margin: 10px 0 0;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(15px * var(--font-scale));
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--text-soft);
+}
+
+.home-page .daily-source {
+  margin: 10px 0 0;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+}
+
+.home-page .daily-more {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 14px;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: var(--gold);
+}
+
+.home-page .daily-detail {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(14px * var(--font-scale));
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* คำศัพท์ประจำวัน: ภาษาอาหรับเด่นสุด */
+.home-page .word-card .daily-ar {
+  font-size: calc(30px * var(--font-scale));
+  line-height: 1.7;
+  color: var(--gold-bright);
+}
+
+.home-page .word-card .daily-translit {
+  margin: 4px 0 0;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(13px * var(--font-scale));
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.home-page .word-card .daily-translation {
+  margin-top: 8px;
+  font-size: calc(16px * var(--font-scale));
+  color: var(--text-strong);
+}
+
+@media (max-width: 480px) {
+  .home-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .home-page .section-title {
+    margin-top: 26px;
+  }
+
+  .home-page .daily-card {
+    padding: 16px;
+  }
+
+  .home-page .daily-ar {
+    font-size: calc(22px * var(--font-scale));
+  }
+
+  .home-page .word-card .daily-ar {
+    font-size: calc(28px * var(--font-scale));
+  }
+}
+
+/* ===== TYPOGRAPHY SYSTEM: Thai IBM Plex Sans Thai · English Inter · Arabic Amiri ===== */
+body {
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+html[lang="th"] body {
+  line-height: 1.75;
+}
+
+html[lang="ar"] body {
+  line-height: 1.85;
+}
+
+[lang="ar"],
+[dir="rtl"] {
+  font-family: "Amiri", "IBM Plex Sans Thai", serif;
+  line-height: 1.95;
+}
+
+h1,
+h2,
+h3,
+h4,
+.site-name,
+.form-title,
+.hadith-title,
+.settings-title,
+.sheet-title,
+.card-title,
+.welcome-name,
+.profile-username {
+  font-weight: 600;
+}
+
+button,
+.create-button,
+.sheet-save,
+.sheet-cancel,
+.settings-save,
+.photo-pick,
+.photo-remove,
+.study-mini-button,
+.study-cancel,
+.resume-button,
+.logout-button,
+.help-toggle,
+.settings-chip,
+.lang-switch button,
+.mode-tabs button {
+  font-weight: 500;
+}
+
+/* ===== ปรับขนาดกรอบมุมซ้าย-ขวาบนให้เท่ากันและพอดี ===== */
+.home-topbar .lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-topbar .lang-switch button,
+.home-topbar .icon-button,
+.home-topbar .avatar-button {
+  height: 34px;
+  min-height: 34px;
+  box-sizing: border-box;
+}
+
+.home-topbar .lang-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  font-size: calc(13px * var(--font-scale));
+  line-height: 1;
+}
+
+.home-topbar .icon-button {
+  width: 34px;
+  height: 34px;
+}
+
+.signup-card .icon-button,
+.signup-card .lang-switch button {
+  height: 30px;
+  min-height: 30px;
+  box-sizing: border-box;
+}
+
+.signup-card .lang-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  line-height: 1;
+}
+
+.signup-card .icon-button {
+  width: 38px;
+  height: 30px;
+}
+
+/* ===== LIGHT THEME ===== */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #edf2e7;
+  --page-bg-center: #f8f5ec;
+  --fade-end: 85%;
+  --card-bg: rgba(255, 255, 255, 0.72);
+  --card-bg-deep: rgba(255, 255, 255, 0.58);
+  --card-border: rgba(24, 62, 48, 0.16);
+  --text-strong: #14241f;
+  --text-soft: #335046;
+  --text-muted: #5f776b;
+  --text-label: #5f776b;
+  --gold: #9a7433;
+  --gold-bright: #8a6527;
+  --gold-deep: #b8945a;
+  --gold-ink: #14241f;
+  --error-text: #b44a3a;
+  --error-border: #c96a5e;
+}
+
+:root[data-theme="light"] body {
+  background-color: var(--page-bg);
+}
+
+:root[data-theme="light"] .calligraphy-light {
+  animation: calligraphy-breathe 6s ease-in-out infinite;
+  opacity: 0.18;
+  filter:
+    brightness(0) saturate(100%) invert(20%) sepia(35%) saturate(800%) hue-rotate(105deg) brightness(0.72)
+    drop-shadow(0 0 14px rgba(20, 70, 50, 0.3))
+    drop-shadow(0 0 40px rgba(20, 70, 50, 0.18));
+}
+
+:root[data-theme="light"] .home-page .site-name,
+:root[data-theme="light"] .signup-page .site-name {
+  color: var(--text-strong);
+}
+
+:root[data-theme="light"] .home-page .site-subtitle,
+:root[data-theme="light"] .signup-page .site-subtitle {
+  color: var(--gold);
+}
+
+:root[data-theme="light"] .section-title {
+  color: var(--gold);
+}
+
+:root[data-theme="light"] .search-empty {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] .daily-card,
+:root[data-theme="light"] .daily-detail {
+  border-color: var(--card-border);
+}
+
+:root[data-theme="light"] .welcome-card .logout-button {
+  border-color: var(--card-border);
+  color: var(--text-soft);
+}
+
+:root[data-theme="light"] .float-nav button {
+  background: rgba(255, 255, 255, 0.82);
+  color: #2a3b33;
+  border-color: rgba(24, 62, 48, 0.14);
+  box-shadow: 0 10px 24px rgba(20, 40, 30, 0.18);
+}
+
+:root[data-theme="light"] .float-nav button:hover,
+:root[data-theme="light"] .float-nav button.nav-hover {
+  background: #ffffff;
+  color: #14241f;
+}
+
+:root[data-theme="light"] .float-nav button.active {
+  background: #14241f;
+  color: #f5f4ef;
+}
+
+:root[data-theme="light"] .home-indicator {
+  background: #8a9a91;
 }

@@ -6,6 +6,7 @@ const translations = {
     logoutButton: "LOG OUT",
     guestName: "Guest",
     guestAuth: "SIGN IN / CREATE ACCOUNT",
+    welcomeBack: "Welcome back to AL-FARIS",
     dailyTitle: "DAILY INSPIRATION",
     ayahTag: "AYAH OF THE DAY",
     hadithTag: "HADITH OF THE DAY",
@@ -65,6 +66,7 @@ const translations = {
     labelPhoto: "PROFILE PHOTO",
     photoPick: "CHOOSE FROM DEVICE",
     photoRemove: "REMOVE PHOTO",
+    avatarCropHint: "Drag the photo to choose the part shown as your profile",
     photoTooBig: "Image too large, please pick a smaller one",
     labelAvatarColor: "AVATAR COLOR",
     coverTitle: "COVER",
@@ -180,6 +182,21 @@ const translations = {
     versionLabel: "Version",
     noRecords: "No records yet",
     studyTitle: "MY VOCABULARY AND HADITH",
+    studyCardTag: "MY LIBRARY",
+    studyCardTitle: "My Vocabulary and Hadith",
+    studyCardDesc: "View, add, edit and delete the words and hadith you saved.",
+    studyCardCta: "Open my library →",
+    posterAlphabetTitle: "ARABIC ALPHABET",
+    posterDiacriticsTitle: "ARABIC DIACRITICS & VOWELS",
+    posterExamplesTitle: "Examples with the letter ب",
+    vocabLibTag: "VOCABULARY LIBRARY",
+    vocabLibTitle: "180 Arabic Words",
+    vocabLibDesc: "9 categories, 20 words each, with diacritics and Thai translations for every word.",
+    vocabLibCta: "View all words →",
+    hadithLibTag: "HADITH LIBRARY",
+    hadithLibTitle: "50 Hadith Collection",
+    hadithLibDesc: "Read, search, memorize and track your progress.",
+    hadithLibCta: "Open hadith library →",
     labelType: "TYPE",
     typeVocab: "Vocabulary",
     typeHadith: "Hadith",
@@ -203,6 +220,7 @@ const translations = {
     logoutButton: "ออกจากระบบ",
     guestName: "ผู้เยี่ยมชม",
     guestAuth: "เข้าสู่ระบบ / สมัครสมาชิก",
+    welcomeBack: "ยินดีต้อนรับกลับสู่ AL-FARIS",
     dailyTitle: "แรงบันดาลใจประจำวัน",
     ayahTag: "อายะฮ์ประจำวัน",
     hadithTag: "หะดีษประจำวัน",
@@ -262,6 +280,7 @@ const translations = {
     labelPhoto: "รูปโปรไฟล์",
     photoPick: "เลือกรูปจากเครื่อง",
     photoRemove: "ลบรูป",
+    avatarCropHint: "ลากรูปเพื่อเลือกตำแหน่งที่จะแสดงเป็นรูปโปรไฟล์",
     photoTooBig: "รูปใหญ่เกินไป กรุณาเลือกรูปที่เล็กกว่า",
     labelAvatarColor: "สีรูปโปรไฟล์",
     coverTitle: "ภาพหน้าปก",
@@ -377,6 +396,21 @@ const translations = {
     versionLabel: "เวอร์ชัน",
     noRecords: "ยังไม่มีข้อมูล",
     studyTitle: "คลังคำศัพท์และหะดีษของฉัน",
+    studyCardTag: "คลังของฉัน",
+    studyCardTitle: "คลังคำศัพท์และหะดีษของฉัน",
+    studyCardDesc: "ดู เพิ่ม แก้ไข และลบคำศัพท์หรือหะดีษที่คุณบันทึกไว้",
+    studyCardCta: "เปิดคลังของฉัน →",
+    posterAlphabetTitle: "ตัวอักษรภาษาอาหรับ",
+    posterDiacriticsTitle: "สระและสัญลักษณ์ในภาษาอาหรับ",
+    posterExamplesTitle: "ตัวอย่างการอ่าน ด้วยตัว ب",
+    vocabLibTag: "คลังคำศัพท์",
+    vocabLibTitle: "คำศัพท์ภาษาอาหรับ 180 คำ",
+    vocabLibDesc: "9 หมวด หมวดละ 20 คำ พร้อมเครื่องหมายสระและคำแปลไทยทุกคำ",
+    vocabLibCta: "ดูคำศัพท์ทั้งหมด →",
+    hadithLibTag: "คลังฮะดีษ",
+    hadithLibTitle: "คลังฮะดีษ 50 ฮะดีษ",
+    hadithLibDesc: "อ่าน ค้นหา ฝึกท่องจำ และติดตามความคืบหน้าของคุณเอง",
+    hadithLibCta: "เปิดคลังฮะดีษ →",
     labelType: "ประเภท",
     typeVocab: "คำศัพท์",
     typeHadith: "หะดีษ",
@@ -400,6 +434,7 @@ const translations = {
     logoutButton: "تسجيل الخروج",
     guestName: "ضيف",
     guestAuth: "تسجيل الدخول / إنشاء حساب",
+    welcomeBack: "مرحبًا بعودتك إلى الفارس",
     dailyTitle: "إلهام يومي",
     ayahTag: "آية اليوم",
     hadithTag: "حديث اليوم",
@@ -459,6 +494,7 @@ const translations = {
     labelPhoto: "الصورة الشخصية",
     photoPick: "اختر صورة من جهازك",
     photoRemove: "إزالة الصورة",
+    avatarCropHint: "اسحب الصورة لاختيار الجزء الذي يظهر كصورتك الشخصية",
     photoTooBig: "الصورة كبيرة جدًا، اختر صورة أصغر",
     labelAvatarColor: "لون الصورة",
     coverTitle: "الغلاف",
@@ -574,6 +610,21 @@ const translations = {
     versionLabel: "الإصدار",
     noRecords: "لا سجلات بعد",
     studyTitle: "مفرداتي والأحاديث",
+    studyCardTag: "مكتبتي",
+    studyCardTitle: "مفرداتي والأحاديث",
+    studyCardDesc: "اعرض وأضف وعدّل واحذف الكلمات والأحاديث التي حفظتها.",
+    studyCardCta: "← افتح مكتبتي",
+    posterAlphabetTitle: "الحروف الهجائية",
+    posterDiacriticsTitle: "الحركات في اللغة العربية",
+    posterExamplesTitle: "أمثلة مع حرف الباء",
+    vocabLibTag: "مكتبة المفردات",
+    vocabLibTitle: "١٨٠ كلمة عربية",
+    vocabLibDesc: "٩ أقسام، ٢٠ كلمة في كل قسم، مع التشكيل والترجمة التايلاندية لكل كلمة.",
+    vocabLibCta: "← عرض جميع الكلمات",
+    hadithLibTag: "مكتبة الأحاديث",
+    hadithLibTitle: "مجموعة ٥٠ حديثًا",
+    hadithLibDesc: "اقرأ وابحث واحفظ وتابع تقدمك.",
+    hadithLibCta: "← افتح مكتبة الأحاديث",
     labelType: "النوع",
     typeVocab: "مفردات",
     typeHadith: "حديث",
@@ -689,10 +740,15 @@ const themeIcons = {
 let currentTheme = localStorage.getItem(THEME_KEY) || "system";
 
 function applyTheme() {
-  document.documentElement.dataset.theme = currentTheme;
+  const resolvedTheme = currentTheme === "system"
+    ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+    : currentTheme;
+  document.documentElement.dataset.theme = resolvedTheme;
   const themeButton = document.getElementById("theme-button");
+  const t = translations[currentLang];
+  const label = { system: t.themeSystem, light: t.themeLight, dark: t.themeDark }[currentTheme];
   themeButton.innerHTML = themeIcons[currentTheme];
-  themeButton.title = themeTitles[currentTheme];
+  themeButton.title = t.themeTitle + ": " + label;
 }
 
 document.getElementById("theme-button").addEventListener("click", () => {
@@ -1350,31 +1406,6 @@ function applyAvatarPhoto(element) {
   }
 }
 
-// อ่านไฟล์รูปจากเครื่อง → ย่อเป็นสี่เหลี่ยม 256x256 → เป็นข้อความ data URL
-function fileToAvatarDataUrl(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = reject;
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = reject;
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        canvas.width = 256;
-        canvas.height = 256;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, 256, 256);
-        const size = Math.min(img.width, img.height);
-        ctx.drawImage(img, (img.width - size) / 2, (img.height - size) / 2, size, size, 0, 0, 256, 256);
-        resolve(canvas.toDataURL("image/jpeg", 0.85));
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
 // อ่านไฟล์รูปปกจากเครื่อง → ย่อให้จุดพอ (กว้างไม่เกิน 960 สูงไม่เกิน 480) → data URL
 function fileToCoverDataUrl(file) {
   return new Promise((resolve, reject) => {
@@ -1400,8 +1431,129 @@ function fileToCoverDataUrl(file) {
   });
 }
 
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => resolve(reader.result);
+    reader.readAsDataURL(file);
+  });
+}
+
+// ตัวเลือกระยะรูปโปรไฟล์: ลากรูปในกรอบวงกลมเพื่อเลือกส่วนที่จะโชว์
+function createAvatarCropper(wrapId, boxId, onChange) {
+  const wrap = document.getElementById(wrapId);
+  const box = document.getElementById(boxId);
+  const state = { source: "", imgW: 0, imgH: 0, focusX: 0.5, focusY: 0.5, dragging: false, lastX: 0, lastY: 0 };
+
+  function apply() {
+    if (!state.source) {
+      wrap.classList.add("hidden");
+      box.style.backgroundImage = "";
+      return;
+    }
+    wrap.classList.remove("hidden");
+    box.style.backgroundImage = 'url("' + state.source + '")';
+    box.style.backgroundPosition = (state.focusX * 100) + "% " + (state.focusY * 100) + "%";
+  }
+
+  function overflow() {
+    const size = box.clientWidth;
+    if (!size || !state.imgW) return { x: 0, y: 0 };
+    const scale = Math.max(size / state.imgW, size / state.imgH);
+    return {
+      x: Math.max(0, state.imgW * scale - size),
+      y: Math.max(0, state.imgH * scale - size),
+    };
+  }
+
+  function setSource(dataUrl) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        state.source = dataUrl;
+        state.imgW = img.naturalWidth;
+        state.imgH = img.naturalHeight;
+        state.focusX = 0.5;
+        state.focusY = 0.5;
+        apply();
+        if (onChange) onChange();
+        resolve();
+      };
+      img.onerror = () => reject(new Error("invalid_image"));
+      img.src = dataUrl;
+    });
+  }
+
+  function reset() {
+    state.source = "";
+    state.imgW = 0;
+    state.imgH = 0;
+    state.dragging = false;
+    apply();
+  }
+
+  box.addEventListener("pointerdown", (event) => {
+    if (!state.source) return;
+    state.dragging = true;
+    state.lastX = event.clientX;
+    state.lastY = event.clientY;
+    box.classList.add("dragging");
+    if (box.setPointerCapture) box.setPointerCapture(event.pointerId);
+  });
+
+  box.addEventListener("pointermove", (event) => {
+    if (!state.dragging) return;
+    const over = overflow();
+    const dx = event.clientX - state.lastX;
+    const dy = event.clientY - state.lastY;
+    state.lastX = event.clientX;
+    state.lastY = event.clientY;
+    if (over.x > 0) state.focusX = Math.min(1, Math.max(0, state.focusX - dx / over.x));
+    if (over.y > 0) state.focusY = Math.min(1, Math.max(0, state.focusY - dy / over.y));
+    apply();
+    if (onChange) onChange();
+  });
+
+  function endDrag() {
+    state.dragging = false;
+    box.classList.remove("dragging");
+  }
+  box.addEventListener("pointerup", endDrag);
+  box.addEventListener("pointercancel", endDrag);
+
+  return {
+    setSource,
+    reset,
+    hasSource: () => !!state.source,
+    focusPercent: () => (state.focusX * 100) + "% " + (state.focusY * 100) + "%",
+    toDataUrl() {
+      return new Promise((resolve, reject) => {
+        if (!state.source) return resolve("");
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 256;
+          canvas.height = 256;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, 256, 256);
+          const size = Math.min(img.width, img.height);
+          const sx = (img.width - size) * state.focusX;
+          const sy = (img.height - size) * state.focusY;
+          ctx.drawImage(img, sx, sy, size, size, 0, 0, 256, 256);
+          resolve(canvas.toDataURL("image/jpeg", 0.85));
+        };
+        img.onerror = () => reject(new Error("image_error"));
+        img.src = state.source;
+      });
+    },
+  };
+}
+
 // selectedPhoto: null = ยังไม่แตะรูปเดิม, "" = ลบรูป, "data:..." = รูปใหม่
 let selectedPhoto = null;
+const photoCropper = createAvatarCropper("photo-crop", "photo-crop-box", () => updatePhotoPreview());
 
 function updatePhotoPreview() {
   const preview = document.getElementById("photo-preview");
@@ -1409,6 +1561,7 @@ function updatePhotoPreview() {
   if (photo) {
     preview.textContent = "";
     preview.style.backgroundImage = 'url("' + photo + '")';
+    preview.style.backgroundPosition = selectedPhoto !== null && photoCropper.hasSource() ? photoCropper.focusPercent() : "center";
   } else {
     preview.style.backgroundImage = "";
     preview.textContent = currentUser.fullname.trim().charAt(0).toUpperCase();
@@ -1420,7 +1573,9 @@ document.getElementById("photo-input").addEventListener("change", async (event) 
   const file = event.target.files[0];
   if (!file) return;
   try {
-    selectedPhoto = await fileToAvatarDataUrl(file);
+    const dataUrl = await readFileAsDataUrl(file);
+    await photoCropper.setSource(dataUrl);
+    selectedPhoto = dataUrl;
     updatePhotoPreview();
   } catch {
     alert(translations[currentLang].photoTooBig);
@@ -1430,6 +1585,7 @@ document.getElementById("photo-input").addEventListener("change", async (event) 
 
 document.getElementById("photo-remove").addEventListener("click", () => {
   selectedPhoto = "";
+  photoCropper.reset();
   updatePhotoPreview();
 });
 
@@ -1441,6 +1597,7 @@ function openEditSheet() {
   document.getElementById("edit-bio").value = currentUser.bio || "";
   selectedAvatarColor = currentUser.avatar_color || "gold";
   selectedPhoto = null;
+  photoCropper.reset();
   updateColorDots();
   updatePhotoPreview();
   document.getElementById("edit-sheet").classList.remove("hidden");
@@ -1504,7 +1661,9 @@ document.getElementById("edit-save").addEventListener("click", async () => {
     bio: document.getElementById("edit-bio").value.trim(),
     avatar_color: selectedAvatarColor,
   };
-  if (selectedPhoto !== null) fields.avatar_url = selectedPhoto;
+  if (selectedPhoto !== null) {
+    fields.avatar_url = selectedPhoto === "" ? "" : (photoCropper.hasSource() ? await photoCropper.toDataUrl() : selectedPhoto);
+  }
   const err = await saveProfile(fields);
   if (!err) {
     document.getElementById("edit-sheet").classList.add("hidden");
@@ -1712,6 +1871,7 @@ function setLoading(button, loading, loadingText) {
 
 let pendingSetAvatar = null;
 let pendingSetCover = null;
+const setAvatarCropper = createAvatarCropper("set-avatar-crop", "set-avatar-crop-box", () => updateSetAvatarPreview());
 
 function updateSetAvatarPreview() {
   const preview = document.getElementById("set-avatar-preview");
@@ -1719,6 +1879,7 @@ function updateSetAvatarPreview() {
   if (photo) {
     preview.textContent = "";
     preview.style.backgroundImage = 'url("' + photo + '")';
+    preview.style.backgroundPosition = pendingSetAvatar !== null && setAvatarCropper.hasSource() ? setAvatarCropper.focusPercent() : "center";
   } else {
     preview.style.backgroundImage = "";
     preview.textContent = currentUser.fullname.trim().charAt(0).toUpperCase();
@@ -1737,7 +1898,9 @@ document.getElementById("set-avatar-input").addEventListener("change", async (ev
   const file = event.target.files[0];
   if (!file) return;
   try {
-    pendingSetAvatar = await fileToAvatarDataUrl(file);
+    const dataUrl = await readFileAsDataUrl(file);
+    await setAvatarCropper.setSource(dataUrl);
+    pendingSetAvatar = dataUrl;
     updateSetAvatarPreview();
   } catch {
     alert(translations[currentLang].photoTooBig);
@@ -1769,6 +1932,7 @@ function initSettingsPage() {
 
   pendingSetAvatar = null;
   pendingSetCover = null;
+  setAvatarCropper.reset();
   updateSetAvatarPreview();
   updateSetCoverPreview();
   document.getElementById("set-fullname").value = currentUser.fullname;
@@ -1821,7 +1985,9 @@ document.getElementById("account-save").addEventListener("click", async () => {
   if (username !== "" && !/^[a-z0-9_]{3,20}$/.test(username)) return setMsg("account-msg", t.errUsernameFormat, true);
 
   const fields = { fullname, username, bio: document.getElementById("set-bio").value.trim() };
-  if (pendingSetAvatar !== null) fields.avatar_url = pendingSetAvatar;
+  if (pendingSetAvatar !== null) {
+    fields.avatar_url = pendingSetAvatar === "" ? "" : (setAvatarCropper.hasSource() ? await setAvatarCropper.toDataUrl() : pendingSetAvatar);
+  }
   if (pendingSetCover !== null) fields.cover_url = pendingSetCover;
 
   const button = document.getElementById("account-save");
@@ -2419,6 +2585,7 @@ function setLang(lang) {
   renderRecommended();
   renderProgress();
   renderContent();
+  applyTheme();
   renderStreak(streakCount);
   renderProfilePage();
   if (guestMode) fillWelcome();

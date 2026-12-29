@@ -123,7 +123,11 @@ const LANG_KEY = "alfaris_lang";
 // ธีมเว็บ: ตามระบบ → สว่าง → มืด (กดปุ่มไอคอนมุมซ้ายบนเพื่อสลับ)
 const THEME_KEY = "alfaris_theme";
 const themeOrder = ["system", "light", "dark"];
-const themeTitles = { system: "ธีม: ตามระบบ", light: "ธีม: สว่าง", dark: "ธีม: มืด" };
+const themeTitles = {
+  en: { system: "Theme: System", light: "Theme: Light", dark: "Theme: Dark" },
+  th: { system: "ธีม: ตามระบบ", light: "ธีม: สว่าง", dark: "ธีม: มืด" },
+  ar: { system: "السمة: حسب النظام", light: "السمة: فاتح", dark: "السمة: داكن" },
+};
 const themeIcons = {
   system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>',
   light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
@@ -132,10 +136,13 @@ const themeIcons = {
 let currentTheme = localStorage.getItem(THEME_KEY) || "system";
 
 function applyTheme() {
-  document.documentElement.dataset.theme = currentTheme;
+  const resolvedTheme = currentTheme === "system"
+    ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+    : currentTheme;
+  document.documentElement.dataset.theme = resolvedTheme;
   const themeButton = document.getElementById("theme-button");
   themeButton.innerHTML = themeIcons[currentTheme];
-  themeButton.title = themeTitles[currentTheme];
+  themeButton.title = (themeTitles[currentLang] || themeTitles.en)[currentTheme];
 }
 
 document.getElementById("theme-button").addEventListener("click", () => {
@@ -202,6 +209,7 @@ function setLang(lang) {
   clearFormMessage();
   setButtonLabels();
   updateModeTexts();
+  applyTheme();
 }
 
 function setMode(newMode) {

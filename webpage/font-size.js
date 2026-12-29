@@ -15,6 +15,12 @@
   document.documentElement.dataset.font = String(size);
   document.documentElement.style.setProperty("--font-scale", String(size / 16));
 
+  const savedTheme = localStorage.getItem("alfaris_theme") || "system";
+  const resolvedTheme = savedTheme === "system"
+    ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+    : savedTheme;
+  document.documentElement.dataset.theme = resolvedTheme;
+
   const FEATURE_PAGES = ["vocab-game.html", "al.html", "game.html", "source.html", "word.html"];
 
   function isFeaturePath(href) {
@@ -27,10 +33,88 @@
     return !!localStorage.getItem("alfaris_token");
   };
 
+  const enterIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+  const exitIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>';
+
+  const fullscreenButton = document.createElement("button");
+  fullscreenButton.type = "button";
+  fullscreenButton.id = "fullscreen-toggle";
+  fullscreenButton.className = "fullscreen-toggle";
+
+  function updateFullscreenButton() {
+    const active = !!document.fullscreenElement;
+    fullscreenButton.innerHTML = active ? exitIcon : enterIcon;
+    const label = active ? "ออกจากเต็มจอ" : "เต็มจอ";
+    fullscreenButton.setAttribute("aria-label", label);
+    fullscreenButton.title = label;
+  }
+
+  const FS_KEY = "alfaris_fullscreen";
+  const fullscreenWanted = () => localStorage.getItem(FS_KEY) !== "off";
+
+  function enterFullscreen() {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  }
+
+  fullscreenButton.addEventListener("click", () => {
+    if (document.fullscreenElement) {
+      localStorage.setItem(FS_KEY, "off");
+      document.exitFullscreen().catch(() => {});
+    } else {
+      localStorage.setItem(FS_KEY, "on");
+      enterFullscreen();
+    }
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    localStorage.setItem(FS_KEY, document.fullscreenElement ? "on" : "off");
+    updateFullscreenButton();
+  });
+
+  // เข้าเว็บครั้งแรก: ขอเต็มจอทันทีที่มีการแตะ/คลิกครั้งแรก (เบราว์เซอร์ไม่อนุญาตให้ขอเองตอนโหลดหน้า)
+  function autoFullscreen(event) {
+    if (event.target && event.target.closest && event.target.closest("#fullscreen-toggle")) return;
+    if (!fullscreenWanted() || document.fullscreenElement) return;
+    enterFullscreen();
+  }
+  document.addEventListener("click", autoFullscreen, true);
+  document.addEventListener("keydown", autoFullscreen, true);
+
+  updateFullscreenButton();
+  document.body.appendChild(fullscreenButton);
+
   let modal = null;
+
+  const SIGNUP_TEXT = {
+    en: {
+      title: "Sign up to continue",
+      text: "You are not signed in — please sign up or sign in before using this feature.",
+      back: "Back to home",
+      later: "Later",
+      go: "Sign up / Sign in",
+    },
+    th: {
+      title: "สมัครสมาชิกก่อนใช้งาน",
+      text: "คุณยังไม่ได้เข้าสู่ระบบ — สมัครสมาชิกหรือเข้าสู่ระบบก่อนใช้งานฟีเจอร์นี้",
+      back: "กลับหน้าหลัก",
+      later: "ไว้ก่อน",
+      go: "สมัคร / เข้าสู่ระบบ",
+    },
+    ar: {
+      title: "سجّل قبل المتابعة",
+      text: "لم تسجّل الدخول بعد — يرجى إنشاء حساب أو تسجيل الدخول قبل استخدام هذه الميزة.",
+      back: "العودة إلى الرئيسية",
+      later: "لاحقًا",
+      go: "إنشاء حساب / تسجيل الدخول",
+    },
+  };
 
   window.showSignupRequired = function (locked) {
     if (modal) return;
+    const lang = localStorage.getItem("alfaris_lang") || "en";
+    const copy = SIGNUP_TEXT[lang] || SIGNUP_TEXT.en;
     modal = document.createElement("div");
     modal.id = "signup-required-modal";
     modal.className = "sheet";
@@ -38,20 +122,20 @@
     card.className = "sheet-card";
     const title = document.createElement("h3");
     title.className = "sheet-title";
-    title.textContent = "สมัครสมาชิกก่อนใช้งาน";
+    title.textContent = copy.title;
     const text = document.createElement("p");
     text.className = "signup-required-text";
-    text.textContent = "คุณยังไม่ได้เข้าสู่ระบบ — สมัครสมาชิกหรือเข้าสู่ระบบก่อนใช้งานฟีเจอร์นี้";
+    text.textContent = copy.text;
     const actions = document.createElement("div");
     actions.className = "sheet-actions";
     const cancel = document.createElement("button");
     cancel.type = "button";
     cancel.className = "sheet-cancel";
-    cancel.textContent = locked ? "กลับหน้าหลัก" : "ไว้ก่อน";
+    cancel.textContent = locked ? copy.back : copy.later;
     const go = document.createElement("button");
     go.type = "button";
     go.className = "sheet-save";
-    go.textContent = "สมัคร / เข้าสู่ระบบ";
+    go.textContent = copy.go;
     cancel.addEventListener("click", () => {
       if (locked) {
         window.location.href = "home.html";
