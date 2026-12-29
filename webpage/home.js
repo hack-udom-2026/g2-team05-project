@@ -159,7 +159,10 @@ const translations = {
     fontLarge: "Large",
     langDesc: "Choose the website language",
     privacyShowEmail: "Show my email in the members list",
+    privacyPrivate: "Private account (hide my profile from other members)",
     privacyData: "Allow usage data collection",
+    privateAccountLabel: "Private account",
+    privateProfileNotice: "This account is private. You cannot view their profile details.",
     privacyPolicyTitle: "PRIVACY POLICY",
     privacyPolicyText: "We store only your account details and learning activity to run this website. Your password is kept as a hash and is never shown anywhere. You can download or delete your data at any time from Account settings.",
     joinDate: "Member since",
@@ -386,7 +389,10 @@ const translations = {
     fontLarge: "ใหญ่",
     langDesc: "เลือกภาษาที่ใช้แสดงข้อความทั้งเว็บ",
     privacyShowEmail: "แสดงอีเมลของฉันในรายชื่อสมาชิก",
+    privacyPrivate: "บัญชีส่วนตัว (ซ่อนโปรไฟล์จากสมาชิกคนอื่น)",
     privacyData: "ยินยอมให้เก็บข้อมูลการใช้งาน",
+    privateAccountLabel: "บัญชีส่วนตัว",
+    privateProfileNotice: "บัญชีนี้ตั้งค่าเป็นส่วนตัว ไม่สามารถดูรายละเอียดโปรไฟล์ได้",
     privacyPolicyTitle: "นโยบายความเป็นส่วนตัว",
     privacyPolicyText: "เราเก็บเฉพาะข้อมูลบัญชีและกิจกรรมการเรียนเพื่อใช้งานเว็บไซต์ รหัสผ่านถูกเก็บเป็น hash และไม่ถูกแสดงที่ใดทั้งสิ้น คุณสามารถดาวน์โหลดหรือลบข้อมูลของตัวเองได้ทุกเมื่อจากหน้าจัดการบัญชี",
     joinDate: "สมาชิกตั้งแต่",
@@ -613,7 +619,10 @@ const translations = {
     fontLarge: "كبير",
     langDesc: "اختر لغة الموقع",
     privacyShowEmail: "إظهار بريدي الإلكتروني في قائمة الأعضاء",
+    privacyPrivate: "حساب خاص (إخفاء ملفي عن الأعضاء الآخرين)",
     privacyData: "السماح بجمع بيانات الاستخدام",
+    privateAccountLabel: "حساب خاص",
+    privateProfileNotice: "هذا الحساب خاص. لا يمكنك عرض تفاصيل الملف الشخصي.",
     privacyPolicyTitle: "سياسة الخصوصية",
     privacyPolicyText: "نحتفظ فقط ببيانات حسابك ونشاط التعلم لتشغيل الموقع. كلمة المرور محفوظة كـ hash ولا تُعرض أبدًا. يمكنك تنزيل بياناتك أو حذفها في أي وقت من إعدادات الحساب.",
     joinDate: "عضو منذ",
@@ -893,10 +902,14 @@ const BOARD_COVER_GRADIENTS = {
 
 function fillBoardProfile(profile, member) {
   document.getElementById("board-profile-name").textContent = profile.fullname || "";
-  document.getElementById("board-profile-handle").textContent = profile.username ? "@" + profile.username : "";
+  const handleEl = document.getElementById("board-profile-handle");
+  handleEl.textContent = profile.username ? "@" + profile.username : "";
+  handleEl.classList.toggle("hidden", !profile.username);
   const emailEl = document.getElementById("board-profile-email");
   emailEl.textContent = profile.email || "";
   emailEl.classList.toggle("hidden", !profile.email);
+  const statsEl = document.getElementById("board-profile-stats");
+  if (statsEl) statsEl.classList.remove("hidden");
   const bioEl = document.getElementById("board-profile-bio");
   bioEl.textContent = profile.bio || "ยังไม่ได้เขียนแนะนำตัว";
   bioEl.classList.toggle("empty", !profile.bio);
@@ -922,9 +935,38 @@ function fillBoardProfile(profile, member) {
   }
 }
 
+function showPrivateBoardProfile(member) {
+  const sheet = document.getElementById("board-profile-sheet");
+  if (!sheet) return;
+  const t = translations[currentLang] || translations.en;
+  document.getElementById("board-profile-name").textContent = member.fullname || t.privateAccountLabel;
+  const handleEl = document.getElementById("board-profile-handle");
+  handleEl.textContent = "";
+  handleEl.classList.add("hidden");
+  const emailEl = document.getElementById("board-profile-email");
+  emailEl.textContent = "";
+  emailEl.classList.add("hidden");
+  const statsEl = document.getElementById("board-profile-stats");
+  if (statsEl) statsEl.classList.add("hidden");
+  const bioEl = document.getElementById("board-profile-bio");
+  bioEl.textContent = t.privateProfileNotice;
+  bioEl.classList.remove("empty");
+  const avatar = document.getElementById("board-profile-avatar");
+  avatar.style.backgroundImage = "";
+  const text = String(member.fullname || "").trim();
+  avatar.textContent = text ? text.charAt(0).toUpperCase() : "?";
+  const cover = document.getElementById("board-profile-cover");
+  cover.style.backgroundImage = BOARD_COVER_GRADIENTS.emerald;
+  sheet.classList.remove("hidden");
+}
+
 async function openBoardProfile(member) {
   const sheet = document.getElementById("board-profile-sheet");
   if (!sheet) return;
+  if (member.private_account) {
+    showPrivateBoardProfile(member);
+    return;
+  }
   fillBoardProfile(
     {
       fullname: member.fullname,
@@ -944,6 +986,11 @@ async function openBoardProfile(member) {
     const response = await fetch("/api/members/" + encodeURIComponent(member.id), {
       headers: { Authorization: "Bearer " + token },
     });
+    if (response.status === 403) {
+      const err = await response.json().catch(() => null);
+      if (err && err.error === "private_account") showPrivateBoardProfile(member);
+      return;
+    }
     if (!response.ok) return;
     const data = await response.json();
     if (data && data.user) fillBoardProfile(data.user, member);
@@ -3060,7 +3107,9 @@ async function loadMembers() {
       name.addEventListener("click", () => openBoardProfile(item));
       const email = document.createElement("span");
       email.className = "member-email";
-      email.textContent = item.email || (item.username ? "@" + item.username : "");
+      email.textContent = item.private_account
+        ? (translations[currentLang] || translations.en).privateAccountLabel
+        : item.email || (item.username ? "@" + item.username : "");
       li.append(name, email);
       if (currentUser && item.id !== currentUser.id) {
         const actions = document.createElement("div");
@@ -3117,6 +3166,67 @@ if (boardProfileClose) {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && boardProfileSheet) boardProfileSheet.classList.add("hidden");
 });
+
+async function submitFeedbackForm(type, subject, message, msgEl, button) {
+  msgEl.classList.remove("error");
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) {
+    msgEl.textContent = "กรุณาเข้าสู่ระบบก่อนส่ง";
+    msgEl.classList.add("error");
+    return;
+  }
+  if (!message || message.trim().length < 5) {
+    msgEl.textContent = "กรุณาเขียนรายละเอียดอย่างน้อย 5 ตัวอักษร";
+    msgEl.classList.add("error");
+    return;
+  }
+  button.disabled = true;
+  const original = button.textContent;
+  button.textContent = "กำลังส่ง...";
+  try {
+    const response = await fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify({ type, subject, message, page: window.location.pathname }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.ok) {
+      msgEl.textContent = type === "bug" ? "ส่งรายงานปัญหาแล้ว ขอบคุณที่ช่วยพัฒนาเว็บ" : "ส่งข้อเสนอแนะแล้ว ขอบคุณสำหรับความคิดเห็น";
+      return true;
+    }
+    msgEl.textContent = data.error === "inappropriate_text" ? "กรุณาใช้ถ้อยคำสุภาพ" : "ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง";
+    msgEl.classList.add("error");
+    return false;
+  } catch {
+    msgEl.textContent = "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่อีกครั้ง";
+    msgEl.classList.add("error");
+    return false;
+  } finally {
+    button.disabled = false;
+    button.textContent = original;
+  }
+}
+
+const bugForm = document.getElementById("bug-form");
+if (bugForm) {
+  bugForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const subject = document.getElementById("bug-subject").value;
+    const message = document.getElementById("bug-message").value;
+    const ok = await submitFeedbackForm("bug", subject, message, document.getElementById("bug-msg"), document.getElementById("bug-submit"));
+    if (ok) bugForm.reset();
+  });
+}
+
+const suggestionForm = document.getElementById("suggestion-form");
+if (suggestionForm) {
+  suggestionForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = document.getElementById("suggestion-message").value;
+    const ok = await submitFeedbackForm("suggestion", "", message, document.getElementById("suggestion-msg"), document.getElementById("suggestion-submit"));
+    if (ok) suggestionForm.reset();
+  });
+}
 
 document.getElementById("topbar-login").addEventListener("click", goToLoginPage);
 

@@ -49,8 +49,8 @@ function recordersOf(h) {
 // รวมชื่อผู้บันทึกเป็นตัวเลือกเดียว เช่น ["บุคอรีย์", "มุสลิม"] → "บุคอรีย์ และ มุสลิม"
 function groupLabel(recorders) {
   if (recorders.length === 1) return recorders[0];
-  if (recorders.length === 2) return recorders[0] + " และ " + recorders[1];
-  return recorders.slice(0, -1).join(", ") + " และ " + recorders[recorders.length - 1];
+  if (recorders.length === 2) return recorders[0] + gtxt("and") + recorders[1];
+  return recorders.slice(0, -1).join(", ") + gtxt("and") + recorders[recorders.length - 1];
 }
 
 function catPool() {
@@ -83,6 +83,7 @@ function startQuiz(fixedRows) {
     index: 0,
     score: 0,
     wrongNos: [],
+    streak: 0,
     answered: false,
   };
   setupCard.classList.add("hidden");
@@ -98,7 +99,7 @@ function showQuestion() {
   quiz.answered = false;
 
   document.getElementById("source-step").textContent = quiz.index + 1 + "/" + quiz.rows.length;
-  document.getElementById("source-progress").textContent = "ข้อ " + (quiz.index + 1) + "/" + quiz.rows.length;
+  document.getElementById("source-progress").textContent = gtxt("questionProgress", { i: quiz.index + 1, n: quiz.rows.length });
   document.getElementById("score-now").textContent = quiz.score;
 
   // โจทย์: ตัวบทอาหรับ + คำแปลไทย (ยังไม่เปิดเผยแหล่งอ้างอิงและหมายเลข)
@@ -130,8 +131,14 @@ function answer(button, label, correct, h) {
   if (quiz.answered) return;
   quiz.answered = true;
   const isRight = label === correct;
-  if (isRight) quiz.score += 1;
-  else quiz.wrongNos.push(h.no);
+  if (isRight) {
+    quiz.score += 1;
+    quiz.streak = (quiz.streak || 0) + 1;
+    if (quiz.streak >= 3) window.gameCombo(quiz.streak);
+  } else {
+    quiz.wrongNos.push(h.no);
+    quiz.streak = 0;
+  }
 
   // ปิดปุ่มทั้งหมด ไฮไลต์คำตอบที่ถูกเขียว ปุ่มที่กดผิดแดง
   optionsEl.querySelectorAll(".source-option").forEach((b) => {
@@ -145,13 +152,13 @@ function answer(button, label, correct, h) {
   feedbackEl.classList.toggle("good", isRight);
   const verdict = document.createElement("p");
   verdict.className = "source-verdict";
-  verdict.textContent = isRight ? "ถูกต้อง!" : "ยังไม่ถูก — คำตอบคือ " + correct;
+  verdict.textContent = isRight ? gtxt("answerCorrect").trim() : gtxt("answerWrong") + gtxt("answerIs", { answer: correct });
   const detail = document.createElement("p");
   detail.className = "source-detail";
-  detail.textContent = "ที่มา: " + h.source + " · ฮะดีษที่ " + h.no + " · ระดับ: " + h.grade;
+  detail.textContent = gtxt("sourceDetail", { source: h.source, no: h.no, grade: h.grade });
   feedbackEl.append(verdict, detail);
 
-  nextBtn.textContent = quiz.index + 1 === quiz.rows.length ? "ดูผลคะแนน" : "ข้อต่อไป";
+  nextBtn.textContent = quiz.index + 1 === quiz.rows.length ? gtxt("seeResult") : gtxt("nextQuestion");
   nextBtn.classList.remove("hidden");
 }
 
@@ -165,9 +172,9 @@ function endQuiz() {
   const total = quiz.rows.length;
   const pct = total ? Math.round((quiz.score / total) * 100) : 0;
   document.getElementById("result-text").textContent =
-    pct === 100 ? "ยอดเยี่ยม! ตอบถูกทุกข้อ" : "ตอบถูก " + quiz.score + " จาก " + total + " ข้อ";
+    pct === 100 ? gtxt("resultPerfect") : gtxt("resultScore", { score: quiz.score, total });
   document.getElementById("result-meta").textContent =
-    "คะแนน " + quiz.score + "/" + total + " · " + pct + "%" + (quiz.isPractice ? " · รอบฝึกเฉพาะข้อที่ผิด" : "");
+    gtxt("resultMeta", { score: quiz.score, total, pct }) + (quiz.isPractice ? gtxt("practiceRoundSuffix") : "");
 
   const wrongList = document.getElementById("wrong-list");
   wrongList.innerHTML = "";
@@ -175,13 +182,13 @@ function endQuiz() {
   if (!wrongRows.length) {
     const li = document.createElement("li");
     li.className = "ok-row";
-    li.textContent = "ไม่มีข้อที่ตอบผิด";
+    li.textContent = gtxt("noWrong");
     wrongList.appendChild(li);
     document.getElementById("practice-btn").disabled = true;
   } else {
     wrongRows.forEach((h) => {
       const li = document.createElement("li");
-      li.textContent = "ฮะดีษที่ " + h.no + " — " + h.title + " (" + h.source + ")";
+      li.textContent = gtxt("wrongHadithLine", { no: h.no, title: h.title, source: h.source });
       wrongList.appendChild(li);
     });
     document.getElementById("practice-btn").disabled = false;
@@ -225,10 +232,10 @@ function renderCategoryChips() {
     });
     wrap.appendChild(chip);
   };
-  addChip("all", "ทั้งหมด (" + pool.length + ")");
+  addChip("all", gtxt("allCount", { n: pool.length }));
   categories.forEach((c) => {
     const count = pool.filter((h) => String(h.cat) === String(c.id)).length;
-    addChip(String(c.id), "หมวด " + c.id + " (" + count + ")");
+    addChip(String(c.id), gcat("hadithCat", c.id, c.title) + " (" + count + ")");
   });
 }
 
@@ -259,7 +266,7 @@ async function load() {
   }
   renderCategoryChips();
   if (!pool.length) {
-    document.querySelector(".game-hint").textContent = "ยังไม่มีข้อมูลฮะดีษในคลัง กลับไปดูที่หน้าคลังฮะดีษก่อน";
+    document.querySelector(".game-hint").textContent = gtxt("noDataSource");
     document.getElementById("start-btn").disabled = true;
   }
 }

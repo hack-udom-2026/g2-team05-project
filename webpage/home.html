@@ -589,6 +589,10 @@
                 <label class="switch"><input type="checkbox" data-setting="privacy_show_email"><span class="switch-track"></span></label>
               </div>
               <div class="settings-row">
+                <span data-i18n="privacyPrivate">Private account (hide my profile from other members)</span>
+                <label class="switch"><input type="checkbox" data-setting="privacy_private"><span class="switch-track"></span></label>
+              </div>
+              <div class="settings-row">
                 <span data-i18n="privacyData">Allow usage data collection</span>
                 <label class="switch"><input type="checkbox" data-setting="privacy_data"><span class="switch-track"></span></label>
               </div>
@@ -657,9 +661,26 @@
               </button>
               <p class="help-body" data-i18n="aboutText">…</p>
             </div>
+            <div class="content-card feedback-card">
+              <p class="settings-card-title">รายงานปัญหาเกี่ยวกับเว็บ</p>
+              <form id="bug-form" class="feedback-form" novalidate>
+                <input type="text" id="bug-subject" class="settings-input" maxlength="150" placeholder="หัวข้อปัญหา (ไม่บังคับ)">
+                <textarea id="bug-message" class="settings-input" rows="3" maxlength="2000" placeholder="อธิบายปัญหาที่พบ เช่น หน้าไหน ทำอะไรแล้วเกิดอะไรขึ้น" required></textarea>
+                <button type="submit" class="settings-save" id="bug-submit">ส่งรายงานปัญหา</button>
+                <p class="settings-msg" id="bug-msg"></p>
+              </form>
+            </div>
+            <div class="content-card feedback-card">
+              <p class="settings-card-title">กล่องเสนอแนะ</p>
+              <form id="suggestion-form" class="feedback-form" novalidate>
+                <textarea id="suggestion-message" class="settings-input" rows="3" maxlength="2000" placeholder="บอกความคิดเห็นหรือข้อเสนอแนะเกี่ยวกับเว็บ AL-FARIS" required></textarea>
+                <button type="submit" class="settings-save" id="suggestion-submit">ส่งข้อเสนอแนะ</button>
+                <p class="settings-msg" id="suggestion-msg"></p>
+              </form>
+            </div>
             <div class="content-card">
               <a class="help-link" href="mailto:admin@alfaris.example" data-i18n="contactAdmin">CONTACT ADMIN</a>
-              <a class="help-link" href="mailto:admin@alfaris.example?subject=[Report]%20AL-FARIS" data-i18n="reportProblem">REPORT A PROBLEM</a>
+              <a class="help-link" href="admin-login.html">สำหรับผู้ดูแลระบบ (Admin)</a>
               <p class="version-row"><span data-i18n="versionLabel">Version</span><span>AL-FARIS 1.0.0</span></p>
             </div>
           </div>
@@ -747,7 +768,7 @@
       <p class="board-profile-handle" id="board-profile-handle"></p>
       <p class="board-profile-email" id="board-profile-email"></p>
       <p class="board-profile-bio" id="board-profile-bio"></p>
-      <div class="board-profile-stats">
+      <div class="board-profile-stats" id="board-profile-stats">
         <div id="board-profile-score-box"><span>คะแนนวิชานี้</span><b id="board-profile-score">0</b></div>
         <div><span>เลเวล</span><b id="board-profile-level">1</b></div>
         <div><span>แต้มรวม</span><b id="board-profile-points">0</b></div>

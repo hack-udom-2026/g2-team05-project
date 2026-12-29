@@ -101,6 +101,7 @@ function startRound(fixedPairs) {
     arOrder: shuffle(pairs),
     matchedNos: new Set(),
     wrongNos: new Set(),
+    streak: 0,
     wrongCount: 0,
     selected: null,
     score: 0,
@@ -207,6 +208,8 @@ function tapCard(card, h, side) {
     round.matchedNos.add(h.no);
     round.matched++;
     round.score += 10;
+    round.streak = (round.streak || 0) + 1;
+    if (round.streak >= 3) window.gameCombo(round.streak);
     round.selected = null;
     [targetCard, card].forEach((c) => {
       c.classList.remove("selected");
@@ -218,6 +221,7 @@ function tapCard(card, h, side) {
     if (round.matched === round.pairs.length) endRound();
   } else {
     // จับผิด: การ์ดกะพริบสีแดง แล้วให้ลองใหม่
+    round.streak = 0;
     round.wrongCount++;
     round.wrongNos.add(target.no);
     round.wrongNos.add(h.no);
@@ -242,9 +246,9 @@ function updateHud() {
 
 function startTimer() {
   timeEl.classList.remove("danger");
-  timeEl.textContent = "0 วิ";
+  timeEl.textContent = gtxt("timeZero");
   round.timerId = setInterval(() => {
-    timeEl.textContent = Math.floor((Date.now() - round.startTs) / 1000) + " วิ";
+    timeEl.textContent = gtxt("seconds", { n: Math.floor((Date.now() - round.startTs) / 1000) });
   }, 500);
 }
 
@@ -274,11 +278,11 @@ function endRound() {
 
   const perfect = round.wrongCount === 0;
   document.getElementById("result-text").textContent = perfect
-    ? "ยอดเยี่ยม! จับคู่ถูกทั้งหมดไม่มีผิด"
-    : "จับคู่ครบทั้ง " + round.pairs.length + " คู่";
+    ? gtxt("matchPerfect")
+    : gtxt("matchComplete", { n: round.pairs.length });
   document.getElementById("result-meta").textContent =
-    "คะแนน " + round.score + " · จับผิด " + round.wrongCount + " ครั้ง · เวลา " + seconds + " วินาที" +
-    (round.isPractice ? " · รอบฝึกเฉพาะข้อที่ผิด" : "");
+    gtxt("matchMeta", { score: round.score, wrong: round.wrongCount, sec: seconds }) +
+    (round.isPractice ? gtxt("practiceRoundSuffix") : "");
   document.getElementById("best-score").textContent = bestScore();
 
   const wrongList = document.getElementById("wrong-list");
@@ -287,13 +291,13 @@ function endRound() {
   if (!wrongRows.length) {
     const li = document.createElement("li");
     li.className = "ok-row";
-    li.textContent = "ไม่มีฮะดีษที่จับผิด";
+    li.textContent = gtxt("noWrongHadith");
     wrongList.appendChild(li);
     document.getElementById("practice-btn").disabled = true;
   } else {
     wrongRows.forEach((h) => {
       const li = document.createElement("li");
-      li.textContent = "ฮะดีษที่ " + h.no + " — " + h.title + " (" + h.source + ")";
+      li.textContent = gtxt("wrongHadithLine", { no: h.no, title: h.title, source: h.source });
       wrongList.appendChild(li);
     });
     document.getElementById("practice-btn").disabled = false;
@@ -318,10 +322,10 @@ function renderCategoryChips() {
     });
     wrap.appendChild(chip);
   };
-  addChip("all", "ทั้งหมด (" + pool.length + ")");
+  addChip("all", gtxt("allCount", { n: pool.length }));
   categories.forEach((c) => {
     const count = pool.filter((h) => String(h.cat) === String(c.id)).length;
-    addChip(String(c.id), "หมวด " + c.id + " (" + count + ")");
+    addChip(String(c.id), gcat("hadithCat", c.id, c.title) + " (" + count + ")");
   });
 }
 
@@ -350,7 +354,7 @@ async function load() {
   }
   renderCategoryChips();
   if (!pool.length) {
-    document.querySelector(".game-hint").textContent = "ยังไม่มีข้อมูลฮะดีษในคลัง กลับไปดูที่หน้าคลังฮะดีษก่อน";
+    document.querySelector(".game-hint").textContent = gtxt("noDataGame");
     document.getElementById("start-btn").disabled = true;
   }
 }

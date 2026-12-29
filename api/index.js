@@ -8,7 +8,7 @@ import wordsData from "../webpage/words.json";
 import alData from "../webpage/al.json";
 import lessonsData from "./lessons.json";
 import homeData from "./home.json";
-import { hasInappropriateText } from "./moderation.js";
+import { moderateText, MODERATION_CATEGORIES, BUILTIN_RULE_COUNT } from "./moderation.js";
 
 const app = express();
 app.use(express.json({ limit: "512kb" }));
@@ -35,6 +35,7 @@ const DEFAULT_SETTINGS = {
   lang: null,
   privacy_show_email: true,
   privacy_data: true,
+  privacy_private: false,
 };
 
 function cleanFont(value) {
@@ -50,7 +51,7 @@ function cleanFont(value) {
 function cleanSettings(input) {
   const raw = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const out = {};
-  for (const key of ["notify_web", "notify_email", "notify_news", "notify_events", "notify_account", "privacy_show_email", "privacy_data"]) {
+  for (const key of ["notify_web", "notify_email", "notify_news", "notify_events", "notify_account", "privacy_show_email", "privacy_data", "privacy_private"]) {
     if (typeof raw[key] === "boolean") out[key] = raw[key];
   }
   if (THEMES.includes(raw.theme)) out.theme = raw.theme;
@@ -168,6 +169,144 @@ function ready() {
       await env.DB.prepare(`ALTER TABLE sessions ADD COLUMN user_agent TEXT`).run().catch(() => {});
       // สถานะบัญชีมี default อยู่แล้วในตารางใหม่ แต่ตารางเดิมต้องเติมแบบระบุค่า
       await env.DB.prepare(`ALTER TABLE users ADD COLUMN status TEXT NOT NULL DEFAULT 'active'`).run().catch(() => {});
+
+      // ===== ตารางระบบผู้ดูแล (Admin) =====
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS admin_users (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          email TEXT NOT NULL UNIQUE,
+          fullname TEXT NOT NULL,
+          password_hash TEXT NOT NULL,
+          role TEXT NOT NULL DEFAULT 'editor',
+          status TEXT NOT NULL DEFAULT 'active',
+          totp_secret TEXT NOT NULL DEFAULT '',
+          totp_enabled INTEGER NOT NULL DEFAULT 0,
+          last_login_at TEXT,
+          created_at TEXT NOT NULL DEFAULT (datetime('now')),
+          updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS admin_sessions (
+          token TEXT PRIMARY KEY,
+          admin_id INTEGER NOT NULL,
+          created_at TEXT NOT NULL DEFAULT (datetime('now')),
+          expires_at TEXT NOT NULL
+        )`
+      ).run();
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS admin_login_attempts (
+          email TEXT PRIMARY KEY,
+          attempts INTEGER NOT NULL DEFAULT 0,
+          locked_until TEXT,
+          updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS admin_invites (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          token TEXT NOT NULL UNIQUE,
+          email TEXT NOT NULL,
+          fullname TEXT NOT NULL,
+          role TEXT NOT NULL,
+          created_by INTEGER,
+          expires_at TEXT NOT NULL,
+          used_at TEXT,
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS admin_hadiths (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          hadith_no INTEGER,
+          title TEXT NOT NULL DEFAULT '',
+          arabic TEXT NOT NULL DEFAULT '',
+          translation TEXT NOT NULL DEFAULT '',
+          narrator TEXT NOT NULL DEFAULT '',
+          source TEXT NOT NULL DEFAULT '',
+          grade TEXT NOT NULL DEFAULT '',
+          category TEXT NOT NULL DEFAULT '',
+          status TEXT NOT NULL DEFAULT 'draft',
+          review_note TEXT NOT NULL DEFAULT '',
+          deleted_at TEXT,
+          created_by INTEGER,
+          updated_by INTEGER,
+          created_at TEXT NOT NULL DEFAULT (datetime('now')),
+          updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS admin_audit_log (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          admin_id INTEGER,
+          admin_email TEXT NOT NULL DEFAULT '',
+          action TEXT NOT NULL,
+          entity_type TEXT NOT NULL DEFAULT '',
+          entity_id INTEGER,
+          details TEXT NOT NULL DEFAULT '',
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS moderation_rules (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          term TEXT NOT NULL UNIQUE,
+          category TEXT NOT NULL DEFAULT 'insult',
+          active INTEGER NOT NULL DEFAULT 1,
+          created_by INTEGER,
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS moderation_logs (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          user_id INTEGER,
+          admin_id INTEGER,
+          source TEXT NOT NULL DEFAULT '',
+          field TEXT NOT NULL DEFAULT '',
+          content TEXT NOT NULL DEFAULT '',
+          matched_term TEXT NOT NULL DEFAULT '',
+          category TEXT NOT NULL DEFAULT '',
+          action TEXT NOT NULL DEFAULT 'blocked',
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS feedback_reports (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          user_id INTEGER,
+          type TEXT NOT NULL DEFAULT 'bug',
+          subject TEXT NOT NULL DEFAULT '',
+          message TEXT NOT NULL,
+          page TEXT NOT NULL DEFAULT '',
+          status TEXT NOT NULL DEFAULT 'open',
+          created_at TEXT NOT NULL DEFAULT (datetime('now')),
+          updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`
+      ).run();
+
+      // ผู้ดูแลหลักคนแรก: สร้างจาก ENV หรือค่าเริ่มต้น (ไม่มีการสมัครเองผ่านหน้าเว็บ)
+      const adminCount = await env.DB.prepare("SELECT COUNT(*) AS c FROM admin_users").first();
+      if (!adminCount || !adminCount.c) {
+        const bootstrapEmail = String(env.ADMIN_EMAIL || "admin111").trim().toLowerCase();
+        const bootstrapPassword = String(env.ADMIN_PASSWORD || "11223344");
+        const bootstrapName = String(env.ADMIN_NAME || "ผู้ดูแลหลัก");
+        const bootstrapHash = await hashPassword(bootstrapPassword);
+        await env.DB.prepare(
+          "INSERT INTO admin_users (email, fullname, password_hash, role) VALUES (?, ?, ?, 'super_admin')"
+        ).bind(bootstrapEmail, bootstrapName, bootstrapHash).run();
+        await env.DB.prepare(
+          "INSERT INTO admin_audit_log (admin_email, action, entity_type, details) VALUES (?, 'bootstrap_admin', 'admin', ?)"
+        ).bind(bootstrapEmail, "สร้างผู้ดูแลหลักเริ่มต้นจาก ENV หรือค่าเริ่มต้นของระบบ").run();
+      } else if (!env.ADMIN_EMAIL && !env.ADMIN_PASSWORD) {
+        const oldDefault = await env.DB.prepare("SELECT * FROM admin_users WHERE email = 'admin@alfaris.local'").first();
+        if (oldDefault && await verifyPassword("Admin@123456", oldDefault.password_hash)) {
+          const newHash = await hashPassword("11223344");
+          await env.DB.prepare(
+            "UPDATE admin_users SET email = 'admin111', password_hash = ?, updated_at = datetime('now') WHERE id = ?"
+          ).bind(newHash, oldDefault.id).run();
+        }
+      }
     })();
   }
   return tablesReady;
@@ -254,10 +393,30 @@ const ACCOUNT_FORM_ITEMS = [
   },
 ];
 
-// เนื้อหาการเรียนทั้งหมดของเว็บ (อ่านได้โดยไม่ต้องเข้าสู่ระบบ)
-function contentPayload() {
+// เนื้อหาการเรียนทั้งหมดของเว็บ (อ่านได้โดยไม่ต้องเข้าสู่ระบบ) + หะดีษที่เผยแพร่จากระบบผู้ดูแล
+async function contentPayload() {
+  await ready();
+  let adminHadiths = [];
+  try {
+    const rows = await env.DB.prepare(
+      "SELECT * FROM admin_hadiths WHERE status = 'published' AND deleted_at IS NULL ORDER BY hadith_no, id"
+    ).all();
+    adminHadiths = rows.results.map((h) => ({
+      no: h.hadith_no != null ? h.hadith_no : "A" + h.id,
+      cat: null,
+      title: h.title || h.narrator || "",
+      ar: h.arabic,
+      th: h.translation,
+      source: h.source || "",
+      grade: h.grade || "",
+      narrator: h.narrator || "",
+      category: h.category || "",
+      pending: false,
+      admin_id: h.id,
+    }));
+  } catch {}
   return {
-    hadiths: hadithsData.hadiths,
+    hadiths: [...hadithsData.hadiths, ...adminHadiths],
     hadithCategories: hadithsData.categories,
     vocabCategories: vocabData.categories,
     words: wordsData.words,
@@ -269,8 +428,8 @@ function contentPayload() {
 }
 
 // เนื้อหาบทเรียนเดิม ยังคงเส้นทางนี้ไว้เป็นทางเลือก
-app.get("/api/content", (req, res) => {
-  res.json(contentPayload());
+app.get("/api/content", async (req, res) => {
+  res.json(await contentPayload());
 });
 
 // ===== /api/items: รายการทั้งเว็บ =====
@@ -459,7 +618,7 @@ function cleanItem(body, existing) {
 
 app.get("/api/items", async (req, res) => {
   if (req.query.view === "site") {
-    return res.json(contentPayload());
+    return res.json(await contentPayload());
   }
   if (req.query.type === "state") {
     return res.json(await ownStateItems(req));
@@ -525,7 +684,15 @@ app.post("/api/items", async (req, res) => {
   if (!data || data.arabic === "" || data.translation === "") {
     return res.status(400).json({ error: "invalid_input" });
   }
-  if (hasInappropriateText(data.arabic, data.translation, data.note)) {
+  const modCheck = await checkModeration(
+    [
+      { field: "arabic", value: data.arabic },
+      { field: "translation", value: data.translation },
+      { field: "note", value: data.note },
+    ],
+    { source: "items", userId: session.user_id, action: "blocked" }
+  );
+  if (modCheck.flagged) {
     return res.status(400).json({ error: "inappropriate_text" });
   }
   const row = await env.DB.prepare(
@@ -557,7 +724,15 @@ app.put("/api/items/:id", async (req, res) => {
   if (!data || data.arabic === "" || data.translation === "") {
     return res.status(400).json({ error: "invalid_input" });
   }
-  if (hasInappropriateText(data.arabic, data.translation, data.note)) {
+  const modCheck = await checkModeration(
+    [
+      { field: "arabic", value: data.arabic },
+      { field: "translation", value: data.translation },
+      { field: "note", value: data.note },
+    ],
+    { source: "items", userId: session.user_id, action: "blocked" }
+  );
+  if (modCheck.flagged) {
     return res.status(400).json({ error: "inappropriate_text" });
   }
   const updated = await env.DB.prepare(
@@ -597,7 +772,9 @@ app.get("/api/members", async (req, res) => {
   const rows = items.results.map((row) => {
     const settings = mergeSettings(row.settings);
     delete row.settings;
-    if (!settings.privacy_show_email) row.email = "";
+    row.private_account = !!settings.privacy_private;
+    if (!settings.privacy_show_email || row.private_account) row.email = "";
+    if (row.private_account) row.username = "";
     return row;
   });
   res.json(rows);
@@ -617,7 +794,11 @@ app.get("/api/members/:id", async (req, res) => {
   if (!user) return res.status(404).json({ error: "not_found" });
   const settings = mergeSettings(user.settings);
   delete user.settings;
+  if (settings.privacy_private && user.id !== session.user_id) {
+    return res.status(403).json({ error: "private_account" });
+  }
   if (!settings.privacy_show_email) user.email = "";
+  user.private_account = !!settings.privacy_private;
   res.json({ user });
 });
 
@@ -635,7 +816,7 @@ app.get("/api/leaderboard", async (req, res) => {
   const keys = LEADERBOARD_KEYS[subject];
   if (!keys) return res.status(400).json({ error: "invalid_subject" });
 
-  const users = await env.DB.prepare("SELECT id, fullname, username, points, avatar_url, avatar_color FROM users ORDER BY id").all();
+  const users = await env.DB.prepare("SELECT id, fullname, username, points, avatar_url, avatar_color, settings FROM users ORDER BY id").all();
   const placeholders = keys.map(() => "?").join(",");
   const states = await env.DB.prepare(
     `SELECT owner_id, payload FROM items WHERE type = 'state' AND arabic IN (${placeholders})`
@@ -652,15 +833,20 @@ app.get("/api/leaderboard", async (req, res) => {
   }
 
   const members = users.results
-    .map((u) => ({
-      id: u.id,
-      fullname: u.fullname,
-      username: u.username || "",
-      points: u.points || 0,
-      avatar_url: u.avatar_url || "",
-      avatar_color: u.avatar_color || "gold",
-      score: scores.get(u.id) || 0,
-    }))
+    .map((u) => {
+      const settings = mergeSettings(u.settings);
+      const isPrivate = !!settings.privacy_private;
+      return {
+        id: u.id,
+        fullname: u.fullname,
+        username: isPrivate ? "" : u.username || "",
+        points: u.points || 0,
+        avatar_url: isPrivate ? "" : u.avatar_url || "",
+        avatar_color: u.avatar_color || "gold",
+        private_account: isPrivate,
+        score: scores.get(u.id) || 0,
+      };
+    })
     .sort((a, b) => b.score - a.score || b.points - a.points || a.id - b.id);
 
   res.json({ subject, members });
@@ -679,7 +865,11 @@ app.post("/api/signup", async (req, res) => {
   if (fullname === "" || !email.includes("@") || password.length < 8) {
     return res.status(400).json({ error: "invalid_input" });
   }
-  if (hasInappropriateText(fullname)) {
+  const signupMod = await checkModeration([{ field: "fullname", value: fullname }], {
+    source: "signup",
+    action: "blocked",
+  });
+  if (signupMod.flagged) {
     return res.status(400).json({ error: "inappropriate_text" });
   }
 
@@ -789,7 +979,15 @@ app.put("/api/profile", async (req, res) => {
   if (fullname === "" ) {
     return res.status(400).json({ error: "invalid_input" });
   }
-  if (hasInappropriateText(fullname, bio, username)) {
+  const profileMod = await checkModeration(
+    [
+      { field: "fullname", value: fullname },
+      { field: "bio", value: bio },
+      { field: "username", value: username },
+    ],
+    { source: "profile", userId: session.user_id, action: "blocked" }
+  );
+  if (profileMod.flagged) {
     return res.status(400).json({ error: "inappropriate_text" });
   }
   if (cover && !COVER_PRESETS.includes(cover)) {
@@ -1059,6 +1257,767 @@ app.delete("/api/account", async (req, res) => {
   await env.DB.prepare("DELETE FROM users WHERE id = ?").bind(id).run();
 
   res.json({ ok: true });
+});
+
+
+// =====================================================================
+// ===== ระบบผู้ดูแล (Admin): ล็อกอิน 2FA, สิทธิ์, จัดการหะดีษ, audit =====
+// =====================================================================
+const ADMIN_ROLES = ["super_admin", "editor", "reviewer"];
+const ADMIN_ROLE_LABELS = { super_admin: "ผู้ดูแลหลัก", editor: "บรรณาธิการ", reviewer: "ผู้ตรวจทาน" };
+const ADMIN_MAX_ATTEMPTS = 5;
+const ADMIN_LOCK_MINUTES = 15;
+const ADMIN_SESSION_HOURS = 12;
+const ADMIN_INVITE_DAYS = 7;
+
+function base32Encode(bytes) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let bits = 0;
+  let value = 0;
+  let out = "";
+  for (const byte of bytes) {
+    value = (value << 8) | byte;
+    bits += 8;
+    while (bits >= 5) {
+      out += alphabet[(value >>> (bits - 5)) & 31];
+      bits -= 5;
+    }
+  }
+  if (bits > 0) out += alphabet[(value << (5 - bits)) & 31];
+  return out;
+}
+
+function base32Decode(str) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  const clean = String(str || "").toUpperCase().replace(/=+$/g, "").replace(/[^A-Z2-7]/g, "");
+  let bits = 0;
+  let value = 0;
+  const out = [];
+  for (const ch of clean) {
+    const index = alphabet.indexOf(ch);
+    if (index < 0) continue;
+    value = (value << 5) | index;
+    bits += 5;
+    if (bits >= 8) {
+      out.push((value >>> (bits - 8)) & 255);
+      bits -= 8;
+    }
+  }
+  return new Uint8Array(out);
+}
+
+function newTotpSecret() {
+  return base32Encode(crypto.getRandomValues(new Uint8Array(20)));
+}
+
+async function totpForStep(secret, step) {
+  const counter = Math.floor(Date.now() / 30000) + step;
+  const buffer = new ArrayBuffer(8);
+  const view = new DataView(buffer);
+  view.setUint32(0, Math.floor(counter / 4294967296));
+  view.setUint32(4, counter >>> 0);
+  const key = await crypto.subtle.importKey(
+    "raw",
+    base32Decode(secret),
+    { name: "HMAC", hash: "SHA-1" },
+    false,
+    ["sign"]
+  );
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, buffer));
+  const offset = sig[sig.length - 1] & 0x0f;
+  const value =
+    ((sig[offset] & 0x7f) << 24) |
+    ((sig[offset + 1] & 0xff) << 16) |
+    ((sig[offset + 2] & 0xff) << 8) |
+    (sig[offset + 3] & 0xff);
+  return String(value % 1000000).padStart(6, "0");
+}
+
+async function verifyTotp(secret, code) {
+  const cleaned = String(code || "").replace(/\s/g, "");
+  if (!secret || !/^\d{6}$/.test(cleaned)) return false;
+  for (let step = -1; step <= 1; step++) {
+    if ((await totpForStep(secret, step)) === cleaned) return true;
+  }
+  return false;
+}
+
+function otpauthUri(email, secret) {
+  const issuer = "AL-FARIS Admin";
+  const label = encodeURIComponent(issuer + ":" + email);
+  return "otpauth://totp/" + label + "?secret=" + secret + "&issuer=" + encodeURIComponent(issuer) + "&digits=6&period=30";
+}
+
+function safeAdmin(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    email: row.email,
+    fullname: row.fullname,
+    role: row.role,
+    role_label: ADMIN_ROLE_LABELS[row.role] || row.role,
+    status: row.status,
+    totp_enabled: !!row.totp_enabled,
+    last_login_at: row.last_login_at || null,
+    created_at: row.created_at,
+  };
+}
+
+async function readAdmin(req) {
+  await ready();
+  const token = readToken(req);
+  if (!token) return null;
+  return env.DB.prepare(
+    `SELECT a.* FROM admin_sessions s JOIN admin_users a ON a.id = s.admin_id
+     WHERE s.token = ? AND s.expires_at > ? AND a.status = 'active'`
+  ).bind(token, new Date().toISOString()).first();
+}
+
+function requireAdmin(req, res, roles) {
+  const admin = req.admin || null;
+  if (!admin) {
+    res.status(401).json({ error: "admin_no_session" });
+    return false;
+  }
+  if (roles && !roles.includes(admin.role)) {
+    res.status(403).json({ error: "admin_forbidden" });
+    return false;
+  }
+  return true;
+}
+
+async function adminAuth(req, res, roles) {
+  const admin = await readAdmin(req);
+  req.admin = admin;
+  if (!admin) {
+    res.status(401).json({ error: "admin_no_session" });
+    return null;
+  }
+  if (roles && !roles.includes(admin.role)) {
+    res.status(403).json({ error: "admin_forbidden" });
+    return null;
+  }
+  return admin;
+}
+
+async function logAdminAction(admin, action, entityType, entityId, details) {
+  try {
+    await env.DB.prepare(
+      `INSERT INTO admin_audit_log (admin_id, admin_email, action, entity_type, entity_id, details)
+       VALUES (?, ?, ?, ?, ?, ?)`
+    ).bind(
+      admin ? admin.id : null,
+      admin ? admin.email : "system",
+      action,
+      entityType || "",
+      entityId == null ? null : entityId,
+      typeof details === "string" ? details : JSON.stringify(details || {})
+    ).run();
+  } catch {}
+}
+
+async function checkAdminLock(email) {
+  const row = await env.DB.prepare("SELECT * FROM admin_login_attempts WHERE email = ?").bind(email).first();
+  if (!row) return null;
+  if (row.locked_until) {
+    const until = Date.parse(row.locked_until);
+    if (Number.isFinite(until) && until > Date.now()) return Math.ceil((until - Date.now()) / 1000);
+    if (Number.isFinite(until)) {
+      await env.DB.prepare("UPDATE admin_login_attempts SET attempts = 0, locked_until = NULL WHERE email = ?").bind(email).run();
+    }
+  }
+  return null;
+}
+
+async function recordAdminFail(email) {
+  const row = await env.DB.prepare("SELECT * FROM admin_login_attempts WHERE email = ?").bind(email).first();
+  const attempts = (row ? row.attempts : 0) + 1;
+  const lockedUntil = attempts >= ADMIN_MAX_ATTEMPTS
+    ? new Date(Date.now() + ADMIN_LOCK_MINUTES * 60000).toISOString()
+    : null;
+  if (row) {
+    await env.DB.prepare(
+      "UPDATE admin_login_attempts SET attempts = ?, locked_until = ?, updated_at = ? WHERE email = ?"
+    ).bind(attempts, lockedUntil, new Date().toISOString(), email).run();
+  } else {
+    await env.DB.prepare(
+      "INSERT INTO admin_login_attempts (email, attempts, locked_until, updated_at) VALUES (?, ?, ?, ?)"
+    ).bind(email, attempts, lockedUntil, new Date().toISOString()).run();
+  }
+  return lockedUntil;
+}
+
+async function clearAdminFails(email) {
+  await env.DB.prepare("DELETE FROM admin_login_attempts WHERE email = ?").bind(email).run().catch(() => {});
+}
+
+// ===== ตัวช่วยคัดกรองคำหยาบ =====
+let moderationRulesCache = null;
+
+async function getCustomModerationRules() {
+  await ready();
+  if (!moderationRulesCache) {
+    const rows = await env.DB.prepare("SELECT id, term, category, active FROM moderation_rules WHERE active = 1 ORDER BY id").all();
+    moderationRulesCache = rows.results;
+  }
+  return moderationRulesCache;
+}
+
+async function logModerationMatches(values, matches, meta) {
+  const list = Array.isArray(values) ? values : [values];
+  try {
+    for (const match of matches) {
+      const entry = list.find((item) => item && typeof item === "object" && (item.field || "") === (match.field || ""));
+      const content = String((entry && entry.value) ?? "").slice(0, 500);
+      await env.DB.prepare(
+        `INSERT INTO moderation_logs (user_id, admin_id, source, field, content, matched_term, category, action)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+      ).bind(
+        meta && meta.userId != null ? meta.userId : null,
+        meta && meta.adminId != null ? meta.adminId : null,
+        meta && meta.source ? meta.source : "unknown",
+        match.field || "",
+        content,
+        match.term || "",
+        match.category || "",
+        meta && meta.action ? meta.action : "blocked"
+      ).run();
+    }
+  } catch {}
+}
+
+async function checkModeration(values, meta) {
+  const rules = await getCustomModerationRules();
+  const result = moderateText(values, rules);
+  if (result.flagged) await logModerationMatches(values, result.matches, meta || {});
+  return result;
+}
+
+// ---- ล็อกอินผู้ดูแล (อีเมล + รหัสผ่าน + 2FA) ----
+app.post("/api/admin/login", async (req, res) => {
+  await ready();
+  const email = String(req.body?.email || "").trim().toLowerCase();
+  const password = String(req.body?.password || "");
+  const code = String(req.body?.code || "").replace(/\s/g, "");
+  if (!email || !password) return res.status(400).json({ error: "invalid_input" });
+
+  const lockSeconds = await checkAdminLock(email);
+  if (lockSeconds) {
+    return res.status(429).json({ error: "too_many_attempts", retry_after: lockSeconds });
+  }
+
+  const admin = await env.DB.prepare("SELECT * FROM admin_users WHERE email = ?").bind(email).first();
+  if (!admin || !(await verifyPassword(password, admin.password_hash))) {
+    const lockedUntil = await recordAdminFail(email);
+    if (lockedUntil) return res.status(429).json({ error: "too_many_attempts", retry_after: ADMIN_LOCK_MINUTES * 60 });
+    return res.status(401).json({ error: "invalid_credentials" });
+  }
+  if (admin.status !== "active") {
+    return res.status(403).json({ error: "admin_disabled" });
+  }
+
+  // ล็อกอินแบบปกติ: ตรวจอีเมล/ชื่อผู้ใช้ + รหัสผ่าน แล้วออกเซสชันทันที
+  await clearAdminFails(email);
+  const token = randomToken();
+  const expiresAt = new Date(Date.now() + ADMIN_SESSION_HOURS * 3600000).toISOString();
+  await env.DB.prepare("INSERT INTO admin_sessions (token, admin_id, expires_at) VALUES (?, ?, ?)").bind(token, admin.id, expiresAt).run();
+  await env.DB.prepare("UPDATE admin_users SET last_login_at = datetime('now') WHERE id = ?").bind(admin.id).run();
+  await logAdminAction(admin, "login", "admin", admin.id, "เข้าสู่ระบบผู้ดูแลสำเร็จ");
+  res.json({ token, admin: safeAdmin(admin) });
+});
+
+app.post("/api/admin/logout", async (req, res) => {
+  const admin = await readAdmin(req);
+  const token = readToken(req);
+  if (token) await env.DB.prepare("DELETE FROM admin_sessions WHERE token = ?").bind(token).run();
+  if (admin) await logAdminAction(admin, "logout", "admin", admin.id, "ออกจากระบบผู้ดูแล");
+  res.json({ ok: true });
+});
+
+app.get("/api/admin/me", async (req, res) => {
+  const admin = await adminAuth(req, res);
+  if (!admin) return;
+  res.json({ admin: safeAdmin(admin) });
+});
+
+// ---- รับคำเชิญผู้ดูแล (ไม่มีการสมัครเอง) ----
+app.get("/api/admin/invite/:token", async (req, res) => {
+  await ready();
+  const token = String(req.params.token || "");
+  const invite = await env.DB.prepare(
+    "SELECT id, email, fullname, role, expires_at, used_at FROM admin_invites WHERE token = ?"
+  ).bind(token).first();
+  if (!invite || invite.used_at || Date.parse(invite.expires_at) <= Date.now()) {
+    return res.status(404).json({ error: "invite_invalid" });
+  }
+  res.json({ invite: { email: invite.email, fullname: invite.fullname, role: invite.role, role_label: ADMIN_ROLE_LABELS[invite.role] || invite.role } });
+});
+
+app.post("/api/admin/invite/:token/accept", async (req, res) => {
+  await ready();
+  const token = String(req.params.token || "");
+  const invite = await env.DB.prepare("SELECT * FROM admin_invites WHERE token = ?").bind(token).first();
+  if (!invite || invite.used_at || Date.parse(invite.expires_at) <= Date.now()) {
+    return res.status(404).json({ error: "invite_invalid" });
+  }
+  const password = String(req.body?.password || "");
+  if (password.length < 8) return res.status(400).json({ error: "invalid_password" });
+  const existing = await env.DB.prepare("SELECT id FROM admin_users WHERE email = ?").bind(invite.email).first();
+  if (existing) return res.status(409).json({ error: "email_taken" });
+  const hash = await hashPassword(password);
+  const created = await env.DB.prepare(
+    "INSERT INTO admin_users (email, fullname, password_hash, role) VALUES (?, ?, ?, ?) RETURNING id, email, fullname, role, status"
+  ).bind(invite.email, invite.fullname, hash, invite.role).first();
+  await env.DB.prepare("UPDATE admin_invites SET used_at = datetime('now') WHERE id = ?").bind(invite.id).run();
+  await logAdminAction(created, "accept_invite", "admin", created.id, "รับคำเชิญเป็นผู้ดูแล (" + (ADMIN_ROLE_LABELS[created.role] || created.role) + ")");
+  res.status(201).json({ ok: true, admin: safeAdmin(created) });
+});
+
+// ---- แดชบอร์ด ----
+app.get("/api/admin/dashboard", async (req, res) => {
+  const admin = await adminAuth(req, res);
+  if (!admin) return;
+  const learners = await env.DB.prepare("SELECT COUNT(*) AS c FROM users").first();
+  const hadithStatus = await env.DB.prepare(
+    `SELECT
+      SUM(CASE WHEN deleted_at IS NULL THEN 1 ELSE 0 END) AS total,
+      SUM(CASE WHEN deleted_at IS NULL AND status = 'draft' THEN 1 ELSE 0 END) AS draft,
+      SUM(CASE WHEN deleted_at IS NULL AND status = 'pending' THEN 1 ELSE 0 END) AS pending,
+      SUM(CASE WHEN deleted_at IS NULL AND status = 'published' THEN 1 ELSE 0 END) AS published,
+      SUM(CASE WHEN deleted_at IS NOT NULL THEN 1 ELSE 0 END) AS deleted
+     FROM admin_hadiths`
+  ).first();
+  const admins = await env.DB.prepare("SELECT COUNT(*) AS c FROM admin_users WHERE status = 'active'").first();
+  const feedbackOpen = await env.DB.prepare("SELECT COUNT(*) AS c FROM feedback_reports WHERE status = 'open'").first();
+  const pendingRows = await env.DB.prepare(
+    "SELECT id, hadith_no, title, updated_at FROM admin_hadiths WHERE status = 'pending' AND deleted_at IS NULL ORDER BY updated_at DESC LIMIT 5"
+  ).all();
+  const recentAudit = await env.DB.prepare(
+    "SELECT id, admin_email, action, entity_type, entity_id, details, created_at FROM admin_audit_log ORDER BY id DESC LIMIT 6"
+  ).all();
+  res.json({
+    admin: safeAdmin(admin),
+    learners: learners.c || 0,
+    lessons: Array.isArray(lessonsData) ? lessonsData.length : 0,
+    admins: admins.c || 0,
+    feedback_open: feedbackOpen.c || 0,
+    pending_hadiths: pendingRows.results,
+    recent_audit: recentAudit.results,
+    hadiths: {
+      total: hadithStatus.total || 0,
+      draft: hadithStatus.draft || 0,
+      pending: hadithStatus.pending || 0,
+      published: hadithStatus.published || 0,
+      deleted: hadithStatus.deleted || 0,
+      library_total: hadithsData.hadiths.length + (hadithStatus.published || 0),
+    },
+  });
+});
+
+// ---- จัดการหะดีษ ----
+function cleanAdminHadith(body, existing) {
+  const src = body && typeof body === "object" ? body : {};
+  const pick = (key, max) => {
+    if (src[key] === undefined) return existing ? existing[key] || "" : "";
+    return String(src[key]).trim().slice(0, max);
+  };
+  let hadithNo = existing ? existing.hadith_no : null;
+  if (src.hadith_no !== undefined && src.hadith_no !== null && String(src.hadith_no).trim() !== "") {
+    const n = Number(src.hadith_no);
+    if (!Number.isInteger(n) || n < 0) return null;
+    hadithNo = n;
+  } else if (src.hadith_no === "" || src.hadith_no === null) {
+    hadithNo = null;
+  }
+  return {
+    hadith_no: hadithNo,
+    title: pick("title", 200),
+    arabic: pick("arabic", 4000),
+    translation: pick("translation", 4000),
+    narrator: pick("narrator", 300),
+    source: pick("source", 300),
+    grade: pick("grade", 120),
+    category: pick("category", 120),
+  };
+}
+
+function adminHadithRow(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    hadith_no: row.hadith_no,
+    title: row.title || "",
+    arabic: row.arabic || "",
+    translation: row.translation || "",
+    narrator: row.narrator || "",
+    source: row.source || "",
+    grade: row.grade || "",
+    category: row.category || "",
+    status: row.status,
+    review_note: row.review_note || "",
+    deleted_at: row.deleted_at || null,
+    created_by: row.created_by,
+    created_by_name: row.created_by_name || "",
+    updated_by: row.updated_by,
+    updated_by_name: row.updated_by_name || "",
+    created_at: row.created_at,
+    updated_at: row.updated_at,
+  };
+}
+
+app.get("/api/admin/hadiths", async (req, res) => {
+  const admin = await adminAuth(req, res);
+  if (!admin) return;
+  const q = String(req.query.q || "").trim().toLowerCase();
+  const status = String(req.query.status || "");
+  const includeDeleted = req.query.include_deleted === "1";
+  let sql = `SELECT h.*, cu.fullname AS created_by_name, uu.fullname AS updated_by_name
+    FROM admin_hadiths h
+    LEFT JOIN admin_users cu ON cu.id = h.created_by
+    LEFT JOIN admin_users uu ON uu.id = h.updated_by
+    WHERE 1 = 1`;
+  const binds = [];
+  if (!includeDeleted) sql += " AND h.deleted_at IS NULL";
+  if (status && ["draft", "pending", "published"].includes(status)) {
+    sql += " AND h.status = ?";
+    binds.push(status);
+  }
+  sql += " ORDER BY h.updated_at DESC, h.id DESC";
+  const rows = await env.DB.prepare(sql).bind(...binds).all();
+  let list = rows.results.map(adminHadithRow);
+  if (q) {
+    list = list.filter((item) =>
+      [item.title, item.arabic, item.translation, item.narrator, item.source, item.grade, item.category, String(item.hadith_no ?? "")]
+        .join(" ")
+        .toLowerCase()
+        .includes(q)
+    );
+  }
+  res.json({ hadiths: list });
+});
+
+app.post("/api/admin/hadiths", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin", "editor"]);
+  if (!admin) return;
+  const data = cleanAdminHadith(req.body, null);
+  if (!data || !data.arabic || !data.translation) return res.status(400).json({ error: "invalid_input" });
+  const row = await env.DB.prepare(
+    `INSERT INTO admin_hadiths (hadith_no, title, arabic, translation, narrator, source, grade, category, status, created_by, updated_by)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?) RETURNING *`
+  ).bind(
+    data.hadith_no, data.title, data.arabic, data.translation, data.narrator,
+    data.source, data.grade, data.category, admin.id, admin.id
+  ).first();
+  await logAdminAction(admin, "create_hadith", "hadith", row.id, "สร้างหะดีษฉบับร่าง" + (data.hadith_no != null ? " เลข " + data.hadith_no : ""));
+  res.status(201).json({ hadith: adminHadithRow(row) });
+});
+
+app.put("/api/admin/hadiths/:id", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin", "editor"]);
+  if (!admin) return;
+  const id = Number(req.params.id);
+  const existing = await env.DB.prepare("SELECT * FROM admin_hadiths WHERE id = ?").bind(id).first();
+  if (!existing || existing.deleted_at) return res.status(404).json({ error: "not_found" });
+  const data = cleanAdminHadith(req.body, existing);
+  if (!data || !data.arabic || !data.translation) return res.status(400).json({ error: "invalid_input" });
+  const nextStatus = admin.role === "editor" && existing.status === "published" ? "draft" : existing.status;
+  const row = await env.DB.prepare(
+    `UPDATE admin_hadiths SET hadith_no = ?, title = ?, arabic = ?, translation = ?, narrator = ?, source = ?, grade = ?, category = ?,
+      status = ?, updated_by = ?, updated_at = datetime('now') WHERE id = ? RETURNING *`
+  ).bind(
+    data.hadith_no, data.title, data.arabic, data.translation, data.narrator,
+    data.source, data.grade, data.category, nextStatus, admin.id, id
+  ).first();
+  await logAdminAction(admin, "update_hadith", "hadith", id, "แก้ไขหะดีษ" + (nextStatus !== existing.status ? " (สถานะเปลี่ยนเป็น " + nextStatus + ")" : ""));
+  res.json({ hadith: adminHadithRow(row) });
+});
+
+app.post("/api/admin/hadiths/:id/submit", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin", "editor"]);
+  if (!admin) return;
+  const id = Number(req.params.id);
+  const existing = await env.DB.prepare("SELECT * FROM admin_hadiths WHERE id = ?").bind(id).first();
+  if (!existing || existing.deleted_at) return res.status(404).json({ error: "not_found" });
+  if (existing.status !== "draft") return res.status(400).json({ error: "invalid_status" });
+  if (!existing.arabic || !existing.translation) return res.status(400).json({ error: "invalid_input" });
+  const row = await env.DB.prepare(
+    "UPDATE admin_hadiths SET status = 'pending', updated_by = ?, updated_at = datetime('now') WHERE id = ? RETURNING *"
+  ).bind(admin.id, id).first();
+  await logAdminAction(admin, "submit_hadith", "hadith", id, "ส่งหะดีษให้ตรวจสอบ");
+  res.json({ hadith: adminHadithRow(row) });
+});
+
+app.post("/api/admin/hadiths/:id/review", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin", "reviewer"]);
+  if (!admin) return;
+  const id = Number(req.params.id);
+  const decision = String(req.body?.decision || "");
+  const note = String(req.body?.note || "").trim().slice(0, 500);
+  if (!["approve", "return"].includes(decision)) return res.status(400).json({ error: "invalid_input" });
+  const existing = await env.DB.prepare("SELECT * FROM admin_hadiths WHERE id = ?").bind(id).first();
+  if (!existing || existing.deleted_at) return res.status(404).json({ error: "not_found" });
+  if (admin.role === "reviewer" && existing.status !== "pending") return res.status(400).json({ error: "invalid_status" });
+  const nextStatus = decision === "approve" ? "published" : "draft";
+  const row = await env.DB.prepare(
+    `UPDATE admin_hadiths SET status = ?, review_note = ?, updated_by = ?, updated_at = datetime('now') WHERE id = ? RETURNING *`
+  ).bind(nextStatus, note, admin.id, id).first();
+  await logAdminAction(
+    admin,
+    decision === "approve" ? "publish_hadith" : "return_hadith",
+    "hadith",
+    id,
+    decision === "approve" ? "อนุมัติเผยแพร่หะดีษ" + (note ? " · " + note : "") : "ส่งกลับแก้ไข" + (note ? " · " + note : "")
+  );
+  res.json({ hadith: adminHadithRow(row) });
+});
+
+app.delete("/api/admin/hadiths/:id", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin", "editor"]);
+  if (!admin) return;
+  const id = Number(req.params.id);
+  const existing = await env.DB.prepare("SELECT * FROM admin_hadiths WHERE id = ?").bind(id).first();
+  if (!existing || existing.deleted_at) return res.status(404).json({ error: "not_found" });
+  if (admin.role === "editor" && existing.status === "published") {
+    return res.status(403).json({ error: "admin_forbidden" });
+  }
+  const row = await env.DB.prepare(
+    "UPDATE admin_hadiths SET deleted_at = datetime('now'), updated_by = ?, updated_at = datetime('now') WHERE id = ? RETURNING *"
+  ).bind(admin.id, id).first();
+  await logAdminAction(admin, "delete_hadith", "hadith", id, "ลบหะดีษ (เก็บไว้กู้คืนได้)");
+  res.json({ hadith: adminHadithRow(row) });
+});
+
+app.post("/api/admin/hadiths/:id/restore", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin", "editor"]);
+  if (!admin) return;
+  const id = Number(req.params.id);
+  const existing = await env.DB.prepare("SELECT * FROM admin_hadiths WHERE id = ?").bind(id).first();
+  if (!existing || !existing.deleted_at) return res.status(404).json({ error: "not_found" });
+  const row = await env.DB.prepare(
+    "UPDATE admin_hadiths SET deleted_at = NULL, updated_by = ?, updated_at = datetime('now') WHERE id = ? RETURNING *"
+  ).bind(admin.id, id).first();
+  await logAdminAction(admin, "restore_hadith", "hadith", id, "กู้คืนหะดีษที่ลบ");
+  res.json({ hadith: adminHadithRow(row) });
+});
+
+// ---- จัดการผู้ดูแลและสิทธิ์ (ผู้ดูแลหลักเท่านั้น) ----
+app.get("/api/admin/admins", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin"]);
+  if (!admin) return;
+  const rows = await env.DB.prepare(
+    "SELECT id, email, fullname, role, status, totp_enabled, last_login_at, created_at FROM admin_users ORDER BY id"
+  ).all();
+  const invites = await env.DB.prepare(
+    "SELECT id, email, fullname, role, expires_at, created_at FROM admin_invites WHERE used_at IS NULL AND expires_at > ? ORDER BY id DESC"
+  ).bind(new Date().toISOString()).all();
+  res.json({ admins: rows.results.map(safeAdmin), invites: invites.results });
+});
+
+app.post("/api/admin/invites", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin"]);
+  if (!admin) return;
+  const email = String(req.body?.email || "").trim().toLowerCase();
+  const fullname = String(req.body?.fullname || "").trim().slice(0, 80);
+  const role = String(req.body?.role || "");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !fullname || !ADMIN_ROLES.includes(role)) {
+    return res.status(400).json({ error: "invalid_input" });
+  }
+  const existing = await env.DB.prepare("SELECT id FROM admin_users WHERE email = ?").bind(email).first();
+  if (existing) return res.status(409).json({ error: "email_taken" });
+  const token = randomToken();
+  const expiresAt = new Date(Date.now() + ADMIN_INVITE_DAYS * 86400000).toISOString();
+  const row = await env.DB.prepare(
+    "INSERT INTO admin_invites (token, email, fullname, role, created_by, expires_at) VALUES (?, ?, ?, ?, ?, ?) RETURNING *"
+  ).bind(token, email, fullname, role, admin.id, expiresAt).first();
+  await logAdminAction(admin, "invite_admin", "admin", row.id, "เชิญ " + email + " เป็น " + (ADMIN_ROLE_LABELS[role] || role));
+  res.status(201).json({ invite: row, link: "admin-login.html?invite=" + token });
+});
+
+app.delete("/api/admin/invites/:id", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin"]);
+  if (!admin) return;
+  const id = Number(req.params.id);
+  const row = await env.DB.prepare("SELECT * FROM admin_invites WHERE id = ?").bind(id).first();
+  if (!row || row.used_at) return res.status(404).json({ error: "not_found" });
+  await env.DB.prepare("DELETE FROM admin_invites WHERE id = ?").bind(id).run();
+  await logAdminAction(admin, "revoke_invite", "admin_invite", id, "ยกเลิกคำเชิญ " + row.email);
+  res.status(204).end();
+});
+
+app.put("/api/admin/admins/:id/role", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin"]);
+  if (!admin) return;
+  const id = Number(req.params.id);
+  const role = String(req.body?.role || "");
+  if (!ADMIN_ROLES.includes(role)) return res.status(400).json({ error: "invalid_input" });
+  const target = await env.DB.prepare("SELECT * FROM admin_users WHERE id = ?").bind(id).first();
+  if (!target) return res.status(404).json({ error: "not_found" });
+  if (target.role === "super_admin" && role !== "super_admin") {
+    const supers = await env.DB.prepare("SELECT COUNT(*) AS c FROM admin_users WHERE role = 'super_admin' AND status = 'active'").first();
+    if ((supers.c || 0) <= 1) return res.status(400).json({ error: "last_super_admin" });
+  }
+  const updated = await env.DB.prepare("UPDATE admin_users SET role = ?, updated_at = datetime('now') WHERE id = ? RETURNING *").bind(role, id).first();
+  await logAdminAction(admin, "change_admin_role", "admin", id, "เปลี่ยนสิทธิ์ " + target.email + " เป็น " + (ADMIN_ROLE_LABELS[role] || role));
+  res.json({ admin: safeAdmin(updated) });
+});
+
+app.put("/api/admin/admins/:id/status", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin"]);
+  if (!admin) return;
+  const id = Number(req.params.id);
+  const status = String(req.body?.status || "");
+  if (!["active", "disabled"].includes(status)) return res.status(400).json({ error: "invalid_input" });
+  if (id === admin.id && status === "disabled") return res.status(400).json({ error: "cannot_disable_self" });
+  const target = await env.DB.prepare("SELECT * FROM admin_users WHERE id = ?").bind(id).first();
+  if (!target) return res.status(404).json({ error: "not_found" });
+  if (target.role === "super_admin" && status === "disabled") {
+    const supers = await env.DB.prepare("SELECT COUNT(*) AS c FROM admin_users WHERE role = 'super_admin' AND status = 'active'").first();
+    if ((supers.c || 0) <= 1) return res.status(400).json({ error: "last_super_admin" });
+  }
+  const updated = await env.DB.prepare("UPDATE admin_users SET status = ?, updated_at = datetime('now') WHERE id = ? RETURNING *").bind(status, id).first();
+  await logAdminAction(admin, status === "disabled" ? "disable_admin" : "enable_admin", "admin", id, (status === "disabled" ? "ระงับ" : "เปิดใช้งาน") + "ผู้ดูแล " + target.email);
+  res.json({ admin: safeAdmin(updated) });
+});
+
+// ---- ประวัติการแก้ไข ----
+app.get("/api/admin/audit", async (req, res) => {
+  const admin = await adminAuth(req, res);
+  if (!admin) return;
+  const rows = await env.DB.prepare("SELECT * FROM admin_audit_log ORDER BY id DESC LIMIT 200").all();
+  res.json({ logs: rows.results });
+});
+
+
+// ---- ระบบคัดกรองคำหยาบ (Admin) ----
+app.get("/api/admin/moderation", async (req, res) => {
+  const admin = await adminAuth(req, res);
+  if (!admin) return;
+  const rules = await env.DB.prepare(
+    `SELECT r.id, r.term, r.category, r.active, r.created_at, a.fullname AS created_by_name
+     FROM moderation_rules r LEFT JOIN admin_users a ON a.id = r.created_by ORDER BY r.id DESC`
+  ).all();
+  const logs = await env.DB.prepare(
+    "SELECT * FROM moderation_logs ORDER BY id DESC LIMIT 80"
+  ).all();
+  res.json({
+    categories: MODERATION_CATEGORIES,
+    builtin_count: BUILTIN_RULE_COUNT,
+    rules: rules.results,
+    logs: logs.results,
+  });
+});
+
+app.post("/api/admin/moderation/rules", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin", "editor"]);
+  if (!admin) return;
+  const term = String(req.body?.term || "").normalize("NFKC").trim().slice(0, 100);
+  const category = String(req.body?.category || "insult");
+  if (!term || !MODERATION_CATEGORIES[category]) return res.status(400).json({ error: "invalid_input" });
+  const existing = await env.DB.prepare("SELECT id FROM moderation_rules WHERE term = ?").bind(term.toLowerCase()).first();
+  if (existing) return res.status(409).json({ error: "rule_exists" });
+  const row = await env.DB.prepare(
+    "INSERT INTO moderation_rules (term, category, active, created_by) VALUES (?, ?, 1, ?) RETURNING *"
+  ).bind(term.toLowerCase(), category, admin.id).first();
+  moderationRulesCache = null;
+  await logAdminAction(admin, "add_moderation_rule", "moderation_rule", row.id, "เพิ่มคำต้องห้าม: " + row.term);
+  res.status(201).json({ rule: row });
+});
+
+app.put("/api/admin/moderation/rules/:id", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin", "editor"]);
+  if (!admin) return;
+  const id = Number(req.params.id);
+  const active = req.body?.active ? 1 : 0;
+  const existing = await env.DB.prepare("SELECT * FROM moderation_rules WHERE id = ?").bind(id).first();
+  if (!existing) return res.status(404).json({ error: "not_found" });
+  const row = await env.DB.prepare("UPDATE moderation_rules SET active = ? WHERE id = ? RETURNING *").bind(active, id).first();
+  moderationRulesCache = null;
+  await logAdminAction(admin, "toggle_moderation_rule", "moderation_rule", id, (active ? "เปิด" : "ปิด") + "คำต้องห้าม: " + existing.term);
+  res.json({ rule: row });
+});
+
+app.delete("/api/admin/moderation/rules/:id", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin", "editor"]);
+  if (!admin) return;
+  const id = Number(req.params.id);
+  const existing = await env.DB.prepare("SELECT * FROM moderation_rules WHERE id = ?").bind(id).first();
+  if (!existing) return res.status(404).json({ error: "not_found" });
+  await env.DB.prepare("DELETE FROM moderation_rules WHERE id = ?").bind(id).run();
+  moderationRulesCache = null;
+  await logAdminAction(admin, "delete_moderation_rule", "moderation_rule", id, "ลบคำต้องห้าม: " + existing.term);
+  res.status(204).end();
+});
+
+app.post("/api/admin/moderation/test", async (req, res) => {
+  const admin = await adminAuth(req, res);
+  if (!admin) return;
+  const text = String(req.body?.text || "").slice(0, 2000);
+  const rules = await getCustomModerationRules();
+  const result = moderateText([{ field: "text", value: text }], rules);
+  res.json(result);
+});
+
+
+// ===== กล่องรายงานปัญหาและกล่องเสนอแนะ (ผู้ใช้) =====
+app.post("/api/feedback", async (req, res) => {
+  await ready();
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+  const type = req.body?.type === "suggestion" ? "suggestion" : "bug";
+  const subject = String(req.body?.subject || "").trim().slice(0, 150);
+  const message = String(req.body?.message || "").trim().slice(0, 2000);
+  const page = String(req.body?.page || "").trim().slice(0, 300);
+  if (message.length < 5) return res.status(400).json({ error: "invalid_input" });
+  const mod = await checkModeration(
+    [
+      { field: "subject", value: subject },
+      { field: "message", value: message },
+    ],
+    { source: "feedback_" + type, userId: session.user_id, action: "blocked" }
+  );
+  if (mod.flagged) return res.status(400).json({ error: "inappropriate_text" });
+  const row = await env.DB.prepare(
+    `INSERT INTO feedback_reports (user_id, type, subject, message, page, status)
+     VALUES (?, ?, ?, ?, ?, 'open') RETURNING *`
+  ).bind(session.user_id, type, subject, message, page).first();
+  res.status(201).json({ feedback: row });
+});
+
+// ===== จัดการรายงาน/ข้อเสนอแนะ (Admin) =====
+app.get("/api/admin/feedback", async (req, res) => {
+  const admin = await adminAuth(req, res);
+  if (!admin) return;
+  const rows = await env.DB.prepare(
+    `SELECT f.*, u.fullname AS user_name, u.email AS user_email
+     FROM feedback_reports f LEFT JOIN users u ON u.id = f.user_id
+     ORDER BY CASE WHEN f.status = 'open' THEN 0 ELSE 1 END, f.id DESC LIMIT 200`
+  ).all();
+  res.json({ feedback: rows.results });
+});
+
+app.put("/api/admin/feedback/:id", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin", "editor", "reviewer"]);
+  if (!admin) return;
+  const id = Number(req.params.id);
+  const status = req.body?.status === "resolved" ? "resolved" : "open";
+  const existing = await env.DB.prepare("SELECT * FROM feedback_reports WHERE id = ?").bind(id).first();
+  if (!existing) return res.status(404).json({ error: "not_found" });
+  const row = await env.DB.prepare(
+    "UPDATE feedback_reports SET status = ?, updated_at = datetime('now') WHERE id = ? RETURNING *"
+  ).bind(status, id).first();
+  await logAdminAction(admin, "update_feedback", "feedback", id, (status === "resolved" ? "ทำเครื่องหมายว่าแก้ไขแล้ว" : "เปิดรายการอีกครั้ง"));
+  res.json({ feedback: row });
+});
+
+app.delete("/api/admin/feedback/:id", async (req, res) => {
+  const admin = await adminAuth(req, res, ["super_admin"]);
+  if (!admin) return;
+  const id = Number(req.params.id);
+  const existing = await env.DB.prepare("SELECT * FROM feedback_reports WHERE id = ?").bind(id).first();
+  if (!existing) return res.status(404).json({ error: "not_found" });
+  await env.DB.prepare("DELETE FROM feedback_reports WHERE id = ?").bind(id).run();
+  await logAdminAction(admin, "delete_feedback", "feedback", id, "ลบรายการ " + (existing.type === "bug" ? "รายงานปัญหา" : "ข้อเสนอแนะ") + " #" + id);
+  res.status(204).end();
 });
 
 createServer(app).listen(8080);

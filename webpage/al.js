@@ -63,6 +63,7 @@ function startQuiz(fixedRows) {
     index: 0,
     score: 0,
     wrongIds: [],
+    streak: 0,
     answered: false,
   };
   setupCard.classList.add("hidden");
@@ -87,7 +88,7 @@ function showQuestion() {
   quiz.answered = false;
 
   document.getElementById("al-step").textContent = quiz.index + 1 + "/" + quiz.rows.length;
-  document.getElementById("al-progress").textContent = "ข้อ " + (quiz.index + 1) + "/" + quiz.rows.length;
+  document.getElementById("al-progress").textContent = gtxt("questionProgress", { i: quiz.index + 1, n: quiz.rows.length });
   document.getElementById("score-now").textContent = quiz.score;
 
   renderSentence(item, "blank");
@@ -117,8 +118,14 @@ function answer(button, word, item) {
   if (quiz.answered) return;
   quiz.answered = true;
   const isRight = word === item.answer;
-  if (isRight) quiz.score += 1;
-  else quiz.wrongIds.push(item.id);
+  if (isRight) {
+    quiz.score += 1;
+    quiz.streak = (quiz.streak || 0) + 1;
+    if (quiz.streak >= 3) window.gameCombo(quiz.streak);
+  } else {
+    quiz.wrongIds.push(item.id);
+    quiz.streak = 0;
+  }
 
   optionsEl.querySelectorAll(".source-option").forEach((b) => {
     b.disabled = true;
@@ -137,22 +144,22 @@ function answer(button, word, item) {
   const verdict = document.createElement("p");
   verdict.className = "source-verdict";
   verdict.textContent =
-    (isRight ? "ถูกต้อง! " : "ยังไม่ถูก — ") + "คำตอบคือ " + item.answer + " = " + item.th + " (ชี้เฉพาะ)";
+    (isRight ? gtxt("answerCorrect") : gtxt("answerWrong")) + gtxt("alAnswer", { answer: item.answer, meaning: item.th });
 
   const rule = document.createElement("p");
   rule.className = "source-detail";
   rule.textContent =
     item.rule === "sun"
-      ? letter + " เป็นอักษรสุริยคติ (حرف شمسي) → ล ไม่ออกเสียง และ " + letter + " รับชัดดะฮ์ (ّ): " + item.answer
-      : letter + " เป็นอักษรจันทรคติ (حرف قمري) → อ่าน ลْ ชัดเจน: " + item.answer;
+      ? gtxt("alRuleSun", { letter, answer: item.answer })
+      : gtxt("alRuleMoon", { letter, answer: item.answer });
 
   const sentence = document.createElement("p");
   sentence.className = "source-detail";
-  sentence.textContent = "ประโยค: " + item.answer + " " + item.predicate + " — " + item.meaning;
+  sentence.textContent = gtxt("alSentence", { answer: item.answer, predicate: item.predicate, meaning: item.meaning });
 
   feedbackEl.append(verdict, rule, sentence);
 
-  nextBtn.textContent = quiz.index + 1 === quiz.rows.length ? "ดูผลคะแนน" : "ข้อต่อไป";
+  nextBtn.textContent = quiz.index + 1 === quiz.rows.length ? gtxt("seeResult") : gtxt("nextQuestion");
   nextBtn.classList.remove("hidden");
 }
 
@@ -166,9 +173,9 @@ function endQuiz() {
   const total = quiz.rows.length;
   const pct = total ? Math.round((quiz.score / total) * 100) : 0;
   document.getElementById("result-text").textContent =
-    pct === 100 ? "ยอดเยี่ยม! ตอบถูกทุกข้อ" : "ตอบถูก " + quiz.score + " จาก " + total + " ข้อ";
+    pct === 100 ? gtxt("resultPerfect") : gtxt("resultScore", { score: quiz.score, total });
   document.getElementById("result-meta").textContent =
-    "คะแนน " + quiz.score + "/" + total + " · " + pct + "%" + (quiz.isPractice ? " · รอบฝึกเฉพาะข้อที่ผิด" : "");
+    gtxt("resultMeta", { score: quiz.score, total, pct }) + (quiz.isPractice ? gtxt("practiceRoundSuffix") : "");
 
   const wrongList = document.getElementById("wrong-list");
   wrongList.innerHTML = "";
@@ -176,7 +183,7 @@ function endQuiz() {
   if (!wrongRows.length) {
     const li = document.createElement("li");
     li.className = "ok-row";
-    li.textContent = "ไม่มีข้อที่ตอบผิด";
+    li.textContent = gtxt("noWrong");
     wrongList.appendChild(li);
     document.getElementById("practice-btn").disabled = true;
   } else {
@@ -230,9 +237,9 @@ async function load() {
     items = [];
   }
   if (items.length) {
-    document.querySelector('#count-chips [data-count="all"]').textContent = "ทั้งหมด (" + items.length + ")";
+    document.querySelector('#count-chips [data-count="all"]').textContent = gtxt("allCount", { n: items.length });
   } else {
-    document.querySelector(".game-hint").textContent = "ยังไม่มีข้อมูลโจทย์ในหน้าเว็บ กลับไปดูที่หน้าภาษาอาหรับก่อน";
+    document.querySelector(".game-hint").textContent = gtxt("noDataAl");
     document.getElementById("start-btn").disabled = true;
   }
 }

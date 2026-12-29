@@ -17,7 +17,7 @@
   </div>
   <main class="hadith-page">
     <div class="hadith-topbar">
-      <a class="icon-button hadith-back" href="hadith.html" aria-label="กลับคลังฮะดีษ">
+      <a class="icon-button hadith-back" href="hadith.html" aria-label="กลับคลังฮะดีษ" data-i18n-aria="backHadith">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
       </a>
       <h1 class="hadith-title">HADITH SOURCE QUIZ</h1>
@@ -26,52 +26,53 @@
 
     <!-- จอตั้งค่า: เลือกหมวดและจำนวนข้อ -->
     <div class="content-card" id="setup-card">
-      <span class="card-tag">ตั้งค่าแบบทดสอบ</span>
-      <p class="game-label">เลือกหมวด</p>
+      <span class="card-tag" data-i18n="setupQuizTag">ตั้งค่าแบบทดสอบ</span>
+      <p class="game-label" data-i18n="chooseCategory">เลือกหมวด</p>
       <div class="hadith-chips" id="cat-chips"></div>
-      <p class="game-label">เลือกจำนวนข้อ</p>
+      <p class="game-label" data-i18n="chooseCount">เลือกจำนวนข้อ</p>
       <div class="hadith-chips" id="count-chips">
-        <button type="button" class="hadith-chip active" data-count="10">10 ข้อ</button>
-        <button type="button" class="hadith-chip" data-count="20">20 ข้อ</button>
-        <button type="button" class="hadith-chip" data-count="all">ทั้งหมดในหมวด</button>
+        <button type="button" class="hadith-chip active" data-count="10" data-i18n="count10">10 ข้อ</button>
+        <button type="button" class="hadith-chip" data-count="20" data-i18n="count20">20 ข้อ</button>
+        <button type="button" class="hadith-chip" data-count="all" data-i18n="allInCategory">ทั้งหมดในหมวด</button>
       </div>
-      <p class="game-hint">อ่านตัวบทอาหรับและคำแปล แล้วทายว่าฮะดีษนี้บันทึกโดยใคร — มี 4 ตัวเลือก ตอบถูกได้ 1 คะแนน</p>
-      <button type="button" class="game-start" id="start-btn">เริ่มแบบทดสอบ</button>
+      <p class="game-hint" data-i18n="sourceHint"></p>
+      <button type="button" class="game-start" id="start-btn" data-i18n="startQuiz">เริ่มแบบทดสอบ</button>
     </div>
 
     <!-- จอคำถาม: ตัวบท + คำแปล (ซ่อนแหล่งอ้างอิง) -->
     <div id="play-card" class="hidden">
       <div class="game-stats">
-        <span>คะแนน <b id="score-now">0</b></span>
-        <span id="source-progress">ข้อ 1/10</span>
+        <span><span data-i18n="score">คะแนน</span> <b id="score-now">0</b></span>
+        <span id="source-progress"></span>
       </div>
       <article class="content-card source-question">
         <p class="source-ar" id="source-ar" dir="rtl" lang="ar"></p>
         <p class="source-th" id="source-th"></p>
-        <p class="source-ask">ฮะดีษนี้บันทึกโดยใคร?</p>
+        <p class="source-ask" data-i18n="sourceAsk"></p>
       </article>
       <div class="source-options" id="source-options"></div>
       <div class="source-feedback hidden" id="source-feedback"></div>
-      <button type="button" class="game-start source-next hidden" id="next-btn">ข้อต่อไป</button>
+      <button type="button" class="game-start source-next hidden" id="next-btn" data-i18n="nextQuestion">ข้อต่อไป</button>
     </div>
 
     <!-- จอสรุปผล -->
     <div class="content-card hidden" id="result-card">
-      <span class="card-tag">จบแบบทดสอบ</span>
+      <span class="card-tag" data-i18n="quizDoneTag">จบแบบทดสอบ</span>
       <p class="game-result-big" id="result-text"></p>
       <p class="game-result-meta" id="result-meta"></p>
-      <p class="game-label">รายการข้อที่ตอบผิด</p>
+      <p class="game-label" data-i18n="wrongListQuestion">รายการข้อที่ตอบผิด</p>
       <ul class="wrong-list" id="wrong-list"></ul>
       <div class="game-result-actions">
-        <button type="button" class="game-start" id="practice-btn">ฝึกเฉพาะข้อที่ผิด</button>
-        <button type="button" class="game-start" id="retry-btn">เล่นอีกครั้ง</button>
-        <button type="button" class="game-back-link" id="setup-btn">เปลี่ยนหมวด/จำนวนข้อ</button>
+        <button type="button" class="game-start" id="practice-btn" data-i18n="practiceWrong">ฝึกเฉพาะข้อที่ผิด</button>
+        <button type="button" class="game-start" id="retry-btn" data-i18n="retry">เล่นอีกครั้ง</button>
+        <button type="button" class="game-back-link" id="setup-btn" data-i18n="changeCatCount">เปลี่ยนหมวด/จำนวนข้อ</button>
       </div>
     </div>
   </main>
 
   <script src="my-items.js"></script>
   <script src="font-size.js"></script>
+  <script src="game-lang.js"></script>
   <script src="source.js"></script>
 </body>
 </html>

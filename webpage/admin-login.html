@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="th" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>เข้าสู่ระบบผู้ดูแล | AL-FARIS Admin</title>
+  <link rel="icon" type="image/png" sizes="1024x1024" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body admin-login-body">
+  <main class="admin-login-card">
+    <div class="admin-brand">
+      <span class="admin-brand-mark">☾</span>
+      <span>AL-FARIS <b>ADMIN</b></span>
+    </div>
+    <h1 class="admin-login-title">เข้าสู่ระบบผู้ดูแล</h1>
+    <p class="admin-login-sub">ระบบจัดการเนื้อหา AL-FARIS · สำหรับผู้ดูแลที่ได้รับเชิญเท่านั้น</p>
+
+    <div id="invite-panel" class="admin-invite-box hidden">
+      <h2 class="admin-login-title">รับคำเชิญผู้ดูแล</h2>
+      <p class="admin-invite-welcome" id="invite-welcome"></p>
+      <div class="admin-field">
+        <label for="invite-password">ตั้งรหัสผ่าน (อย่างน้อย 8 ตัวอักษร)</label>
+        <input type="password" id="invite-password" autocomplete="new-password">
+      </div>
+      <div class="admin-field">
+        <label for="invite-confirm">ยืนยันรหัสผ่าน</label>
+        <input type="password" id="invite-confirm" autocomplete="new-password">
+      </div>
+      <button type="button" class="admin-primary-btn" id="invite-submit">ยอมรับคำเชิญ</button>
+      <p class="admin-msg" id="invite-msg"></p>
+    </div>
+
+    <form id="admin-login-form" novalidate>
+      <div class="admin-field">
+        <label for="admin-email">อีเมล / ชื่อผู้ใช้ผู้ดูแล</label>
+        <input type="text" id="admin-email" autocomplete="username" required>
+      </div>
+      <div class="admin-field">
+        <label for="admin-password">รหัสผ่าน</label>
+        <input type="password" id="admin-password" autocomplete="current-password" required>
+      </div>
+
+      <div id="twofa-block" class="hidden">
+        <div id="twofa-setup" class="admin-twofa-setup hidden">
+          <p>เพิ่มคีย์นี้ในแอป Authenticator (Google Authenticator / Microsoft Authenticator) แล้วกรอกรหัส 6 หลักเพื่อยืนยัน</p>
+          <code id="totp-secret" dir="ltr"></code>
+          <p class="admin-twofa-uri">หรือใช้ลิงก์: <span id="otpauth-uri" dir="ltr"></span></p>
+        </div>
+        <div class="admin-field">
+          <label for="admin-code">รหัส 2FA (6 หลัก)</label>
+          <input type="text" id="admin-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr">
+        </div>
+      </div>
+
+      <button type="submit" class="admin-primary-btn" id="admin-login-submit">เข้าสู่ระบบ</button>
+      <p class="admin-msg" id="admin-login-msg"></p>
+    </form>
+
+    <p class="admin-footnote">ไม่มีการสมัครผู้ดูแลเอง · <a href="index.html">กลับหน้าเว็บหลัก</a></p>
+  </main>
+  <script src="admin-login.js"></script>
+</body>
+</html>

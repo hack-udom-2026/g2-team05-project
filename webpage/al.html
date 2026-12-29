@@ -17,7 +17,7 @@
   </div>
   <main class="hadith-page">
     <div class="hadith-topbar">
-      <a class="icon-button hadith-back" href="home.html?tab=arabic" aria-label="กลับหน้าภาษาอาหรับ">
+      <a class="icon-button hadith-back" href="home.html?tab=arabic" aria-label="กลับหน้าภาษาอาหรับ" data-i18n-aria="backArabic">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
       </a>
       <h1 class="hadith-title">ADD ال (AL-)</h1>
@@ -26,50 +26,51 @@
 
     <!-- จอตั้งค่า: เลือกจำนวนข้อ -->
     <div class="content-card" id="setup-card">
-      <span class="card-tag">ตั้งค่าแบบทดสอบ</span>
-      <p class="game-label">เลือกจำนวนข้อ</p>
+      <span class="card-tag" data-i18n="setupQuizTag">ตั้งค่าแบบทดสอบ</span>
+      <p class="game-label" data-i18n="chooseCount">เลือกจำนวนข้อ</p>
       <div class="hadith-chips" id="count-chips">
-        <button type="button" class="hadith-chip" data-count="5">5 ข้อ</button>
-        <button type="button" class="hadith-chip active" data-count="10">10 ข้อ</button>
-        <button type="button" class="hadith-chip" data-count="all">ทั้งหมด</button>
+        <button type="button" class="hadith-chip" data-count="5" data-i18n="count5">5 ข้อ</button>
+        <button type="button" class="hadith-chip active" data-count="10" data-i18n="count10">10 ข้อ</button>
+        <button type="button" class="hadith-chip" data-count="all" data-i18n="all">ทั้งหมด</button>
       </div>
-      <p class="game-hint">เติม ال หน้าคำนามให้เป็นคำนามชี้เฉพาะ (the) — เลือกคำที่เขียนและอ่านถูกต้องจาก 4 ตัวเลือก ตอบถูกได้ 1 คะแนน</p>
-      <button type="button" class="game-start" id="start-btn">เริ่มแบบทดสอบ</button>
+      <p class="game-hint" data-i18n="alHint">เติม ال หน้าคำนามให้เป็นคำนามชี้เฉพาะ (the) — เลือกคำที่เขียนและอ่านถูกต้องจาก 4 ตัวเลือก ตอบถูกได้ 1 คะแนน</p>
+      <button type="button" class="game-start" id="start-btn" data-i18n="startQuiz">เริ่มแบบทดสอบ</button>
     </div>
 
     <!-- จอคำถาม: ประโยคที่มีช่องว่างหน้าคำนาม -->
     <div id="play-card" class="hidden">
       <div class="game-stats">
-        <span>คะแนน <b id="score-now">0</b></span>
-        <span id="al-progress">ข้อ 1/10</span>
+        <span><span data-i18n="score">คะแนน</span> <b id="score-now">0</b></span>
+        <span id="al-progress"></span>
       </div>
       <article class="content-card source-question">
         <p class="source-ar" id="al-sentence" dir="rtl" lang="ar"></p>
         <p class="source-th" id="al-meaning"></p>
-        <p class="source-ask">เติม ال หน้าคำนาม <b class="al-noun" id="al-noun" dir="rtl" lang="ar"></b> (<span id="al-noun-th"></span>)</p>
+        <p class="source-ask"><span data-i18n="alAsk">เติม ال หน้าคำนาม</span> <b class="al-noun" id="al-noun" dir="rtl" lang="ar"></b> (<span id="al-noun-th"></span>)</p>
       </article>
       <div class="source-options" id="al-options"></div>
       <div class="source-feedback hidden" id="al-feedback"></div>
-      <button type="button" class="game-start source-next hidden" id="next-btn">ข้อต่อไป</button>
+      <button type="button" class="game-start source-next hidden" id="next-btn" data-i18n="nextQuestion">ข้อต่อไป</button>
     </div>
 
     <!-- จอสรุปผล -->
     <div class="content-card hidden" id="result-card">
-      <span class="card-tag">จบแบบทดสอบ</span>
+      <span class="card-tag" data-i18n="quizDoneTag">จบแบบทดสอบ</span>
       <p class="game-result-big" id="result-text"></p>
       <p class="game-result-meta" id="result-meta"></p>
-      <p class="game-label">รายการข้อที่ตอบผิด</p>
+      <p class="game-label" data-i18n="wrongListQuestion">รายการข้อที่ตอบผิด</p>
       <ul class="wrong-list" id="wrong-list"></ul>
       <div class="game-result-actions">
-        <button type="button" class="game-start" id="practice-btn">ฝึกเฉพาะข้อที่ผิด</button>
-        <button type="button" class="game-start" id="retry-btn">เล่นอีกครั้ง</button>
-        <button type="button" class="game-back-link" id="setup-btn">เปลี่ยนจำนวนข้อ</button>
+        <button type="button" class="game-start" id="practice-btn" data-i18n="practiceWrong">ฝึกเฉพาะข้อที่ผิด</button>
+        <button type="button" class="game-start" id="retry-btn" data-i18n="retry">เล่นอีกครั้ง</button>
+        <button type="button" class="game-back-link" id="setup-btn" data-i18n="changeCount">เปลี่ยนจำนวนข้อ</button>
       </div>
     </div>
   </main>
 
   <script src="my-items.js"></script>
   <script src="font-size.js"></script>
+  <script src="game-lang.js"></script>
   <script src="al.js"></script>
 </body>
 </html>

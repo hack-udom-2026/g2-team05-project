@@ -6822,3 +6822,2797 @@ button,
 .board-profile-stats {
   grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
 }
+
+/* =====================================================================
+   ระบบผู้ดูแล (Admin) — ธีมมืด เรียบ สะอาด
+   ===================================================================== */
+body.admin-body {
+  display: block;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  --font-scale: 1;
+  color-scheme: dark;
+  font-family: "IBM Plex Sans Thai", "Inter", sans-serif;
+  color: #e9f0ea;
+  background-color: #07100c;
+  background-image:
+    radial-gradient(120% 55% at 50% 0%, rgba(210, 174, 114, 0.09) 0%, rgba(210, 174, 114, 0) 62%),
+    radial-gradient(circle at 50% 32%, #123225 0%, #07100c 72%);
+  background-attachment: fixed;
+}
+
+body.admin-body * {
+  box-sizing: border-box;
+}
+
+body.admin-body .hidden {
+  display: none !important;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #e9f0ea;
+}
+
+.admin-brand b {
+  color: #d2ae72;
+  font-weight: 600;
+}
+
+.admin-brand-mark {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d2ae72;
+  border-radius: 50%;
+  color: #d2ae72;
+  font-size: 17px;
+  letter-spacing: 0;
+}
+
+/* ===== หน้าล็อกอินผู้ดูแล ===== */
+body.admin-login-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(14, 28, 23, 0.82);
+  border: 1px solid rgba(210, 174, 114, 0.28);
+  border-radius: 24px;
+  padding: 32px 28px 24px;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.admin-login-card .admin-brand {
+  margin-bottom: 18px;
+}
+
+.admin-login-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #f2f6f2;
+}
+
+.admin-login-sub {
+  margin: 6px 0 22px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #9fb8aa;
+}
+
+.admin-field {
+  margin-bottom: 14px;
+  text-align: start;
+}
+
+.admin-field label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: #9fb8aa;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea,
+.admin-toolbar input,
+.admin-toolbar select,
+.admin-small-select {
+  width: 100%;
+  background: rgba(7, 16, 12, 0.65);
+  border: 1px solid rgba(233, 240, 234, 0.16);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #eef4ef;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-field textarea {
+  resize: vertical;
+}
+
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus,
+.admin-toolbar input:focus,
+.admin-toolbar select:focus,
+.admin-small-select:focus {
+  border-color: #d2ae72;
+  box-shadow: 0 0 0 3px rgba(210, 174, 114, 0.14);
+}
+
+.admin-arabic-input,
+.admin-item-arabic {
+  font-family: "Amiri", "IBM Plex Sans Thai", serif;
+  font-size: 20px;
+  line-height: 2;
+  text-align: right;
+  color: #f2ead9;
+}
+
+.admin-primary-btn,
+.admin-ghost-btn,
+.admin-danger-btn,
+.admin-small-btn,
+.admin-close-btn {
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+
+.admin-primary-btn {
+  border: 1px solid #d2ae72;
+  background: #d2ae72;
+  color: #14241f;
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+.admin-primary-btn:hover {
+  background: #e2c186;
+}
+
+.admin-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.admin-ghost-btn {
+  border: 1px solid rgba(210, 174, 114, 0.45);
+  background: transparent;
+  color: #e2c186;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.admin-ghost-btn:hover {
+  background: rgba(210, 174, 114, 0.12);
+  border-color: #d2ae72;
+}
+
+.admin-danger-btn {
+  border: 1px solid #c96a5e;
+  background: #c96a5e;
+  color: #1b0c0a;
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+.admin-danger-btn:hover {
+  background: #d98275;
+}
+
+#admin-login-form #admin-login-submit,
+#invite-submit {
+  width: 100%;
+  margin-top: 4px;
+  padding: 12px 20px;
+}
+
+.admin-msg {
+  min-height: 20px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #8fd4aa;
+}
+
+.admin-msg.error {
+  color: #e08c80;
+}
+
+.admin-invite-box {
+  margin-top: 6px;
+}
+
+.admin-invite-welcome {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #e2c186;
+}
+
+.admin-twofa-setup {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px dashed rgba(210, 174, 114, 0.5);
+  border-radius: 14px;
+  background: rgba(210, 174, 114, 0.07);
+  font-size: 13px;
+  line-height: 1.7;
+  color: #d9e6dd;
+}
+
+.admin-twofa-setup p {
+  margin: 0 0 8px;
+}
+
+.admin-twofa-setup code {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(7, 16, 12, 0.7);
+  color: #e2c186;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  word-break: break-all;
+}
+
+.admin-twofa-uri {
+  font-size: 12px;
+  color: #9fb8aa;
+  word-break: break-all;
+}
+
+.admin-footnote {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #7f988a;
+}
+
+.admin-footnote a {
+  color: #e2c186;
+}
+
+/* ===== หน้าแผงควบคุม ===== */
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(7, 16, 12, 0.72);
+  border-bottom: 1px solid rgba(210, 174, 114, 0.2);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.admin-user {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.admin-user-name {
+  color: #eef4ef;
+  font-weight: 600;
+}
+
+.admin-role-badge {
+  padding: 3px 10px;
+  border: 1px solid rgba(210, 174, 114, 0.5);
+  border-radius: 999px;
+  font-size: 12px;
+  color: #e2c186;
+}
+
+.admin-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px 60px;
+}
+
+.admin-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+}
+
+.admin-nav-btn {
+  flex-shrink: 0;
+  border: 1px solid rgba(233, 240, 234, 0.14);
+  background: rgba(14, 28, 23, 0.6);
+  color: #9fb8aa;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.admin-nav-btn:hover {
+  color: #e2c186;
+  border-color: rgba(210, 174, 114, 0.5);
+}
+
+.admin-nav-btn.active {
+  background: #d2ae72;
+  border-color: #d2ae72;
+  color: #14241f;
+}
+
+.admin-panel {
+  display: none;
+}
+
+.admin-panel.active {
+  display: block;
+  animation: admin-fade 0.3s ease both;
+}
+
+@keyframes admin-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.admin-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.admin-section-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #f2f6f2;
+}
+
+.admin-note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #93aba0;
+}
+
+.admin-card,
+.admin-item,
+.admin-stat {
+  background: rgba(14, 28, 23, 0.72);
+  border: 1px solid rgba(233, 240, 234, 0.12);
+  border-radius: 18px;
+}
+
+.admin-card {
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.admin-card h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e2c186;
+}
+
+.admin-quick-card {
+  margin-top: 14px;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.admin-stat {
+  padding: 16px;
+}
+
+.admin-stat-label {
+  display: block;
+  font-size: 13px;
+  color: #9fb8aa;
+}
+
+.admin-stat-value {
+  display: block;
+  margin: 6px 0 4px;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #e2c186;
+}
+
+.admin-stat-hint {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #93aba0;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.admin-toolbar input[type="search"] {
+  flex: 1 1 240px;
+  width: auto;
+}
+
+.admin-toolbar select {
+  width: auto;
+  min-width: 140px;
+}
+
+.admin-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #b7cbbf;
+  cursor: pointer;
+}
+
+.admin-check input {
+  accent-color: #d2ae72;
+}
+
+.admin-list {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-empty {
+  margin: 16px 0 0;
+  text-align: center;
+  color: #93aba0;
+}
+
+.admin-item {
+  padding: 16px;
+}
+
+.admin-item.compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.admin-item.deleted {
+  opacity: 0.72;
+  border-color: rgba(201, 106, 94, 0.45);
+}
+
+.admin-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-item-no {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2c186;
+  letter-spacing: 0.6px;
+}
+
+.admin-item-title {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #f2f6f2;
+}
+
+.admin-item-meta {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #93aba0;
+}
+
+.admin-item-arabic {
+  margin: 10px 0 0;
+  font-size: 20px;
+  line-height: 2;
+  color: #f2ead9;
+}
+
+.admin-item-th {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d4e1d8;
+}
+
+.admin-item-note {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(210, 174, 114, 0.1);
+  font-size: 12px;
+  color: #e2c186;
+}
+
+.admin-item-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(233, 240, 234, 0.1);
+}
+
+.admin-item-time {
+  font-size: 12px;
+  color: #7f988a;
+}
+
+.admin-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-small-btn {
+  border: 1px solid rgba(233, 240, 234, 0.18);
+  background: transparent;
+  color: #d4e1d8;
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 999px;
+}
+
+.admin-small-btn:hover {
+  border-color: #d2ae72;
+  color: #e2c186;
+}
+
+.admin-small-btn.primary {
+  border-color: #3fae6a;
+  background: rgba(63, 174, 106, 0.16);
+  color: #8fe0a9;
+}
+
+.admin-small-btn.danger {
+  border-color: rgba(201, 106, 94, 0.55);
+  color: #e08c80;
+}
+
+.admin-small-btn.danger:hover {
+  background: rgba(201, 106, 94, 0.15);
+}
+
+.admin-small-select {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+}
+
+.admin-badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-badge.draft {
+  color: #9fb8aa;
+}
+
+.admin-badge.pending {
+  color: #e2c186;
+  background: rgba(210, 174, 114, 0.12);
+}
+
+.admin-badge.published {
+  color: #8fe0a9;
+  background: rgba(63, 174, 106, 0.12);
+}
+
+.admin-badge.danger {
+  color: #e08c80;
+  background: rgba(201, 106, 94, 0.12);
+}
+
+.admin-admin-info,
+.admin-audit-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.admin-admin-info strong,
+.admin-audit-main strong {
+  font-size: 14px;
+  color: #f2f6f2;
+}
+
+.admin-audit-meta {
+  display: grid;
+  gap: 2px;
+  text-align: end;
+  font-size: 12px;
+  color: #93aba0;
+}
+
+.admin-invite-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.admin-invite-form .admin-field {
+  margin-bottom: 0;
+}
+
+.admin-invite-result {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px dashed rgba(210, 174, 114, 0.5);
+  border-radius: 14px;
+  background: rgba(210, 174, 114, 0.07);
+  font-size: 13px;
+  color: #d9e6dd;
+}
+
+.admin-invite-result p {
+  margin: 0 0 8px;
+}
+
+.admin-invite-result code {
+  display: block;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(7, 16, 12, 0.7);
+  color: #e2c186;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* ===== Modal ===== */
+.admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(3, 9, 7, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.admin-modal-card {
+  width: min(94vw, 460px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid rgba(210, 174, 114, 0.28);
+  border-radius: 22px;
+  background: #0e1c17;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.admin-modal-card.admin-modal-wide {
+  width: min(94vw, 680px);
+}
+
+.admin-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.admin-modal-card h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  color: #f2f6f2;
+}
+
+.admin-close-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(233, 240, 234, 0.18);
+  background: transparent;
+  color: #b7cbbf;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.admin-close-btn:hover {
+  color: #e2c186;
+  border-color: #d2ae72;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.admin-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.admin-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  z-index: 200;
+  transform: translate(-50%, 18px);
+  max-width: min(92vw, 440px);
+  padding: 10px 18px;
+  border: 1px solid rgba(143, 212, 170, 0.5);
+  border-radius: 999px;
+  background: rgba(10, 31, 21, 0.95);
+  color: #b8efc9;
+  font-size: 13px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.admin-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.admin-toast.error {
+  border-color: rgba(224, 140, 128, 0.6);
+  color: #f0b0a6;
+  background: rgba(40, 16, 14, 0.95);
+}
+
+@media (max-width: 560px) {
+  .admin-login-card {
+    padding: 24px 18px 20px;
+  }
+
+  .admin-topbar {
+    padding: 10px 12px;
+  }
+
+  .admin-shell {
+    padding: 14px 12px 50px;
+  }
+
+  .admin-item-actions {
+    width: 100%;
+  }
+
+  .admin-audit-meta {
+    text-align: start;
+  }
+}
+
+/* ลิงก์เข้าสู่ระบบผู้ดูแลจากหน้าแรก */
+.admin-entry-link {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--card-border);
+  text-align: center;
+  font-size: calc(12px * var(--font-scale));
+}
+
+.admin-entry-link a {
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.4px;
+}
+
+.admin-entry-link a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ===== Admin: ผลทดสอบคัดกรองคำหยาบ ===== */
+.admin-mod-result {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(233, 240, 234, 0.14);
+  background: rgba(7, 16, 12, 0.45);
+}
+
+.admin-mod-result.hidden {
+  display: none;
+}
+
+.admin-mod-clean {
+  margin: 0;
+  color: #8fe0a9;
+  font-size: 13px;
+}
+
+.admin-mod-hit {
+  margin: 0 0 6px;
+  color: #f0b0a6;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-mod-matches {
+  margin: 0;
+  padding-inline-start: 18px;
+  color: #e2c186;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ===== กล่องรายงานปัญหาและกล่องเสนอแนะ (หน้าช่วยเหลือ) ===== */
+.feedback-form {
+  display: grid;
+  gap: 10px;
+}
+
+.feedback-card .settings-card-title {
+  margin-bottom: 4px;
+}
+
+.feedback-form .settings-input {
+  width: 100%;
+}
+
+.admin-item.resolved {
+  opacity: 0.72;
+}
+
+/* ===== Admin: เลย์เอาต์แบบมีระบบ (Sidebar + Main) ===== */
+.admin-layout {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  width: 248px;
+  height: 100vh;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 12px 14px;
+  background: rgba(7, 16, 12, 0.82);
+  border-inline-end: 1px solid rgba(210, 174, 114, 0.16);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  overflow-y: auto;
+}
+
+.admin-sidebar .admin-brand {
+  padding: 4px 8px 16px;
+}
+
+.admin-sidebar .admin-nav {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.admin-nav-label {
+  display: block;
+  padding: 12px 10px 4px;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: #6f887b;
+}
+
+.admin-sidebar .admin-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #b7cbbf;
+  text-align: start;
+  font-size: 14px;
+}
+
+.admin-sidebar .admin-nav-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.admin-sidebar .admin-nav-btn:hover {
+  background: rgba(210, 174, 114, 0.08);
+  border-color: rgba(210, 174, 114, 0.25);
+  color: #e2c186;
+}
+
+.admin-sidebar .admin-nav-btn.active {
+  background: linear-gradient(90deg, rgba(210, 174, 114, 0.22), rgba(210, 174, 114, 0.06));
+  border-color: rgba(210, 174, 114, 0.45);
+  color: #f1dfbb;
+}
+
+.admin-nav-disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.admin-sidebar .admin-nav-disabled:hover {
+  background: transparent;
+  border-color: transparent;
+  color: #b7cbbf;
+}
+
+.admin-soon {
+  margin-inline-start: auto;
+  padding: 2px 6px;
+  border: 1px solid rgba(233, 240, 234, 0.16);
+  border-radius: 999px;
+  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-size: 10px;
+  font-style: normal;
+  color: #93aba0;
+  white-space: nowrap;
+}
+
+.admin-nav-count {
+  margin-inline-start: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #c96a5e;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-nav-count.hidden {
+  display: none !important;
+}
+
+.admin-sidebar-foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(233, 240, 234, 0.1);
+  display: grid;
+  gap: 10px;
+}
+
+.admin-side-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.admin-side-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #14241f;
+  border: 1px solid #d2ae72;
+  color: #e2c186;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.admin-side-user > div {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.admin-side-user strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #eef4ef;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-side-user span:not(.admin-side-avatar) {
+  font-size: 11px;
+  color: #93aba0;
+}
+
+.admin-side-logout {
+  width: 100%;
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-main .admin-topbar {
+  padding: 14px 24px;
+  background: rgba(7, 16, 12, 0.62);
+}
+
+.admin-topbar-title {
+  min-width: 0;
+}
+
+.admin-topbar-kicker {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  color: #93aba0;
+}
+
+.admin-topbar-title h1 {
+  margin: 2px 0 0;
+  font-size: 21px;
+  font-weight: 600;
+  color: #f2f6f2;
+}
+
+.admin-main .admin-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 22px 24px 60px;
+}
+
+.admin-stat.clickable {
+  width: 100%;
+  color: inherit;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.admin-stat.clickable:hover {
+  border-color: rgba(210, 174, 114, 0.55);
+  transform: translateY(-1px);
+}
+
+.admin-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.admin-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.admin-card-head h3 {
+  margin: 0;
+}
+
+.admin-dash-list {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-dash-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(233, 240, 234, 0.1);
+  border-radius: 12px;
+  background: rgba(7, 16, 12, 0.35);
+}
+
+.admin-dash-row-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.admin-dash-row-info strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #eef4ef;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-dash-row-info .admin-note {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-dash-time {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #7f988a;
+  white-space: nowrap;
+}
+
+.admin-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-quick-btn {
+  border: 1px solid rgba(233, 240, 234, 0.14);
+  background: rgba(7, 16, 12, 0.35);
+  color: #d4e1d8;
+  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.admin-quick-btn:hover {
+  border-color: rgba(210, 174, 114, 0.55);
+  color: #e2c186;
+  background: rgba(210, 174, 114, 0.08);
+}
+
+.admin-list-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.admin-list-bar .admin-note {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .admin-layout {
+    display: block;
+  }
+
+  .admin-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 12px;
+    border-inline-end: none;
+    border-bottom: 1px solid rgba(210, 174, 114, 0.16);
+    overflow: visible;
+  }
+
+  .admin-sidebar .admin-brand {
+    padding: 2px 4px 10px;
+  }
+
+  .admin-sidebar .admin-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .admin-nav-label,
+  .admin-nav-disabled,
+  .admin-sidebar-foot .admin-side-user {
+    display: none;
+  }
+
+  .admin-sidebar .admin-nav-btn {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+
+  .admin-sidebar .admin-nav-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .admin-sidebar-foot {
+    margin-top: 8px;
+    padding-top: 8px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .admin-side-logout {
+    width: auto;
+  }
+
+  .admin-main .admin-topbar {
+    padding: 12px 16px;
+  }
+
+  .admin-main .admin-shell {
+    padding: 16px 12px 50px;
+  }
+}
+
+/* Admin: ตัวอักษรในปุ่มสีทองเป็นสีขาว */
+.admin-primary-btn,
+.admin-primary-btn:hover {
+  color: #ffffff;
+}
+
+.admin-sidebar .admin-nav-btn.active {
+  color: #ffffff;
+}
+
+/* ===== Admin: ปรับพาเลตต์สีให้อ่านง่ายและเข้าชุดกัน ===== */
+body.admin-body {
+  background-color: #060f0b;
+  background-image:
+    radial-gradient(90% 55% at 50% 0%, rgba(210, 174, 114, 0.12) 0%, rgba(210, 174, 114, 0) 60%),
+    radial-gradient(70% 50% at 85% 18%, rgba(30, 86, 62, 0.32) 0%, rgba(30, 86, 62, 0) 70%),
+    radial-gradient(circle at 50% 35%, #0f281e 0%, #060f0b 75%);
+}
+
+.admin-login-card {
+  background: linear-gradient(165deg, rgba(18, 36, 29, 0.92), rgba(9, 20, 15, 0.94));
+  border-color: rgba(210, 174, 114, 0.32);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.admin-primary-btn {
+  background: linear-gradient(135deg, #b28c50, #8f6a2c);
+  border-color: #d2ae72;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(184, 148, 90, 0.22);
+}
+
+.admin-primary-btn:hover {
+  background: linear-gradient(135deg, #c29a5c, #9f7835);
+  color: #ffffff;
+}
+
+.admin-ghost-btn {
+  border-color: rgba(210, 174, 114, 0.4);
+  background: rgba(210, 174, 114, 0.04);
+  color: #ecd6a8;
+}
+
+.admin-ghost-btn:hover {
+  background: rgba(210, 174, 114, 0.14);
+  border-color: #d2ae72;
+  color: #fff3da;
+}
+
+.admin-sidebar {
+  background: linear-gradient(180deg, rgba(9, 21, 16, 0.94), rgba(6, 15, 11, 0.92));
+  border-inline-end-color: rgba(210, 174, 114, 0.18);
+}
+
+.admin-nav-label {
+  color: #87a295;
+}
+
+.admin-sidebar .admin-nav-btn {
+  color: #b4c9bc;
+}
+
+.admin-sidebar .admin-nav-btn:hover {
+  background: rgba(210, 174, 114, 0.09);
+  border-color: rgba(210, 174, 114, 0.28);
+  color: #f0d4a1;
+}
+
+.admin-sidebar .admin-nav-btn.active {
+  background: linear-gradient(90deg, rgba(210, 174, 114, 0.26), rgba(210, 174, 114, 0.07));
+  border-color: rgba(210, 174, 114, 0.5);
+  color: #ffffff;
+  box-shadow: inset 3px 0 0 #d2ae72;
+}
+
+.admin-main .admin-topbar {
+  background: rgba(6, 15, 11, 0.72);
+  border-bottom-color: rgba(210, 174, 114, 0.18);
+}
+
+.admin-topbar-kicker {
+  color: #c9a86d;
+}
+
+.admin-role-badge {
+  background: rgba(210, 174, 114, 0.12);
+  border-color: rgba(210, 174, 114, 0.5);
+  color: #f0d4a1;
+}
+
+.admin-card,
+.admin-item,
+.admin-stat {
+  background: linear-gradient(160deg, rgba(18, 36, 29, 0.82), rgba(9, 20, 15, 0.84));
+  border-color: rgba(233, 240, 234, 0.1);
+}
+
+.admin-stat.clickable:hover {
+  border-color: rgba(210, 174, 114, 0.55);
+  background: linear-gradient(160deg, rgba(24, 46, 37, 0.92), rgba(11, 24, 18, 0.92));
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea,
+.admin-toolbar input,
+.admin-toolbar select,
+.admin-small-select {
+  background: rgba(5, 13, 9, 0.72);
+  border-color: rgba(210, 174, 114, 0.18);
+  color: #edf4ee;
+}
+
+.admin-field input::placeholder,
+.admin-field textarea::placeholder,
+.admin-toolbar input::placeholder {
+  color: #6f887b;
+}
+
+.admin-item-arabic {
+  color: #f6edd9;
+}
+
+.admin-item-th {
+  color: #d6e2d9;
+}
+
+.admin-note {
+  color: #98b0a4;
+}
+
+.admin-badge.draft {
+  color: #a9c2b4;
+  background: rgba(169, 194, 180, 0.08);
+}
+
+.admin-badge.pending {
+  color: #f0d4a1;
+  background: rgba(210, 174, 114, 0.14);
+}
+
+.admin-badge.published {
+  color: #93e3b0;
+  background: rgba(63, 174, 106, 0.14);
+}
+
+.admin-badge.danger {
+  color: #f0a79c;
+  background: rgba(201, 106, 94, 0.14);
+}
+
+.admin-small-btn {
+  border-color: rgba(210, 174, 114, 0.22);
+  color: #d9e6dd;
+}
+
+.admin-small-btn:hover {
+  background: rgba(210, 174, 114, 0.1);
+  border-color: rgba(210, 174, 114, 0.55);
+  color: #f0d4a1;
+}
+
+.admin-dash-row {
+  background: rgba(5, 13, 9, 0.4);
+  border-color: rgba(233, 240, 234, 0.09);
+}
+
+.admin-quick-btn {
+  background: rgba(5, 13, 9, 0.45);
+  border-color: rgba(210, 174, 114, 0.18);
+  color: #dce8df;
+}
+
+.admin-quick-btn:hover {
+  background: rgba(210, 174, 114, 0.1);
+  border-color: rgba(210, 174, 114, 0.5);
+  color: #f3ddb0;
+}
+
+.admin-modal-card {
+  background: linear-gradient(165deg, #12251d, #0a1712);
+  border-color: rgba(210, 174, 114, 0.3);
+}
+
+.admin-toast {
+  background: rgba(9, 29, 20, 0.96);
+  border-color: rgba(143, 212, 170, 0.55);
+  color: #c4f1d4;
+}
+
+.admin-toast.error {
+  background: rgba(42, 16, 14, 0.96);
+  border-color: rgba(224, 140, 128, 0.65);
+  color: #f3b7ae;
+}
+
+/* ===== ปุ่ม/องค์ประกอบพื้นหลังสีเหลืองทอง: ตัวอักษรและไอคอนสีขาวทุกสถานะ ===== */
+.mode-tabs button.active,
+.mode-tabs button.active:hover,
+.mode-tabs button.active:focus,
+.mode-tabs button.active:focus-visible,
+.create-button,
+.create-button:hover,
+.create-button:active,
+.create-button:focus,
+.create-button:focus-visible,
+.logout-button:hover,
+.row-cta,
+a.row-link:hover .row-cta,
+a.row-link:focus-visible .row-cta,
+.row-badge.popular,
+.rec-go,
+.rec-go:hover,
+.rec-go:active,
+.rec-go:focus,
+.rec-go:focus-visible,
+.resume-button:hover,
+.photo-pick,
+.photo-pick:hover,
+.photo-pick:active,
+.photo-pick:focus,
+.photo-pick:focus-visible,
+.settings-chip.active,
+.settings-chip.active:hover,
+.settings-chip.active:focus,
+.settings-chip.active:focus-visible,
+.settings-save,
+.settings-save:hover,
+.settings-save:active,
+.settings-save:focus,
+.settings-save:focus-visible,
+.settings-save.ghost:hover,
+.board-tab.active,
+.board-tab.active:hover,
+.board-tab.active:focus,
+.board-tab.active:focus-visible,
+.checkin-head,
+.checkin-day.checked,
+.board-rank-badge,
+.admin-primary-btn,
+.admin-primary-btn:hover,
+.admin-primary-btn:active,
+.admin-primary-btn:focus,
+.admin-primary-btn:focus-visible,
+.admin-sidebar .admin-nav-btn.active,
+.admin-sidebar .admin-nav-btn.active:hover,
+.admin-sidebar .admin-nav-btn.active:focus,
+.admin-sidebar .admin-nav-btn.active:focus-visible {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(20, 36, 31, 0.35);
+}
+
+.mode-tabs button.active svg,
+.create-button svg,
+.row-cta svg,
+.rec-go svg,
+.photo-pick svg,
+.settings-chip.active svg,
+.settings-save svg,
+.board-tab.active svg,
+.admin-primary-btn svg,
+.admin-sidebar .admin-nav-btn.active svg {
+  color: #ffffff;
+}
+
+.board-profile-stats.hidden {
+  display: none;
+}
+
+.board-profile-handle.hidden {
+  display: none;
+}
+
+/* =====================================================================
+   ปรับ UI มินิเกม (al / source / word / game / vocab-game)
+   ===================================================================== */
+.game-body .content-card {
+  border-radius: 24px;
+}
+
+.game-body #setup-card,
+.game-body #result-card {
+  padding: 20px;
+  background: linear-gradient(160deg, var(--card-bg), var(--card-bg-deep));
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+.game-body #setup-card .card-tag,
+.game-body #result-card .card-tag {
+  margin-bottom: 14px;
+}
+
+/* หัวข้อเลือกหมวด/ระดับ */
+.game-body .game-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--gold);
+}
+
+.game-body .game-label::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.game-body .game-label:not(:first-of-type) {
+  margin-top: 18px;
+}
+
+.game-body #play-card > .game-label:first-child {
+  margin-top: 2px;
+}
+
+/* ชิปเลือกหมวด/ระดับ */
+.game-body .hadith-chips {
+  gap: 8px;
+}
+
+.game-body .hadith-chip {
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--card-bg-deep);
+  transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.game-body .hadith-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-deep);
+}
+
+.game-body .hadith-chip.active {
+  background: rgba(210, 174, 114, 0.18);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(210, 174, 114, 0.16);
+  color: var(--gold-bright);
+}
+
+/* กล่องคำอธิบาย */
+.game-body .game-hint {
+  margin: 16px 0 0;
+  padding: 11px 13px;
+  border: 1px solid rgba(210, 174, 114, 0.22);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 14px;
+  background: rgba(210, 174, 114, 0.07);
+  font-size: calc(13px * var(--font-scale));
+  line-height: 1.75;
+  color: var(--text-soft);
+}
+
+/* ปุ่มเริ่ม/ปุ่มหลักในเกม */
+.game-body .game-start {
+  margin-top: 16px;
+  padding: 12px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2f9a5c, #1f7445);
+  color: #ffffff;
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: 0 8px 20px rgba(24, 111, 68, 0.28);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+
+.game-body .game-start:hover {
+  background: linear-gradient(135deg, #37ad68, #248554);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(24, 111, 68, 0.36);
+}
+
+.game-body .game-start:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.game-body .game-start:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.game-body .game-start:disabled {
+  filter: grayscale(0.35);
+  box-shadow: none;
+  transform: none;
+}
+
+.game-body .game-start.source-next {
+  display: flex;
+  margin: 16px auto 0;
+}
+
+/* ป้ายคะแนนสูงสุด */
+.game-body .game-best {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 7px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--card-bg-deep);
+  font-size: calc(13px * var(--font-scale));
+  color: var(--text-soft);
+}
+
+.game-body .game-best b {
+  color: var(--gold-bright);
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(15px * var(--font-scale));
+}
+
+/* แถบสถิติด้านบนจอเล่น */
+.game-body .game-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  border-color: rgba(210, 174, 114, 0.24);
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--card-bg), var(--card-bg-deep));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.game-body .game-stats > span {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: calc(12px * var(--font-scale));
+  color: var(--text-label);
+  text-align: center;
+}
+
+.game-body .game-stats > span + span {
+  border-inline-start: 1px solid var(--card-border);
+  padding-inline-start: 8px;
+}
+
+.game-body .game-stats b {
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(16px * var(--font-scale));
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+/* กระดานจับคู่ */
+.game-body .match-board {
+  gap: 12px;
+}
+
+.game-body .match-col {
+  gap: 9px;
+}
+
+.game-body .match-card {
+  position: relative;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--card-bg), var(--card-bg-deep));
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  transition: border-color 0.2s, background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.game-body .match-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-deep);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.game-body .match-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.game-body .match-card.selected {
+  border-color: var(--gold);
+  background: rgba(210, 174, 114, 0.14);
+  box-shadow: 0 0 0 2px rgba(210, 174, 114, 0.2);
+}
+
+.game-body .match-card.matched {
+  opacity: 0.85;
+  transform: none;
+  box-shadow: none;
+}
+
+.game-body .match-card.matched::after {
+  content: "✓";
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 9px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #2f9a5c;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.game-body .match-title {
+  color: var(--gold);
+  letter-spacing: 0.2px;
+}
+
+.game-body .match-card.wrong {
+  animation: match-blink 0.5s ease;
+}
+
+/* การ์ดคำถาม */
+.game-body .source-question {
+  position: relative;
+  margin-bottom: 14px;
+  padding: 18px 18px 16px;
+  border-radius: 22px;
+  border-color: rgba(210, 174, 114, 0.24);
+  background: linear-gradient(160deg, var(--card-bg), var(--card-bg-deep));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.game-body .source-question::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold-deep));
+}
+
+.game-body .source-ar {
+  font-size: calc(21px * var(--font-scale));
+  line-height: 2.15;
+  color: var(--text-strong);
+}
+
+.game-body .source-th {
+  margin-top: 11px;
+  line-height: 1.8;
+}
+
+.game-body .source-ask {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 14px;
+  padding: 7px 12px;
+  border: 1px solid rgba(210, 174, 114, 0.28);
+  border-radius: 12px;
+  background: rgba(210, 174, 114, 0.1);
+  color: var(--gold-bright);
+  font-size: calc(13px * var(--font-scale));
+}
+
+/* ตัวเลือกคำตอบ */
+.game-body .source-options {
+  gap: 10px;
+}
+
+.game-body .source-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--card-bg), var(--card-bg-deep));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: border-color 0.2s, background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.game-body .source-option:not(.word-option):not(.al-option)::before {
+  counter-increment: opt;
+  content: counter(opt, upper-alpha);
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(210, 174, 114, 0.42);
+  border-radius: 50%;
+  background: rgba(210, 174, 114, 0.1);
+  color: var(--gold);
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.game-body .source-options {
+  counter-reset: opt;
+}
+
+.game-body .source-option:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  background: rgba(210, 174, 114, 0.09);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.game-body .source-option:active:not(:disabled) {
+  transform: translateY(0) scale(0.995);
+}
+
+.game-body .source-option:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.game-body .source-option.right {
+  border-color: #2f9a5c;
+  background: rgba(47, 154, 92, 0.16);
+  color: #a9e6c0;
+  box-shadow: 0 0 0 2px rgba(47, 154, 92, 0.14);
+}
+
+.game-body .source-option.right::before {
+  border-color: #2f9a5c;
+  background: rgba(47, 154, 92, 0.25);
+  color: #c8f0d5;
+}
+
+.game-body .source-option.wrong {
+  border-color: var(--error-border);
+  background: rgba(201, 106, 94, 0.16);
+  color: var(--error-text);
+}
+
+.game-body .source-option.wrong::before {
+  border-color: var(--error-border);
+  background: rgba(201, 106, 94, 0.25);
+  color: #f3c3bb;
+}
+
+.game-body .source-option:disabled {
+  opacity: 0.68;
+}
+
+/* ตัวเลือกแบบต่อคำ/เติม ال */
+.game-body .word-option {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.game-body .al-option {
+  justify-content: center;
+  text-align: center;
+  direction: rtl;
+  padding: 14px 16px;
+}
+
+/* กล่องเฉลย */
+.game-body .source-feedback {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(201, 106, 94, 0.45);
+  border-inline-start: 3px solid var(--error-border);
+  background: rgba(201, 106, 94, 0.09);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  animation: soft-in 0.25s ease both;
+}
+
+.game-body .source-feedback.good {
+  border-color: rgba(47, 154, 92, 0.45);
+  border-inline-start-color: #2f9a5c;
+  background: rgba(47, 154, 92, 0.09);
+}
+
+.game-body .source-verdict {
+  font-size: calc(14px * var(--font-scale));
+}
+
+.game-body .source-detail {
+  margin-top: 6px;
+  line-height: 1.7;
+}
+
+/* จอสรุปผล */
+.game-body .game-result-big {
+  margin: 2px 0 6px;
+  font-size: calc(21px * var(--font-scale));
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.game-body .game-result-meta {
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+.game-body .wrong-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.game-body .wrong-list li {
+  padding: 8px 11px;
+  border: 1px solid rgba(201, 106, 94, 0.22);
+  border-radius: 12px;
+  background: rgba(201, 106, 94, 0.06);
+  font-size: calc(13px * var(--font-scale));
+  line-height: 1.65;
+}
+
+.game-body .wrong-list li.ok-row {
+  border-color: rgba(47, 154, 92, 0.25);
+  background: rgba(47, 154, 92, 0.08);
+}
+
+.game-body .game-result-actions {
+  margin-top: 16px;
+  gap: 9px;
+}
+
+.game-body .game-result-actions .game-start,
+.game-body .game-result-actions .game-back-link {
+  margin-top: 0;
+}
+
+.game-body .game-back-link {
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--card-bg-deep);
+  font-weight: 600;
+  transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.game-body .game-back-link:hover {
+  background: rgba(210, 174, 114, 0.1);
+  transform: translateY(-1px);
+}
+
+.game-body .game-back-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* โหมดสว่าง: ปรับตัวอักษรในสถานะตอบถูกให้อ่านชัดบนการ์ดสีอ่อน */
+:root[data-theme="light"] .game-body .match-card.matched .match-text,
+:root[data-theme="light"] .game-body .match-card.matched .match-meta,
+:root[data-theme="light"] .game-body .source-option.right {
+  color: #1c7a4c;
+}
+
+:root[data-theme="light"] .game-body .source-option.right::before {
+  color: #1c7a4c;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] .game-body .match-card.matched .match-text,
+  :root[data-theme="system"] .game-body .match-card.matched .match-meta,
+  :root[data-theme="system"] .game-body .source-option.right {
+    color: #1c7a4c;
+  }
+
+  :root[data-theme="system"] .game-body .source-option.right::before {
+    color: #1c7a4c;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-body #setup-card,
+  .game-body #result-card {
+    padding: 16px;
+  }
+
+  .game-body .source-question {
+    padding: 15px 15px 14px;
+  }
+
+  .game-body .game-stats {
+    padding: 9px 10px;
+  }
+
+  .game-body .game-stats > span {
+    font-size: calc(11px * var(--font-scale));
+    gap: 4px;
+  }
+
+  .game-body .game-start {
+    padding: 11px 20px;
+  }
+}
+
+/* ===== กรอบช้อยคำตอบในมินิเกม ===== */
+.game-body .source-option {
+  border: 1px solid rgba(210, 174, 114, 0.28);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.game-body .source-option:hover:not(:disabled) {
+  border-color: var(--gold);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18), 0 0 0 3px rgba(210, 174, 114, 0.1);
+}
+
+.game-body .source-option:focus-visible {
+  border-color: var(--gold);
+  outline: none;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18), 0 0 0 3px rgba(210, 174, 114, 0.28);
+}
+
+.game-body .source-option.right {
+  border-color: #2f9a5c;
+  box-shadow: 0 0 0 2px rgba(47, 154, 92, 0.14);
+}
+
+.game-body .source-option.wrong {
+  border-color: var(--error-border);
+  box-shadow: 0 0 0 2px rgba(201, 106, 94, 0.14);
+}
+
+.game-body .match-card {
+  border-color: rgba(210, 174, 114, 0.24);
+}
+
+.game-body .match-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), 0 0 0 3px rgba(210, 174, 114, 0.08);
+}
+
+.game-body .match-card:focus-visible {
+  border-color: var(--gold);
+  outline: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), 0 0 0 3px rgba(210, 174, 114, 0.28);
+}
+
+.game-body .match-card.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(210, 174, 114, 0.28), 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.game-body .source-option.al-option,
+.game-body .source-option.word-option {
+  border-color: rgba(210, 174, 114, 0.28);
+}
+
+:root[data-theme="light"] .game-body .source-option,
+:root[data-theme="light"] .game-body .match-card {
+  border-color: rgba(138, 101, 39, 0.35);
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] .game-body .source-option,
+  :root[data-theme="system"] .game-body .match-card {
+    border-color: rgba(138, 101, 39, 0.35);
+  }
+}
+
+/* =====================================================================
+   มินิเกม: เพิ่มสีสันตอนเริ่มเล่น (จอเกม/กระดานจับคู่/ตัวเลือก/ผลลัพธ์)
+   ===================================================================== */
+@keyframes play-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.game-body #play-card {
+  position: relative;
+  z-index: 0;
+}
+
+.game-body #play-card:not(.hidden) {
+  animation: play-panel-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.game-body #play-card::before {
+  content: "";
+  position: absolute;
+  inset: -14px -10px -8px;
+  z-index: -1;
+  border-radius: 32px;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 80% at 12% 12%, rgba(47, 184, 160, 0.22), transparent 70%),
+    radial-gradient(55% 75% at 88% 20%, rgba(226, 193, 134, 0.2), transparent 72%),
+    radial-gradient(65% 70% at 50% 100%, rgba(154, 123, 224, 0.18), transparent 72%);
+  filter: blur(14px);
+  opacity: 0.9;
+}
+
+/* แถบสถิติหลากสี */
+.game-body #play-card .game-stats {
+  background: linear-gradient(135deg, rgba(47, 184, 160, 0.16), rgba(226, 193, 134, 0.12) 52%, rgba(154, 123, 224, 0.16));
+  border-color: rgba(226, 193, 134, 0.35);
+}
+
+.game-body #play-card .game-stats > span:nth-child(1) b {
+  color: #7fe0c8;
+}
+
+.game-body #play-card .game-stats > span:nth-child(2) b {
+  color: #ffd27a;
+}
+
+.game-body #play-card .game-stats > span:nth-child(3) b {
+  color: #f0a3c0;
+}
+
+/* กระดานจับคู่: ฝั่งซ้ายโทนเขียวมรกต ฝั่งขวาโทนม่วง-ทอง */
+.game-body .match-col {
+  position: relative;
+}
+
+.game-body .match-col::before {
+  content: "";
+  display: block;
+  height: 4px;
+  margin-bottom: 2px;
+  border-radius: 999px;
+}
+
+.game-body #col-th::before {
+  background: linear-gradient(90deg, #2fb8a0, #6fd8c6);
+}
+
+.game-body #col-ar::before {
+  background: linear-gradient(90deg, #9a7be0, #e2c186);
+}
+
+.game-body #col-th .match-card {
+  border-color: rgba(47, 184, 160, 0.32);
+  background: linear-gradient(160deg, rgba(47, 184, 160, 0.14), var(--card-bg-deep));
+}
+
+.game-body #col-ar .match-card {
+  border-color: rgba(154, 123, 224, 0.34);
+  background: linear-gradient(160deg, rgba(154, 123, 224, 0.14), var(--card-bg-deep));
+}
+
+.game-body #col-th .match-card:hover {
+  border-color: #2fb8a0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), 0 0 0 3px rgba(47, 184, 160, 0.16);
+}
+
+.game-body #col-ar .match-card:hover {
+  border-color: #b79be8;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), 0 0 0 3px rgba(154, 123, 224, 0.18);
+}
+
+.game-body .match-card.selected {
+  border-color: #ffd27a;
+  background: linear-gradient(160deg, rgba(255, 210, 122, 0.2), rgba(210, 174, 114, 0.12));
+  box-shadow: 0 0 0 2px rgba(255, 210, 122, 0.32), 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* การ์ดคำถามแบบไล่สี */
+.game-body .source-question {
+  border-color: rgba(226, 193, 134, 0.34);
+  background: linear-gradient(145deg, rgba(47, 184, 160, 0.14), var(--card-bg) 42%, rgba(154, 123, 224, 0.14));
+}
+
+.game-body .source-question::before {
+  background: linear-gradient(180deg, #2fb8a0, #e2c186 52%, #9a7be0);
+}
+
+/* ตัวเลือก 4 สี */
+.game-body .source-option {
+  --opt-accent: #d2ae72;
+  --opt-tint: rgba(210, 174, 114, 0.1);
+  border-color: var(--opt-accent);
+  background: linear-gradient(160deg, var(--opt-tint), var(--card-bg-deep));
+}
+
+.game-body .source-options .source-option:nth-child(4n + 1) {
+  --opt-accent: #2fb8a0;
+  --opt-tint: rgba(47, 184, 160, 0.12);
+}
+
+.game-body .source-options .source-option:nth-child(4n + 2) {
+  --opt-accent: #4aa3e0;
+  --opt-tint: rgba(74, 163, 224, 0.12);
+}
+
+.game-body .source-options .source-option:nth-child(4n + 3) {
+  --opt-accent: #9a7be0;
+  --opt-tint: rgba(154, 123, 224, 0.13);
+}
+
+.game-body .source-options .source-option:nth-child(4n + 4) {
+  --opt-accent: #e0a84a;
+  --opt-tint: rgba(224, 168, 74, 0.13);
+}
+
+.game-body .source-option:not(.word-option):not(.al-option)::before {
+  border-color: var(--opt-accent);
+  background: var(--opt-tint);
+  color: var(--opt-accent);
+}
+
+.game-body .source-option:hover:not(:disabled) {
+  border-color: var(--opt-accent);
+  background: linear-gradient(160deg, var(--opt-tint), var(--card-bg));
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18), 0 0 0 3px var(--opt-tint);
+}
+
+.game-body .source-option.right {
+  border-color: #35b26a;
+  background: linear-gradient(160deg, rgba(47, 184, 106, 0.22), rgba(47, 154, 92, 0.1));
+  color: #b7f0cc;
+}
+
+.game-body .source-option.wrong {
+  border-color: #e06a5c;
+  background: linear-gradient(160deg, rgba(224, 106, 92, 0.22), rgba(201, 106, 94, 0.1));
+  color: #ffc2b8;
+}
+
+/* กล่องเฉลย/สรุปผลมีสีสัน */
+.game-body .source-feedback.good {
+  background: linear-gradient(135deg, rgba(47, 184, 106, 0.16), rgba(47, 184, 160, 0.08));
+}
+
+.game-body .source-feedback:not(.good) {
+  background: linear-gradient(135deg, rgba(224, 106, 92, 0.15), rgba(201, 106, 94, 0.07));
+}
+
+.game-body #result-card:not(.hidden) {
+  animation: play-panel-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  border-color: rgba(226, 193, 134, 0.35);
+  background: linear-gradient(150deg, rgba(226, 193, 134, 0.16), var(--card-bg) 45%, rgba(154, 123, 224, 0.14));
+}
+
+.game-body #result-card .game-result-big {
+  background: linear-gradient(90deg, #e2c186, #7fe0c8 55%, #b79be8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* โหมดสว่าง: สีตัวเลข/สถานะให้เข้มขึ้นพออ่านชัด */
+:root[data-theme="light"] .game-body #play-card .game-stats > span:nth-child(1) b {
+  color: #147a68;
+}
+
+:root[data-theme="light"] .game-body #play-card .game-stats > span:nth-child(2) b {
+  color: #9a6a0f;
+}
+
+:root[data-theme="light"] .game-body #play-card .game-stats > span:nth-child(3) b {
+  color: #b0446f;
+}
+
+:root[data-theme="light"] .game-body .source-option.right {
+  color: #176b42;
+}
+
+:root[data-theme="light"] .game-body .source-option.wrong {
+  color: #9b3a2f;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] .game-body #play-card .game-stats > span:nth-child(1) b {
+    color: #147a68;
+  }
+
+  :root[data-theme="system"] .game-body #play-card .game-stats > span:nth-child(2) b {
+    color: #9a6a0f;
+  }
+
+  :root[data-theme="system"] .game-body #play-card .game-stats > span:nth-child(3) b {
+    color: #b0446f;
+  }
+
+  :root[data-theme="system"] .game-body .source-option.right {
+    color: #176b42;
+  }
+
+  :root[data-theme="system"] .game-body .source-option.wrong {
+    color: #9b3a2f;
+  }
+}
+
+:root[data-theme="light"] .game-body #result-card .game-result-big {
+  background-image: linear-gradient(90deg, #9a6a0f, #147a68 55%, #5a3fa0);
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] .game-body #result-card .game-result-big {
+    background-image: linear-gradient(90deg, #9a6a0f, #147a68 55%, #5a3fa0);
+  }
+}
+
+/* กระดานจับคู่: ให้สองฝั่งกว้างเท่ากัน */
+.game-body .match-board {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ===== เอฟเฟกตอบถูกติดกัน 3 ข้อขึ้นไป ===== */
+.game-combo-effect {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.game-combo-label {
+  position: relative;
+  z-index: 1;
+  padding: 10px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2fb8a0, #e2c186 50%, #9a7be0);
+  color: #ffffff;
+  font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
+  font-size: calc(20px * var(--font-scale, 1));
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38), 0 0 0 6px rgba(255, 255, 255, 0.08);
+  animation: combo-pop 1.15s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.game-combo-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c, #e2c186);
+  box-shadow: 0 0 10px var(--c, #e2c186);
+  opacity: 0;
+  animation: combo-burst 0.95s ease-out forwards;
+}
+
+@keyframes combo-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) translateY(18px);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.08) translateY(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.94) translateY(-12px);
+  }
+}
+
+@keyframes combo-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 40px)), calc(-50% + var(--dy, -40px))) scale(0.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-combo-particle {
+    display: none;
+  }
+}
+
+/* ===== สั่นพื้นหลังเมื่อทำ combo ===== */
+.game-body.combo-shake {
+  animation: combo-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.game-body.combo-shake .calligraphy-bg {
+  animation: combo-bg-shake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.game-body.combo-shake .calligraphy-light {
+  animation: combo-bg-glow 0.6s ease-out both;
+}
+
+@keyframes combo-shake {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate(-3px, 2px) rotate(-0.25deg);
+  }
+  30% {
+    transform: translate(3px, -2px) rotate(0.25deg);
+  }
+  45% {
+    transform: translate(-2px, -1px) rotate(-0.15deg);
+  }
+  60% {
+    transform: translate(2px, 2px) rotate(0.15deg);
+  }
+  75% {
+    transform: translate(-1px, 1px) rotate(0deg);
+  }
+}
+
+@keyframes combo-bg-shake {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  20% {
+    transform: translate(-10px, 6px) scale(1.03);
+  }
+  40% {
+    transform: translate(10px, -6px) scale(1.03);
+  }
+  60% {
+    transform: translate(-6px, -4px) scale(1.02);
+  }
+  80% {
+    transform: translate(5px, 4px) scale(1.01);
+  }
+}
+
+@keyframes combo-bg-glow {
+  0% {
+    opacity: 0.15;
+    filter: drop-shadow(0 0 18px rgba(217, 181, 108, 0.55)) drop-shadow(0 0 48px rgba(217, 181, 108, 0.35));
+  }
+  45% {
+    opacity: 0.55;
+    filter: drop-shadow(0 0 28px rgba(127, 224, 200, 0.75)) drop-shadow(0 0 70px rgba(154, 123, 224, 0.55));
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-body.combo-shake,
+  .game-body.combo-shake .calligraphy-bg,
+  .game-body.combo-shake .calligraphy-light {
+    animation: none;
+  }
+}
+
+/* ===== เอฟเฟกต์ combo แบบจัดเต็ม (เว่อวัง) ===== */
+.game-body.combo-shake {
+  animation: combo-shake 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.game-body.combo-shake .calligraphy-bg {
+  animation: combo-bg-shake 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.game-body.combo-shake .calligraphy-light {
+  animation: combo-bg-glow 0.9s ease-out both;
+}
+
+.game-body.combo-shake::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 36%),
+    radial-gradient(circle at 25% 30%, rgba(47, 184, 160, 0.55), transparent 45%),
+    radial-gradient(circle at 75% 30%, rgba(226, 193, 134, 0.6), transparent 45%),
+    radial-gradient(circle at 50% 78%, rgba(154, 123, 224, 0.55), transparent 48%),
+    radial-gradient(circle at 20% 80%, rgba(240, 163, 192, 0.45), transparent 42%);
+  mix-blend-mode: screen;
+  animation: combo-flare 0.75s ease-out both;
+}
+
+@keyframes combo-shake {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  10% {
+    transform: translate(-8px, 5px) rotate(-0.8deg) scale(1.012);
+  }
+  20% {
+    transform: translate(8px, -5px) rotate(0.8deg) scale(1.012);
+  }
+  30% {
+    transform: translate(-7px, -4px) rotate(-0.65deg) scale(1.01);
+  }
+  40% {
+    transform: translate(7px, 5px) rotate(0.65deg) scale(1.01);
+  }
+  52% {
+    transform: translate(-5px, 3px) rotate(-0.45deg) scale(1.006);
+  }
+  64% {
+    transform: translate(5px, -3px) rotate(0.45deg) scale(1.006);
+  }
+  76% {
+    transform: translate(-3px, 2px) rotate(-0.25deg) scale(1.003);
+  }
+  88% {
+    transform: translate(2px, -1px) rotate(0.15deg) scale(1.001);
+  }
+}
+
+@keyframes combo-bg-shake {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    filter: saturate(1);
+  }
+  15% {
+    transform: translate(-22px, 14px) rotate(-2.5deg) scale(1.14);
+    filter: saturate(1.8) brightness(1.25);
+  }
+  30% {
+    transform: translate(22px, -14px) rotate(2.5deg) scale(1.14);
+    filter: saturate(1.8) hue-rotate(25deg) brightness(1.25);
+  }
+  45% {
+    transform: translate(-16px, -10px) rotate(-1.8deg) scale(1.11);
+    filter: saturate(1.6) hue-rotate(-20deg) brightness(1.18);
+  }
+  60% {
+    transform: translate(14px, 10px) rotate(1.5deg) scale(1.1);
+    filter: saturate(1.5) hue-rotate(15deg) brightness(1.15);
+  }
+  78% {
+    transform: translate(-8px, 5px) rotate(-0.8deg) scale(1.05);
+    filter: saturate(1.25) brightness(1.08);
+  }
+}
+
+@keyframes combo-bg-glow {
+  0% {
+    opacity: 0.15;
+    filter: drop-shadow(0 0 18px rgba(217, 181, 108, 0.55)) drop-shadow(0 0 48px rgba(217, 181, 108, 0.35));
+  }
+  35% {
+    opacity: 1;
+    filter: drop-shadow(0 0 40px rgba(127, 255, 210, 0.95)) drop-shadow(0 0 110px rgba(226, 193, 134, 0.9)) drop-shadow(0 0 160px rgba(154, 123, 224, 0.8));
+  }
+  70% {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 30px rgba(240, 163, 192, 0.8)) drop-shadow(0 0 80px rgba(226, 193, 134, 0.6));
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes combo-flare {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  55% {
+    opacity: 0.75;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+.game-combo-aura {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.16) 0deg 10deg, transparent 10deg 26deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 38%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 38%, transparent 68%);
+  animation: combo-aura 1.15s ease-out both;
+}
+
+@keyframes combo-aura {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.05) rotate(40deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5) rotate(120deg);
+  }
+}
+
+.game-combo-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 4px solid #e2c186;
+  box-shadow: 0 0 26px rgba(226, 193, 134, 0.8), inset 0 0 26px rgba(127, 224, 200, 0.6);
+  animation: combo-ring 0.9s ease-out both;
+}
+
+.game-combo-ring.ring-one {
+  width: 220px;
+  height: 220px;
+  border-color: #7fe0c8;
+}
+
+.game-combo-ring.ring-two {
+  width: 220px;
+  height: 220px;
+  border-color: #b79be8;
+  animation-delay: 0.12s;
+}
+
+@keyframes combo-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+.game-combo-label {
+  padding: 14px 34px;
+  font-size: calc(24px * var(--font-scale, 1));
+  background: linear-gradient(120deg, #22b39a, #f0c778 35%, #ff7a9c 65%, #9a7be0);
+  background-size: 220% 220%;
+  border-width: 2px;
+  box-shadow:
+    0 18px 60px rgba(0, 0, 0, 0.45),
+    0 0 0 8px rgba(255, 255, 255, 0.12),
+    0 0 70px rgba(226, 193, 134, 0.8);
+  animation: combo-pop 1.25s cubic-bezier(0.22, 0.61, 0.36, 1) both, combo-hue 1.2s linear both;
+}
+
+@keyframes combo-hue {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.game-combo-particle {
+  width: var(--sz, 10px);
+  height: var(--sz, 10px);
+  animation-duration: 1.05s;
+}
+
+.game-combo-particle.star {
+  border-radius: 2px;
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  box-shadow: 0 0 16px var(--c, #e2c186);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-body.combo-shake,
+  .game-body.combo-shake .calligraphy-bg,
+  .game-body.combo-shake .calligraphy-light,
+  .game-body.combo-shake::after,
+  .game-combo-aura,
+  .game-combo-ring {
+    animation: none;
+  }
+}

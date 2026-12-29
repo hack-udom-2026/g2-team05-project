@@ -17,7 +17,7 @@
   </div>
   <main class="hadith-page">
     <div class="hadith-topbar">
-      <a class="icon-button hadith-back" href="hadith.html" aria-label="กลับคลังฮะดีษ">
+      <a class="icon-button hadith-back" href="hadith.html" aria-label="กลับคลังฮะดีษ" data-i18n-aria="backHadith">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
       </a>
       <h1 class="hadith-title">HADITH MATCHING QUIZ</h1>
@@ -26,25 +26,25 @@
 
     <!-- จอตั้งค่า: เลือกหมวดและระดับ -->
     <div class="content-card" id="setup-card">
-      <span class="card-tag">ตั้งค่าแบบทดสอบ</span>
-      <p class="game-label">เลือกหมวด</p>
+      <span class="card-tag" data-i18n="setupQuizTag">ตั้งค่าแบบทดสอบ</span>
+      <p class="game-label" data-i18n="chooseCategory">เลือกหมวด</p>
       <div class="hadith-chips" id="cat-chips"></div>
-      <p class="game-label">เลือกระดับ</p>
+      <p class="game-label" data-i18n="chooseLevel">เลือกระดับ</p>
       <div class="hadith-chips" id="level-chips">
-        <button type="button" class="hadith-chip active" data-level="easy">ง่าย (การ์ดคำแปลมีชื่อเรื่อง)</button>
-        <button type="button" class="hadith-chip" data-level="hard">ยาก (ไม่มีชื่อเรื่อง)</button>
+        <button type="button" class="hadith-chip active" data-level="easy" data-i18n="easyHadith"></button>
+        <button type="button" class="hadith-chip" data-level="hard" data-i18n="hardHadith"></button>
       </div>
-      <p class="game-hint">คำแปลไทยอยู่ฝั่งซ้าย ตัวบทอาหรับอยู่ฝั่งขวา — แตะการ์ดหนึ่งฝั่ง แล้วแตะอีกฝั่งเพื่อจับคู่ ถูก +10 ผิด -2</p>
-      <button type="button" class="game-start" id="start-btn">เริ่มแบบทดสอบ</button>
-      <p class="game-best">คะแนนสูงสุดของคุณ: <b id="best-score">0</b></p>
+      <p class="game-hint" data-i18n="matchHadithHint"></p>
+      <button type="button" class="game-start" id="start-btn" data-i18n="startQuiz"></button>
+      <p class="game-best"><span data-i18n="bestScore"></span> <b id="best-score">0</b></p>
     </div>
 
     <!-- จอทดสอบ: กระดานจับคู่ (ซ้าย = คำแปล / ขวา = ตัวบท) -->
     <div id="play-card" class="hidden">
       <div class="game-stats">
-        <span>คะแนน <b id="score-now">0</b></span>
-        <span id="time-now">0 วิ</span>
-        <span>คู่ <b id="match-count">0</b>/<span id="match-total">5</span></span>
+        <span><span data-i18n="score">คะแนน</span> <b id="score-now">0</b></span>
+        <span id="time-now" data-i18n="timeZero">0 วิ</span>
+        <span><span data-i18n="pairs">คู่</span> <b id="match-count">0</b>/<span id="match-total">5</span></span>
       </div>
       <div class="match-board">
         <div class="match-col" id="col-th"></div>
@@ -54,21 +54,22 @@
 
     <!-- จอสรุปผล -->
     <div class="content-card hidden" id="result-card">
-      <span class="card-tag">จบรอบ</span>
+      <span class="card-tag" data-i18n="roundDoneTag">จบรอบ</span>
       <p class="game-result-big" id="result-text"></p>
       <p class="game-result-meta" id="result-meta"></p>
-      <p class="game-label">รายการฮะดีษที่จับผิด</p>
+      <p class="game-label" data-i18n="wrongListHadith">รายการฮะดีษที่จับผิด</p>
       <ul class="wrong-list" id="wrong-list"></ul>
       <div class="game-result-actions">
-        <button type="button" class="game-start" id="next-btn">เล่นรอบต่อไป</button>
-        <button type="button" class="game-back-link" id="practice-btn">ฝึกเฉพาะข้อที่ผิด</button>
-        <button type="button" class="game-back-link" id="setup-btn">เปลี่ยนหมวด/ระดับ</button>
+        <button type="button" class="game-start" id="next-btn" data-i18n="nextRound">เล่นรอบต่อไป</button>
+        <button type="button" class="game-back-link" id="practice-btn" data-i18n="practiceWrong">ฝึกเฉพาะข้อที่ผิด</button>
+        <button type="button" class="game-back-link" id="setup-btn" data-i18n="changeCatLevel">เปลี่ยนหมวด/ระดับ</button>
       </div>
     </div>
   </main>
 
   <script src="my-items.js"></script>
   <script src="font-size.js"></script>
+  <script src="game-lang.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

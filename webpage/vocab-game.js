@@ -101,6 +101,7 @@ function startRound(fixedPairs) {
     arOrder: shuffle(pairs),
     matchedIds: new Set(),
     wrongIds: new Set(),
+    streak: 0,
     wrongCount: 0,
     selected: null,
     score: 0,
@@ -134,7 +135,7 @@ function renderBoard() {
     if (easy) {
       const tag = document.createElement("span");
       tag.className = "match-title";
-      tag.textContent = "หมวด: " + w.catTh;
+      tag.textContent = gtxt("categoryPrefix", { name: gcat("vocabCat", w.catNo, w.catTh) });
       card.appendChild(tag);
     }
     const text = document.createElement("span");
@@ -143,7 +144,7 @@ function renderBoard() {
     card.appendChild(text);
     const meta = document.createElement("span");
     meta.className = "match-meta";
-    meta.textContent = "หมวด: " + w.catTh;
+    meta.textContent = gtxt("categoryPrefix", { name: gcat("vocabCat", w.catNo, w.catTh) });
     card.appendChild(meta);
     card.addEventListener("click", () => tapCard(card, w, "th"));
     colTh.appendChild(card);
@@ -164,7 +165,7 @@ function renderBoard() {
     card.appendChild(text);
     const meta = document.createElement("span");
     meta.className = "match-meta";
-    meta.textContent = "หมวด: " + w.catTh;
+    meta.textContent = gtxt("categoryPrefix", { name: gcat("vocabCat", w.catNo, w.catTh) });
     card.appendChild(meta);
     card.addEventListener("click", () => tapCard(card, w, "ar"));
     colAr.appendChild(card);
@@ -207,6 +208,8 @@ function tapCard(card, w, side) {
     round.matchedIds.add(w.id);
     round.matched++;
     round.score += 10;
+    round.streak = (round.streak || 0) + 1;
+    if (round.streak >= 3) window.gameCombo(round.streak);
     round.selected = null;
     [targetCard, card].forEach((c) => {
       c.classList.remove("selected");
@@ -218,6 +221,7 @@ function tapCard(card, w, side) {
     if (round.matched === round.pairs.length) endRound();
   } else {
     // จับผิด: การ์ดกะพริบสีแดง แล้วให้ลองใหม่
+    round.streak = 0;
     round.wrongCount++;
     round.wrongIds.add(target.id);
     round.wrongIds.add(w.id);
@@ -241,9 +245,9 @@ function updateHud() {
 // ---------- เวลา ----------
 
 function startTimer() {
-  timeEl.textContent = "0 วิ";
+  timeEl.textContent = gtxt("timeZero");
   round.timerId = setInterval(() => {
-    timeEl.textContent = Math.floor((Date.now() - round.startTs) / 1000) + " วิ";
+    timeEl.textContent = gtxt("seconds", { n: Math.floor((Date.now() - round.startTs) / 1000) });
   }, 500);
 }
 
@@ -273,11 +277,11 @@ function endRound() {
 
   const perfect = round.wrongCount === 0;
   document.getElementById("result-text").textContent = perfect
-    ? "ยอดเยี่ยม! จับคู่ถูกทั้งหมดไม่มีผิด"
-    : "จับคู่ครบทั้ง " + round.pairs.length + " คู่";
+    ? gtxt("matchPerfect")
+    : gtxt("matchComplete", { n: round.pairs.length });
   document.getElementById("result-meta").textContent =
-    "คะแนน " + round.score + " · จับผิด " + round.wrongCount + " ครั้ง · เวลา " + seconds + " วินาที" +
-    (round.isPractice ? " · รอบฝึกเฉพาะคำที่ผิด" : "");
+    gtxt("matchMeta", { score: round.score, wrong: round.wrongCount, sec: seconds }) +
+    (round.isPractice ? gtxt("practiceRoundSuffix") : "");
   document.getElementById("best-score").textContent = bestScore();
 
   const wrongList = document.getElementById("wrong-list");
@@ -286,7 +290,7 @@ function endRound() {
   if (!wrongRows.length) {
     const li = document.createElement("li");
     li.className = "ok-row";
-    li.textContent = "ไม่มีคำที่จับผิด";
+    li.textContent = gtxt("noWrongVocab");
     wrongList.appendChild(li);
     document.getElementById("practice-btn").disabled = true;
   } else {
@@ -304,9 +308,9 @@ function endRound() {
 function buildCatChips() {
   const wrap = document.getElementById("cat-chips");
   wrap.innerHTML = "";
-  const items = [{ cat: "all", label: "ทั้งหมด (" + pool.length + ")" }];
+  const items = [{ cat: "all", label: gtxt("allCount", { n: pool.length }) }];
   cats.forEach((c) => {
-    items.push({ cat: String(c.no), label: c.no + ". " + c.th + " (" + c.words.length + ")" });
+    items.push({ cat: String(c.no), label: c.no + ". " + gcat("vocabCat", c.no, c.th) + " (" + c.words.length + ")" });
   });
   items.forEach((item, i) => {
     const chip = document.createElement("button");
@@ -351,7 +355,7 @@ async function load() {
   }
   buildCatChips();
   if (!pool.length) {
-    document.querySelector(".game-hint").textContent = "ยังไม่มีข้อมูลคำศัพท์ในคลัง กลับไปดูที่หน้าคลังคำศัพท์ก่อน";
+    document.querySelector(".game-hint").textContent = gtxt("noDataVocabGame");
     document.getElementById("start-btn").disabled = true;
   }
 }

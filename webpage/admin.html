@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="th" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ระบบผู้ดูแล | AL-FARIS Admin</title>
+  <link rel="icon" type="image/png" sizes="1024x1024" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <span class="admin-brand-mark">☾</span>
+        <span>AL-FARIS <b>ADMIN</b></span>
+      </div>
+      <nav class="admin-nav" id="admin-nav" aria-label="เมนูผู้ดูแล">
+        <span class="admin-nav-label">ภาพรวม</span>
+        <button type="button" class="admin-nav-btn active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>แดชบอร์ด</span>
+        </button>
+        <span class="admin-nav-label">เนื้อหา</span>
+        <button type="button" class="admin-nav-btn" data-tab="hadiths">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>หะดีษ</span>
+        </button>
+        <button type="button" class="admin-nav-btn admin-nav-disabled" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="M2 5h12"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          <span>บทเรียนอาหรับ</span><em class="admin-soon">เร็ว ๆ นี้</em>
+        </button>
+        <button type="button" class="admin-nav-btn admin-nav-disabled" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <span>แบบทดสอบ</span><em class="admin-soon">เร็ว ๆ นี้</em>
+        </button>
+        <span class="admin-nav-label">ผู้ใช้และชุมชน</span>
+        <button type="button" class="admin-nav-btn" data-tab="feedback">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>รายงาน/ข้อเสนอแนะ</span><span class="admin-nav-count hidden" id="nav-feedback-count"></span>
+        </button>
+        <button type="button" class="admin-nav-btn admin-nav-disabled" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>ผู้ใช้</span><em class="admin-soon">เร็ว ๆ นี้</em>
+        </button>
+        <button type="button" class="admin-nav-btn admin-nav-disabled" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg>
+          <span>ประกาศ</span><em class="admin-soon">เร็ว ๆ นี้</em>
+        </button>
+        <span class="admin-nav-label">ระบบและความปลอดภัย</span>
+        <button type="button" class="admin-nav-btn" data-tab="moderation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>คัดกรองคำหยาบ</span>
+        </button>
+        <button type="button" class="admin-nav-btn hidden" data-tab="admins" id="nav-admins">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+          <span>ผู้ดูแลและสิทธิ์</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="audit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          <span>ประวัติการแก้ไข</span>
+        </button>
+      </nav>
+      <div class="admin-sidebar-foot">
+        <div class="admin-side-user">
+          <span class="admin-side-avatar" id="admin-side-avatar"></span>
+          <div>
+            <strong id="admin-side-name">ผู้ดูแล</strong>
+            <span id="admin-side-role">—</span>
+          </div>
+        </div>
+        <button type="button" class="admin-ghost-btn admin-side-logout" id="admin-logout">ออกจากระบบ</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-title">
+          <span class="admin-topbar-kicker">AL-FARIS ADMIN</span>
+          <h1 id="admin-page-title">แดชบอร์ด</h1>
+        </div>
+        <div class="admin-user">
+          <span class="admin-user-name" id="admin-user-name"></span>
+          <span class="admin-role-badge" id="admin-user-role"></span>
+        </div>
+      </header>
+
+      <main class="admin-shell">
+    <!-- แดชบอร์ด -->
+    <section class="admin-panel active" id="tab-dashboard">
+      <div class="admin-section-head">
+        <div>
+          <h2>ภาพรวมระบบ</h2>
+          <p class="admin-note">สรุปสถานะงานดูแลเว็บ AL-FARIS และรายการที่ต้องดำเนินการ</p>
+        </div>
+        <button type="button" class="admin-ghost-btn" id="dashboard-refresh-btn">รีเฟรชข้อมูล</button>
+      </div>
+      <div class="admin-stats" id="dashboard-stats"></div>
+      <div class="admin-dash-grid">
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3>คิวรอตรวจหะดีษ</h3>
+            <button type="button" class="admin-small-btn" id="go-pending-btn">ดูทั้งหมด</button>
+          </div>
+          <div id="dashboard-pending-list" class="admin-dash-list"></div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3>กิจกรรมล่าสุด</h3>
+            <button type="button" class="admin-small-btn" id="dash-audit-link">ประวัติทั้งหมด</button>
+          </div>
+          <div id="dashboard-activity" class="admin-dash-list"></div>
+        </div>
+      </div>
+      <div class="admin-card admin-quick-card">
+        <div class="admin-card-head">
+          <h3>ทางลัด</h3>
+        </div>
+        <div class="admin-quick-actions">
+          <button type="button" class="admin-quick-btn" id="quick-new-hadith">+ เพิ่มหะดีษใหม่</button>
+          <button type="button" class="admin-quick-btn" id="quick-pending">คิวรอตรวจ</button>
+          <button type="button" class="admin-quick-btn" id="quick-feedback">รายงาน/ข้อเสนอแนะ</button>
+          <button type="button" class="admin-quick-btn" id="quick-moderation">ทดสอบคัดกรองคำ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- จัดการหะดีษ -->
+    <section class="admin-panel" id="tab-hadiths">
+      <div class="admin-section-head">
+        <div>
+          <h2>จัดการหะดีษ</h2>
+          <p class="admin-note">สถานะ: ฉบับร่าง → รอตรวจ → เผยแพร่ · ห้ามสร้างหรือแต่งตัวบท คำแปล หรือระดับความถูกต้องขึ้นเอง</p>
+        </div>
+        <button type="button" class="admin-primary-btn" id="hadith-new-btn">+ เพิ่มหะดีษ</button>
+      </div>
+      <div class="admin-toolbar">
+        <input type="search" id="hadith-search" placeholder="ค้นหาเลขหะดีษ ตัวบท คำแปล ผู้รายงาน แหล่งอ้างอิง...">
+        <select id="hadith-status-filter">
+          <option value="">ทุกสถานะ</option>
+          <option value="draft">ฉบับร่าง</option>
+          <option value="pending">รอตรวจ</option>
+          <option value="published">เผยแพร่</option>
+        </select>
+        <label class="admin-check"><input type="checkbox" id="hadith-show-deleted"> แสดงรายการที่ลบ</label>
+      </div>
+      <div class="admin-list-bar">
+        <span class="admin-note" id="hadith-result-count"></span>
+        <span class="admin-note" id="hadith-workflow-hint"></span>
+      </div>
+      <div class="admin-list" id="hadith-list"></div>
+      <p class="admin-empty hidden" id="hadith-empty">ไม่พบหะดีษที่ค้นหา</p>
+    </section>
+
+    <!-- ผู้ดูแลและสิทธิ์ -->
+    <section class="admin-panel" id="tab-admins">
+      <div class="admin-section-head">
+        <div>
+          <h2>ผู้ดูแลและสิทธิ์</h2>
+          <p class="admin-note">ผู้ดูแลหลักเชิญผู้ดูแลใหม่เท่านั้น · ผู้ดูแลหลัก: ทุกอย่าง · บรรณาธิการ: จัดการเนื้อหาแต่เผยแพร่เองไม่ได้ · ผู้ตรวจทาน: ตรวจ/ส่งกลับ/อนุมัติเผยแพร่</p>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>เชิญผู้ดูแลใหม่</h3>
+        <form id="invite-form" class="admin-invite-form">
+          <div class="admin-field">
+            <label for="invite-email">อีเมล</label>
+            <input type="email" id="invite-email" required>
+          </div>
+          <div class="admin-field">
+            <label for="invite-fullname">ชื่อ-นามสกุล</label>
+            <input type="text" id="invite-fullname" required>
+          </div>
+          <div class="admin-field">
+            <label for="invite-role">สิทธิ์</label>
+            <select id="invite-role">
+              <option value="editor">บรรณาธิการ</option>
+              <option value="reviewer">ผู้ตรวจทาน</option>
+              <option value="super_admin">ผู้ดูแลหลัก</option>
+            </select>
+          </div>
+          <button type="submit" class="admin-primary-btn">สร้างคำเชิญ</button>
+        </form>
+        <p class="admin-msg" id="invite-form-msg"></p>
+        <div class="admin-invite-result hidden" id="invite-result">
+          <p>ส่งลิงก์นี้ให้ผู้ได้รับเชิญ (มีอายุ 7 วัน):</p>
+          <code id="invite-link-text" dir="ltr"></code>
+          <button type="button" class="admin-ghost-btn" id="invite-copy-btn">คัดลอกลิงก์</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>รายชื่อผู้ดูแล</h3>
+        <div id="admins-list" class="admin-list"></div>
+      </div>
+      <div class="admin-card">
+        <h3>คำเชิญที่ยังไม่ถูกใช้</h3>
+        <div id="invites-list" class="admin-list"></div>
+      </div>
+    </section>
+
+
+
+    <!-- รายงานปัญหาและข้อเสนอแนะ -->
+    <section class="admin-panel" id="tab-feedback">
+      <div class="admin-section-head">
+        <div>
+          <h2>รายงานปัญหาและข้อเสนอแนะ</h2>
+          <p class="admin-note">ข้อความจากผู้ใช้ที่ส่งผ่านกล่องรายงานปัญหาและกล่องเสนอแนะในหน้าช่วยเหลือ</p>
+        </div>
+        <button type="button" class="admin-ghost-btn" id="feedback-refresh-btn">รีเฟรช</button>
+      </div>
+      <div class="admin-list" id="feedback-list"></div>
+    </section>
+
+    <!-- คัดกรองคำหยาบ -->
+    <section class="admin-panel" id="tab-moderation">
+      <div class="admin-section-head">
+        <div>
+          <h2>ระบบคัดกรองคำหยาบ</h2>
+          <p class="admin-note">ตรวจข้อความภาษาไทย/อังกฤษ รองรับช่องว่าง สัญลักษณ์คั่น ตัวอักษรซ้ำ และ leetspeak · คำที่ตรวจพบจะถูกบล็อกและบันทึกไว้</p>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>ทดสอบข้อความ</h3>
+        <div class="admin-field">
+          <label for="mod-test-input">ข้อความที่ต้องการทดสอบ</label>
+          <textarea id="mod-test-input" rows="3" placeholder="พิมพ์ข้อความเพื่อดูว่าจะถูกบล็อกหรือไม่"></textarea>
+        </div>
+        <button type="button" class="admin-primary-btn" id="mod-test-btn">ทดสอบ</button>
+        <div class="admin-mod-result hidden" id="mod-test-result"></div>
+      </div>
+      <div class="admin-card" id="mod-rule-card">
+        <h3>เพิ่มคำต้องห้าม (กำหนดเอง)</h3>
+        <form id="mod-rule-form" class="admin-invite-form">
+          <div class="admin-field">
+            <label for="mod-term">คำหรือวลี</label>
+            <input type="text" id="mod-term" maxlength="100" required>
+          </div>
+          <div class="admin-field">
+            <label for="mod-category">หมวด</label>
+            <select id="mod-category"></select>
+          </div>
+          <button type="submit" class="admin-primary-btn">เพิ่มคำ</button>
+        </form>
+        <p class="admin-msg" id="mod-rule-msg"></p>
+      </div>
+      <div class="admin-card">
+        <h3>คำต้องห้ามที่กำหนดเอง</h3>
+        <div id="mod-rules-list" class="admin-list"></div>
+        <p class="admin-note" id="mod-builtin-note"></p>
+      </div>
+      <div class="admin-card">
+        <h3>ประวัติการถูกบล็อกล่าสุด</h3>
+        <div id="mod-logs-list" class="admin-list"></div>
+      </div>
+    </section>
+
+    <!-- ประวัติการแก้ไข -->
+    <section class="admin-panel" id="tab-audit">
+      <div class="admin-section-head">
+        <div>
+          <h2>ประวัติการแก้ไข</h2>
+          <p class="admin-note">บันทึกว่าใครแก้ไขอะไรและเมื่อไร</p>
+        </div>
+        <button type="button" class="admin-ghost-btn" id="audit-refresh-btn">รีเฟรช</button>
+      </div>
+      <div class="admin-list" id="audit-list"></div>
+    </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ฟอร์มหะดีษ -->
+  <div class="admin-modal hidden" id="hadith-modal">
+    <div class="admin-modal-card admin-modal-wide">
+      <div class="admin-modal-head">
+        <h3 id="hadith-modal-title">เพิ่มหะดีษ</h3>
+        <button type="button" class="admin-close-btn" id="hadith-modal-close" aria-label="ปิด">×</button>
+      </div>
+      <form id="hadith-form" novalidate>
+        <input type="hidden" id="hadith-id">
+        <div class="admin-form-grid">
+          <div class="admin-field">
+            <label for="h-no">เลขหะดีษ</label>
+            <input type="number" id="h-no" min="0" step="1" inputmode="numeric">
+          </div>
+          <div class="admin-field">
+            <label for="h-title">ชื่อเรื่อง (ไม่บังคับ)</label>
+            <input type="text" id="h-title" maxlength="200">
+          </div>
+        </div>
+        <div class="admin-field">
+          <label for="h-arabic">ตัวบทอาหรับ</label>
+          <textarea id="h-arabic" rows="4" dir="rtl" lang="ar" class="admin-arabic-input" required></textarea>
+        </div>
+        <div class="admin-field">
+          <label for="h-translation">คำแปลไทย</label>
+          <textarea id="h-translation" rows="4" required></textarea>
+        </div>
+        <div class="admin-form-grid">
+          <div class="admin-field">
+            <label for="h-narrator">ผู้รายงาน</label>
+            <input type="text" id="h-narrator" maxlength="300">
+          </div>
+          <div class="admin-field">
+            <label for="h-source">แหล่งอ้างอิง</label>
+            <input type="text" id="h-source" maxlength="300">
+          </div>
+          <div class="admin-field">
+            <label for="h-grade">ระดับความถูกต้อง</label>
+            <input type="text" id="h-grade" maxlength="120" placeholder="เช่น ระบุตามแหล่งอ้างอิงที่ตรวจสอบแล้ว">
+          </div>
+          <div class="admin-field">
+            <label for="h-category">หมวดหมู่</label>
+            <input type="text" id="h-category" maxlength="120">
+          </div>
+        </div>
+        <p class="admin-note">ระบบไม่สร้างหรือแต่งตัวบทหะดีษ คำแปล หรือระดับความถูกต้องให้เอง — กรอกจากแหล่งข้อมูลที่ตรวจสอบแล้วเท่านั้น ข้อมูลตัวอย่างต้องระบุชัดว่าเป็นตัวอย่าง</p>
+        <p class="admin-msg" id="hadith-form-msg"></p>
+        <div class="admin-modal-actions">
+          <button type="button" class="admin-ghost-btn" id="hadith-cancel-btn">ยกเลิก</button>
+          <button type="submit" class="admin-primary-btn" id="hadith-save-btn">บันทึกฉบับร่าง</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ยืนยันการลบ/การกระทำ -->
+  <div class="admin-modal hidden" id="confirm-modal">
+    <div class="admin-modal-card">
+      <h3 id="confirm-title">ยืนยัน</h3>
+      <p id="confirm-text" class="admin-note"></p>
+      <div class="admin-modal-actions">
+        <button type="button" class="admin-ghost-btn" id="confirm-cancel-btn">ยกเลิก</button>
+        <button type="button" class="admin-danger-btn" id="confirm-ok-btn">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ส่งกลับแก้ไข -->
+  <div class="admin-modal hidden" id="return-modal">
+    <div class="admin-modal-card">
+      <h3>ส่งกลับให้บรรณาธิการแก้ไข</h3>
+      <div class="admin-field">
+        <label for="return-note">หมายเหตุ (ไม่บังคับ)</label>
+        <textarea id="return-note" rows="3" maxlength="500"></textarea>
+      </div>
+      <div class="admin-modal-actions">
+        <button type="button" class="admin-ghost-btn" id="return-cancel-btn">ยกเลิก</button>
+        <button type="button" class="admin-primary-btn" id="return-confirm-btn">ส่งกลับแก้ไข</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="admin-toast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
