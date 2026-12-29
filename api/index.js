@@ -603,6 +603,69 @@ app.get("/api/members", async (req, res) => {
   res.json(rows);
 });
 
+// ดูโปรไฟล์สาธารณะของสมาชิกคนหนึ่ง (สำหรับกดดูจากบอร์ดการแข่งขัน)
+app.get("/api/members/:id", async (req, res) => {
+  await ready();
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) return res.status(400).json({ error: "invalid_input" });
+  const user = await env.DB.prepare(
+    `SELECT id, fullname, email, username, bio, cover, cover_url, avatar_color, avatar_url, settings, points, created_at
+     FROM users WHERE id = ?`
+  ).bind(id).first();
+  if (!user) return res.status(404).json({ error: "not_found" });
+  const settings = mergeSettings(user.settings);
+  delete user.settings;
+  if (!settings.privacy_show_email) user.email = "";
+  res.json({ user });
+});
+
+// บอร์ดการแข่งขันรายวิชา: รวมคะแนนสูงสุดของผู้ใช้แต่ละเกมในวิชานั้น
+const LEADERBOARD_KEYS = {
+  arabic: ["alfaris_vocab_match_best", "alfaris_al_best"],
+  hadith: ["alfaris_match_best", "alfaris_source_best", "alfaris_word_best"],
+};
+
+app.get("/api/leaderboard", async (req, res) => {
+  await ready();
+  const session = await readSession(req);
+  if (!session) return requireSession(res);
+  const subject = String(req.query.subject || "arabic");
+  const keys = LEADERBOARD_KEYS[subject];
+  if (!keys) return res.status(400).json({ error: "invalid_subject" });
+
+  const users = await env.DB.prepare("SELECT id, fullname, username, points, avatar_url, avatar_color FROM users ORDER BY id").all();
+  const placeholders = keys.map(() => "?").join(",");
+  const states = await env.DB.prepare(
+    `SELECT owner_id, payload FROM items WHERE type = 'state' AND arabic IN (${placeholders})`
+  ).bind(...keys).all();
+
+  const scores = new Map();
+  for (const row of states.results) {
+    let value = 0;
+    try {
+      value = Number(JSON.parse(row.payload || "{}").value);
+    } catch {}
+    if (!Number.isFinite(value) || value < 0) value = 0;
+    scores.set(row.owner_id, (scores.get(row.owner_id) || 0) + value);
+  }
+
+  const members = users.results
+    .map((u) => ({
+      id: u.id,
+      fullname: u.fullname,
+      username: u.username || "",
+      points: u.points || 0,
+      avatar_url: u.avatar_url || "",
+      avatar_color: u.avatar_color || "gold",
+      score: scores.get(u.id) || 0,
+    }))
+    .sort((a, b) => b.score - a.score || b.points - a.points || a.id - b.id);
+
+  res.json({ subject, members });
+});
+
 // ระบบสมาชิก: สมัคร / เข้าสู่ระบบ / ออกจากระบบ (เก็บรหัสผ่านเป็น hash เท่านั้น ไม่เก็บรหัสจริง)
 
 app.post("/api/signup", async (req, res) => {

@@ -16,6 +16,19 @@ let items = [];
 let currentCount = "10";
 let quiz = null;
 
+const BEST_KEY = "alfaris_al_best";
+
+function bestScore() {
+  return Number(localStorage.getItem(BEST_KEY) || 0);
+}
+
+function saveBest(value) {
+  if (value <= bestScore()) return;
+  const text = String(value);
+  if (window.alfarisState) window.alfarisState.save(BEST_KEY, text);
+  else localStorage.setItem(BEST_KEY, text);
+}
+
 function shuffle(rows) {
   const list = [...rows];
   for (let i = list.length - 1; i > 0; i--) {
@@ -146,6 +159,7 @@ function answer(button, word, item) {
 // ---------- จอสรุปผล ----------
 
 function endQuiz() {
+  if (!quiz.isPractice) saveBest(quiz.score);
   playCard.classList.add("hidden");
   resultCard.classList.remove("hidden");
 
@@ -206,6 +220,7 @@ document.querySelectorAll("#count-chips .hadith-chip").forEach((chip) => {
 // ---------- โหลดข้อมูลโจทย์ ----------
 
 async function load() {
+  if (window.alfarisState) await window.alfarisState.load([BEST_KEY]);
   try {
     const response = await fetch("/api/items?view=site");
     if (!response.ok) throw new Error();

@@ -18,6 +18,7 @@ const translations = {
     categoriesTitle: "LEARNING CATEGORIES",
     catArabicTitle: "ARABIC LEARNING",
     catHadithTitle: "HADITH LEARNING",
+    searchTitle: "SEARCH",
     subLetters: "Arabic alphabet",
     subVocab: "Vocabulary",
     subGrammar: "Grammar",
@@ -189,6 +190,15 @@ const translations = {
     studyCardTitle: "My Vocabulary and Hadith",
     studyCardDesc: "View, add, edit and delete the words and hadith you saved.",
     studyCardCta: "Open my library →",
+    boardTag: "COMPETITION",
+    boardTitle: "COMPETITION BOARD",
+    boardDesc: "See member rankings for each subject: Arabic and Hadith",
+    boardCta: "Open competition board →",
+    boardArabic: "Arabic",
+    boardHadith: "Hadith",
+    boardViewAll: "View all →",
+    boardPoints: "{n} pts",
+    boardHomeEmpty: "Sign in to see the competition board",
     posterAlphabetTitle: "ARABIC ALPHABET",
     posterDiacriticsTitle: "ARABIC DIACRITICS & VOWELS",
     posterExamplesTitle: "Examples with the letter ب",
@@ -235,6 +245,7 @@ const translations = {
     categoriesTitle: "หมวดหมู่การเรียน",
     catArabicTitle: "เรียนภาษาอาหรับ",
     catHadithTitle: "เรียนหะดีษ",
+    searchTitle: "ค้นหา",
     subLetters: "ตัวอักษรภาษาอาหรับ",
     subVocab: "คำศัพท์ภาษาอาหรับ",
     subGrammar: "ไวยากรณ์ภาษาอาหรับ",
@@ -406,6 +417,15 @@ const translations = {
     studyCardTitle: "คลังคำศัพท์และหะดีษของฉัน",
     studyCardDesc: "ดู เพิ่ม แก้ไข และลบคำศัพท์หรือหะดีษที่คุณบันทึกไว้",
     studyCardCta: "เปิดคลังของฉัน →",
+    boardTag: "การแข่งขัน",
+    boardTitle: "บอร์ดการแข่งขัน",
+    boardDesc: "ดูอันดับสมาชิกแยกตามวิชาภาษาอาหรับและหะดีษ",
+    boardCta: "เปิดบอร์ดการแข่งขัน →",
+    boardArabic: "ภาษาอาหรับ",
+    boardHadith: "หะดีษ",
+    boardViewAll: "ดูทั้งหมด →",
+    boardPoints: "{n} คะแนน",
+    boardHomeEmpty: "เข้าสู่ระบบเพื่อดูบอร์ดการแข่งขัน",
     posterAlphabetTitle: "ตัวอักษรภาษาอาหรับ",
     posterDiacriticsTitle: "สระและสัญลักษณ์ในภาษาอาหรับ",
     posterExamplesTitle: "ตัวอย่างการอ่าน ด้วยตัว ب",
@@ -452,6 +472,7 @@ const translations = {
     categoriesTitle: "أقسام التعلم",
     catArabicTitle: "تعلم العربية",
     catHadithTitle: "تعلم الحديث",
+    searchTitle: "بحث",
     subLetters: "الحروف العربية",
     subVocab: "المفردات",
     subGrammar: "القواعد",
@@ -623,6 +644,15 @@ const translations = {
     studyCardTitle: "مفرداتي والأحاديث",
     studyCardDesc: "اعرض وأضف وعدّل واحذف الكلمات والأحاديث التي حفظتها.",
     studyCardCta: "← افتح مكتبتي",
+    boardTag: "المسابقة",
+    boardTitle: "لوحة المسابقة",
+    boardDesc: "شاهد ترتيب الأعضاء لكل مادة: العربية والحديث",
+    boardCta: "← افتح لوحة المسابقة",
+    boardArabic: "العربية",
+    boardHadith: "الحديث",
+    boardViewAll: "← عرض الكل",
+    boardPoints: "{n} نقطة",
+    boardHomeEmpty: "سجّل الدخول لرؤية لوحة المسابقة",
     posterAlphabetTitle: "الحروف الهجائية",
     posterDiacriticsTitle: "الحركات في اللغة العربية",
     posterExamplesTitle: "أمثلة مع حرف الباء",
@@ -807,6 +837,167 @@ function renderCheckinCalendar() {
   if (summary) summary.textContent = translations[currentLang].checkinSummary.replace("{n}", weekCount);
 }
 
+let homeBoardSubject = "arabic";
+let homeBoardMembers = null;
+let homeBoardRequestId = 0;
+
+function makeHomePodiumCard(member, rank) {
+  const card = document.createElement("div");
+  card.className = "content-card board-podium-card rank-" + rank;
+  const badge = document.createElement("span");
+  badge.className = "board-rank-badge";
+  badge.textContent = rank;
+  const avatar = document.createElement("div");
+  avatar.className = "board-podium-avatar";
+  if (member.avatar_url) {
+    avatar.style.backgroundImage = 'url("' + member.avatar_url + '")';
+    avatar.style.backgroundSize = "cover";
+    avatar.style.backgroundPosition = "center";
+    avatar.textContent = "";
+  } else {
+    const text = String(member.fullname || "").trim();
+    avatar.textContent = text ? text.charAt(0).toUpperCase() : "?";
+  }
+  const name = document.createElement("p");
+  name.className = "board-podium-name";
+  name.textContent = member.fullname || "";
+  const handle = document.createElement("p");
+  handle.className = "board-podium-handle";
+  handle.textContent = member.username ? "@" + member.username : "";
+  const points = document.createElement("p");
+  points.className = "board-podium-points";
+  const t = translations[currentLang] || translations.en;
+  points.textContent = t.boardPoints.replace("{n}", member.score || 0);
+  card.append(badge, avatar, name, handle, points);
+  card.classList.add("board-clickable");
+  card.setAttribute("role", "button");
+  card.setAttribute("tabindex", "0");
+  const open = () => openBoardProfile(member);
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      open();
+    }
+  });
+  return card;
+}
+
+const BOARD_COVER_GRADIENTS = {
+  emerald: "linear-gradient(135deg, #0d2b1f 0%, #1b4433 55%, #2e6b4f 100%)",
+  gold: "linear-gradient(135deg, #3a2c14 0%, #8a6f3c 55%, #d2ae72 100%)",
+  teal: "linear-gradient(135deg, #0b2c2c 0%, #14514f 55%, #2a8a83 100%)",
+  violet: "linear-gradient(135deg, #26173d 0%, #4a2c73 55%, #8a63c4 100%)",
+  rose: "linear-gradient(135deg, #3d1524 0%, #7a2b45 55%, #c96486 100%)",
+};
+
+function fillBoardProfile(profile, member) {
+  document.getElementById("board-profile-name").textContent = profile.fullname || "";
+  document.getElementById("board-profile-handle").textContent = profile.username ? "@" + profile.username : "";
+  const emailEl = document.getElementById("board-profile-email");
+  emailEl.textContent = profile.email || "";
+  emailEl.classList.toggle("hidden", !profile.email);
+  const bioEl = document.getElementById("board-profile-bio");
+  bioEl.textContent = profile.bio || "ยังไม่ได้เขียนแนะนำตัว";
+  bioEl.classList.toggle("empty", !profile.bio);
+  const scoreBox = document.getElementById("board-profile-score-box");
+  if (scoreBox) scoreBox.classList.toggle("hidden", typeof member.score !== "number");
+  document.getElementById("board-profile-score").textContent = String(member.score || 0);
+  document.getElementById("board-profile-level").textContent = String(Math.floor((profile.points || 0) / 100) + 1);
+  document.getElementById("board-profile-points").textContent = String(profile.points || 0);
+  const avatar = document.getElementById("board-profile-avatar");
+  if (profile.avatar_url) {
+    avatar.style.backgroundImage = 'url("' + profile.avatar_url + '")';
+    avatar.textContent = "";
+  } else {
+    avatar.style.backgroundImage = "";
+    const text = String(profile.fullname || "").trim();
+    avatar.textContent = text ? text.charAt(0).toUpperCase() : "?";
+  }
+  const cover = document.getElementById("board-profile-cover");
+  if (profile.cover_url) {
+    cover.style.backgroundImage = 'url("' + profile.cover_url + '")';
+  } else {
+    cover.style.backgroundImage = BOARD_COVER_GRADIENTS[profile.cover] || BOARD_COVER_GRADIENTS.emerald;
+  }
+}
+
+async function openBoardProfile(member) {
+  const sheet = document.getElementById("board-profile-sheet");
+  if (!sheet) return;
+  fillBoardProfile(
+    {
+      fullname: member.fullname,
+      username: member.username,
+      bio: "",
+      avatar_url: member.avatar_url || "",
+      cover: "emerald",
+      cover_url: "",
+      points: member.points,
+    },
+    member
+  );
+  sheet.classList.remove("hidden");
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) return;
+  try {
+    const response = await fetch("/api/members/" + encodeURIComponent(member.id), {
+      headers: { Authorization: "Bearer " + token },
+    });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (data && data.user) fillBoardProfile(data.user, member);
+  } catch {}
+}
+
+function renderHomeBoard() {
+  const podium = document.getElementById("home-board-podium");
+  const empty = document.getElementById("home-board-empty");
+  if (!podium || !empty) return;
+  podium.innerHTML = "";
+  if (!homeBoardMembers) {
+    empty.classList.add("hidden");
+    return;
+  }
+  if (homeBoardMembers.length === 0) {
+    const t = translations[currentLang] || translations.en;
+    empty.textContent = t.boardHomeEmpty;
+    empty.classList.remove("hidden");
+    return;
+  }
+  empty.classList.add("hidden");
+  const top3 = homeBoardMembers.slice(0, 3);
+  const order = top3.length === 3 ? [top3[1], top3[0], top3[2]] : top3;
+  order.forEach((member) => {
+    const rank = homeBoardMembers.indexOf(member) + 1;
+    podium.appendChild(makeHomePodiumCard(member, rank));
+  });
+}
+
+async function loadHomeBoard(subject) {
+  homeBoardSubject = subject;
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) {
+    homeBoardMembers = [];
+    renderHomeBoard();
+    return;
+  }
+  const requestId = ++homeBoardRequestId;
+  try {
+    const response = await fetch("/api/leaderboard?subject=" + encodeURIComponent(subject), {
+      headers: { Authorization: "Bearer " + token },
+    });
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    if (requestId !== homeBoardRequestId) return;
+    homeBoardMembers = data.members || [];
+  } catch {
+    if (requestId !== homeBoardRequestId) return;
+    homeBoardMembers = [];
+  }
+  renderHomeBoard();
+}
+
 // โชว์จำนวนวันข้างลูกไฟเสมอ: 1-2 วันสีเทา, ครบ 3 วันขึ้นไปเปลี่ยนเป็นสีส้ม
 function renderStreak(count) {
   const streakBadge = document.getElementById("streak-badge");
@@ -866,6 +1057,23 @@ function setNav(name) {
 
 const tabOrder = ["home", "arabic", "hadith", "search", "profile", "settings"];
 
+function updateHeaderTitle(tab) {
+  const siteName = document.querySelector(".home-header .site-name");
+  if (!siteName) return;
+  const titles = {
+    home: "AL-FARIS",
+    arabic: "ARABIC LEARNING",
+    hadith: "HADITH LEARNING",
+    search: "SEARCH",
+    profile: "MY PROFILE",
+    settings: "SETTINGS",
+  };
+  const activePanel = document.querySelector(".tab-panel.active");
+  const activeTab = tab || (activePanel ? activePanel.id.replace("panel-", "") : "home");
+  siteName.textContent = titles[activeTab] || "AL-FARIS";
+  siteName.classList.toggle("header-category", activeTab !== "home");
+}
+
 function setTab(name, slideDir) {
   if (guestMode && (name === "profile" || name === "settings")) {
     window.showSignupRequired();
@@ -890,7 +1098,9 @@ function setTab(name, slideDir) {
   setNav(name);
   updateMenuActive();
   document.getElementById("home-header").classList.toggle("compact", name === "profile" || name === "settings");
+  updateHeaderTitle(name);
   window.scrollTo({ top: 0 });
+  queueScrollFrames();
   if (name === "search") {
     setTimeout(() => document.getElementById("search-input").focus(), 200);
   }
@@ -2715,6 +2925,7 @@ function setLang(lang) {
   applyTheme();
   renderStreak(streakCount);
   renderCheckinCalendar();
+  renderHomeBoard();
   renderProfilePage();
   if (guestMode) fillWelcome();
   if (currentUser) loadMembers();
@@ -2724,6 +2935,8 @@ function setLang(lang) {
   // บันทึกภาษาลงบัญชีผู้ใช้ (ถ้าล็อกอินอยู่)
   if (currentUser) saveSetting("lang", lang);
   if (document.getElementById("panel-settings").classList.contains("active")) initSettingsPage();
+  updateHeaderTitle();
+  queueScrollFrames();
 }
 
 function goToLoginPage() {
@@ -2766,6 +2979,7 @@ async function loadUser() {
       guestMode = true;
       fillWelcome();
       initCheckin();
+      loadHomeBoard(homeBoardSubject);
       return;
     }
     goToLoginPage();
@@ -2779,6 +2993,7 @@ async function loadUser() {
         guestMode = true;
         fillWelcome();
         initCheckin();
+        loadHomeBoard(homeBoardSubject);
         return;
       }
       goToLoginPage();
@@ -2809,6 +3024,7 @@ async function loadUser() {
     if (notifData) updateNotifBadge(notifData.count);
     if (window.alfarisState) await window.alfarisState.load([STREAK_KEY, CHECKIN_KEY]);
     initCheckin();
+    loadHomeBoard(homeBoardSubject);
   } catch {}
 }
 
@@ -2837,9 +3053,11 @@ async function loadMembers() {
     membersList.innerHTML = "";
     items.forEach((item) => {
       const li = document.createElement("li");
-      const name = document.createElement("span");
-      name.className = "member-name";
+      const name = document.createElement("button");
+      name.type = "button";
+      name.className = "member-name member-profile-btn";
       name.textContent = item.fullname;
+      name.addEventListener("click", () => openBoardProfile(item));
       const email = document.createElement("span");
       email.className = "member-email";
       email.textContent = item.email || (item.username ? "@" + item.username : "");
@@ -2882,6 +3100,24 @@ document.querySelectorAll(".logout-button").forEach((button) => {
   button.addEventListener("click", doLogout);
 });
 
+document.querySelectorAll("#home-board-tabs .board-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll("#home-board-tabs .board-tab").forEach((btn) => btn.classList.toggle("active", btn === tab));
+    homeBoardMembers = null;
+    renderHomeBoard();
+    loadHomeBoard(tab.dataset.subject);
+  });
+});
+
+const boardProfileSheet = document.getElementById("board-profile-sheet");
+const boardProfileClose = document.getElementById("board-profile-close");
+if (boardProfileClose) {
+  boardProfileClose.addEventListener("click", () => boardProfileSheet.classList.add("hidden"));
+}
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && boardProfileSheet) boardProfileSheet.classList.add("hidden");
+});
+
 document.getElementById("topbar-login").addEventListener("click", goToLoginPage);
 
 document.getElementById("menu-logout").addEventListener("click", doLogout);
@@ -2890,7 +3126,39 @@ document.querySelectorAll(".lang-switch button").forEach((button) => {
   button.addEventListener("click", () => setLang(button.dataset.lang));
 });
 
+let scrollFrameTick = false;
+
+function updateScrollFrames() {
+  scrollFrameTick = false;
+  const frames = document.querySelectorAll(".content-card, .profile-page, .alphabet-poster, .diacritics-poster");
+  let added = false;
+  frames.forEach((el, index) => {
+    if (!el.classList.contains("scroll-reveal")) {
+      el.classList.add("scroll-reveal");
+      if (index % 2 === 1) el.classList.add("from-left");
+      added = true;
+    }
+  });
+  if (added) void document.body.offsetHeight;
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  frames.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    const visible = rect.width > 0 && rect.top < vh * 0.92 && rect.bottom > vh * 0.08;
+    el.classList.toggle("in-view", visible);
+  });
+}
+
+function queueScrollFrames() {
+  if (scrollFrameTick) return;
+  scrollFrameTick = true;
+  requestAnimationFrame(updateScrollFrames);
+}
+
+window.addEventListener("scroll", queueScrollFrames, { passive: true });
+window.addEventListener("resize", queueScrollFrames);
+
 setLang(currentLang);
+queueScrollFrames();
 loadUser().then(loadMembers);
 
 // เปิดหน้าแรกพร้อมแท็บที่กำหนด เช่น home.html?tab=arabic (ลิงก์กลับจากหน้าคลังคำศัพท์)

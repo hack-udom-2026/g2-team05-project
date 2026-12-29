@@ -81,6 +81,21 @@
           <button type="button" class="logout-button" id="logout-button" data-i18n="logoutButton">LOG OUT</button>
         </div>
 
+        <div class="content-card home-board" id="home-board">
+          <div class="home-board-head">
+            <div>
+              <span class="card-tag" data-i18n="boardTag">COMPETITION</span>
+              <h3 class="card-title" data-i18n="boardTitle">COMPETITION BOARD</h3>
+            </div>
+          </div>
+          <div class="board-tabs" id="home-board-tabs">
+            <button type="button" class="board-tab active" data-subject="arabic" data-i18n="boardArabic">Arabic</button>
+            <button type="button" class="board-tab" data-subject="hadith" data-i18n="boardHadith">Hadith</button>
+          </div>
+          <div class="board-podium" id="home-board-podium"></div>
+          <p class="home-board-empty hidden" id="home-board-empty"></p>
+        </div>
+
         <h2 class="section-title" data-i18n="dailyTitle">DAILY INSPIRATION</h2>
         <div class="daily-stack">
           <div class="content-card daily-card" id="daily-ayah-card">
@@ -718,6 +733,27 @@
     </button>
   </nav>
   <div class="home-indicator" aria-hidden="true"></div>
+
+
+  <!-- แผงดูโปรไฟล์จากแท่นบอร์ดการแข่งขัน -->
+  <div class="sheet hidden" id="board-profile-sheet">
+    <div class="sheet-card board-profile-card">
+      <button type="button" class="board-profile-close" id="board-profile-close" aria-label="ปิด">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="board-profile-cover" id="board-profile-cover"></div>
+      <div class="board-profile-avatar" id="board-profile-avatar"></div>
+      <h3 class="board-profile-name" id="board-profile-name"></h3>
+      <p class="board-profile-handle" id="board-profile-handle"></p>
+      <p class="board-profile-email" id="board-profile-email"></p>
+      <p class="board-profile-bio" id="board-profile-bio"></p>
+      <div class="board-profile-stats">
+        <div id="board-profile-score-box"><span>คะแนนวิชานี้</span><b id="board-profile-score">0</b></div>
+        <div><span>เลเวล</span><b id="board-profile-level">1</b></div>
+        <div><span>แต้มรวม</span><b id="board-profile-points">0</b></div>
+      </div>
+    </div>
+  </div>
 
   <script src="font-size.js"></script>
   <script src="home.js"></script>
