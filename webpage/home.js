@@ -951,7 +951,7 @@ function startSwipeDrag(dx) {
   if (swipeNeighbor) {
     swipeNeighbor.style.transform = "translateX(" + (swipeDir * swipeWidth) + "px)";
   }
-  swipeChrome = [".home-topbar", ".home-header"]
+  swipeChrome = [".home-header"]
     .map((sel) => document.querySelector(sel))
     .filter(Boolean)
     .map((el) => {

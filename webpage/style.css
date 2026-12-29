@@ -928,16 +928,18 @@ body.home-body {
   display: block;
 }
 
-.home-page.slide-left {
+.home-page.slide-left .home-header,
+.home-page.slide-left .tab-panels {
   animation: tab-slide-left 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-.home-page.slide-right {
+.home-page.slide-right .home-header,
+.home-page.slide-right .tab-panels {
   animation: tab-slide-right 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 body.home-body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @keyframes tab-slide-left {
@@ -5414,10 +5416,19 @@ textarea.settings-input {
   height: 20px;
 }
 
-/* เว้นที่มุมขวาบนไว้ให้ปุ่มเต็มจอ */
+/* แถบด้านบนติดจอเสมอ + เว้นที่มุมขวาบนไว้ให้ปุ่มเต็มจอ */
 .home-topbar,
 .hadith-topbar {
-  padding-right: 52px;
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+  padding: 8px 10px;
+  padding-right: 56px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .signup-card .lang-switch {
