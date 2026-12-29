@@ -2178,12 +2178,13 @@ a.cat-row:active {
 /* เมนูนำทางลอยกึ่งกลางด้านล่าง (Floating Bottom Navigation) */
 .float-nav {
   position: fixed;
-  bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   gap: 14px;
-  z-index: 30;
+  max-width: calc(100vw - 24px);
+  z-index: 9999;
 }
 
 .float-nav button {
@@ -2233,7 +2234,7 @@ a.cat-row:active {
 /* แถบ Home Indicator สไตล์ iPhone */
 .home-indicator {
   position: fixed;
-  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(6px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   width: 134px;
@@ -2241,7 +2242,7 @@ a.cat-row:active {
   border-radius: 999px;
   background: #8e8e93;
   opacity: 0.6;
-  z-index: 30;
+  z-index: 9998;
   pointer-events: none;
 }
 
@@ -2728,7 +2729,7 @@ a.cat-row:active {
 .sheet {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4036,7 +4037,7 @@ textarea.settings-input {
   font-size: calc(12.5px * var(--font-scale));
   font-weight: 600;
   padding: 9px 20px;
-  z-index: 80;
+  z-index: 10001;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s, transform 0.3s;
@@ -4366,7 +4367,7 @@ textarea.settings-input {
   font-size: calc(12.5px * var(--font-scale));
   font-weight: 600;
   padding: 9px 20px;
-  z-index: 80;
+  z-index: 10001;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s, transform 0.3s;
