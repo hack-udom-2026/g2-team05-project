@@ -322,6 +322,13 @@
     if (old) old.remove();
     const wrap = document.createElement("div");
     wrap.className = "game-combo-effect";
+    const boltSvg = '<svg viewBox="0 0 120 600" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 L34 255 L72 255 L24 600 L100 214 L60 214 Z" fill="#f2fdff" stroke="#8ee8ff" stroke-width="5" stroke-linejoin="round"/></svg>';
+    ["bolt-1", "bolt-2", "bolt-3"].forEach((cls) => {
+      const bolt = document.createElement("div");
+      bolt.className = "game-combo-lightning " + cls;
+      bolt.innerHTML = boltSvg;
+      wrap.appendChild(bolt);
+    });
     const label = document.createElement("div");
     label.className = "game-combo-label";
     label.textContent = gtxt("combo", { n: streak });
