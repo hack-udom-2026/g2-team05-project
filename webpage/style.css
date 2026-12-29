@@ -5420,12 +5420,17 @@ textarea.settings-input {
 /* แถบด้านบนโปร่งแสง + เว้นที่มุมขวาบนไว้ให้ปุ่มเต็มจอ */
 .home-topbar,
 .hadith-topbar {
+  position: sticky;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  z-index: 20;
+  width: calc(100% - 16px);
+  margin: 6px 8px 14px;
   padding: 8px 52px 8px 12px;
-  background: color-mix(in srgb, var(--card-bg) 10%, transparent);
+  background: color-mix(in srgb, var(--card-bg) 4%, transparent);
   border: 1px solid var(--card-border);
   border-radius: 18px;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
 
 .signup-card .lang-switch {
