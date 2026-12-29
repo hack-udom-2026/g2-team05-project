@@ -15,6 +15,7 @@ let allGroups = []; // กลุ่มผู้บันทึกที่มี
 let currentCat = "all";
 let currentCount = "10";
 let quiz = null;
+let autoNextTimer = null;
 
 const BEST_KEY = "alfaris_source_best";
 
@@ -75,6 +76,7 @@ function pickRows() {
 }
 
 function startQuiz(fixedRows) {
+  clearTimeout(autoNextTimer);
   const rows = fixedRows || pickRows();
   if (!rows.length) return;
   quiz = {
@@ -148,18 +150,33 @@ function answer(button, label, correct, h) {
   });
   document.getElementById("score-now").textContent = quiz.score;
 
-  feedbackEl.classList.remove("hidden");
-  feedbackEl.classList.toggle("good", isRight);
-  const verdict = document.createElement("p");
-  verdict.className = "source-verdict";
-  verdict.textContent = isRight ? gtxt("answerCorrect").trim() : gtxt("answerWrong") + gtxt("answerIs", { answer: correct });
-  const detail = document.createElement("p");
-  detail.className = "source-detail";
-  detail.textContent = gtxt("sourceDetail", { source: h.source, no: h.no, grade: h.grade });
-  feedbackEl.append(verdict, detail);
+  if (isRight) {
+    feedbackEl.classList.add("hidden");
+    feedbackEl.textContent = "";
+  } else {
+    feedbackEl.classList.remove("hidden");
+    feedbackEl.classList.remove("good");
+    const verdict = document.createElement("p");
+    verdict.className = "source-verdict";
+    verdict.textContent = gtxt("answerWrong") + gtxt("answerIs", { answer: correct });
+    const detail = document.createElement("p");
+    detail.className = "source-detail";
+    detail.textContent = gtxt("sourceDetail", { source: h.source, no: h.no, grade: h.grade });
+    feedbackEl.append(verdict, detail);
+  }
 
-  nextBtn.textContent = quiz.index + 1 === quiz.rows.length ? gtxt("seeResult") : gtxt("nextQuestion");
-  nextBtn.classList.remove("hidden");
+  if (isRight) {
+    nextBtn.classList.add("hidden");
+    clearTimeout(autoNextTimer);
+    autoNextTimer = setTimeout(() => {
+      quiz.index += 1;
+      if (quiz.index >= quiz.rows.length) endQuiz();
+      else showQuestion();
+    }, 600);
+  } else {
+    nextBtn.textContent = quiz.index + 1 === quiz.rows.length ? gtxt("seeResult") : gtxt("nextQuestion");
+    nextBtn.classList.remove("hidden");
+  }
 }
 
 // ---------- จอสรุปผล ----------

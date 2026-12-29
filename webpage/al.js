@@ -15,6 +15,7 @@ const sentenceEl = document.getElementById("al-sentence");
 let items = [];
 let currentCount = "10";
 let quiz = null;
+let autoNextTimer = null;
 
 const BEST_KEY = "alfaris_al_best";
 
@@ -55,6 +56,7 @@ function pickRows() {
 }
 
 function startQuiz(fixedRows) {
+  clearTimeout(autoNextTimer);
   const rows = fixedRows || pickRows();
   if (!rows.length) return;
   quiz = {
@@ -111,6 +113,7 @@ function showQuestion() {
   });
 
   feedbackEl.classList.add("hidden");
+  feedbackEl.textContent = "";
   nextBtn.classList.add("hidden");
 }
 
@@ -137,30 +140,40 @@ function answer(button, word, item) {
   // เติมคำตอบที่ถูกกลับเข้าประโยคพร้อมไฮไลต์
   renderSentence(item, "fill");
 
-  feedbackEl.classList.remove("hidden");
-  feedbackEl.classList.toggle("good", isRight);
+  if (isRight) {
+    feedbackEl.classList.add("hidden");
+    feedbackEl.textContent = "";
+  } else {
+    feedbackEl.classList.remove("hidden");
+    feedbackEl.classList.remove("good");
+    const letter = item.noun[0];
+    const verdict = document.createElement("p");
+    verdict.className = "source-verdict";
+    verdict.textContent = gtxt("answerWrong") + gtxt("alAnswer", { answer: item.answer, meaning: item.th });
+    const rule = document.createElement("p");
+    rule.className = "source-detail";
+    rule.textContent =
+      item.rule === "sun"
+        ? gtxt("alRuleSun", { letter, answer: item.answer })
+        : gtxt("alRuleMoon", { letter, answer: item.answer });
+    const sentence = document.createElement("p");
+    sentence.className = "source-detail";
+    sentence.textContent = gtxt("alSentence", { answer: item.answer, predicate: item.predicate, meaning: item.meaning });
+    feedbackEl.append(verdict, rule, sentence);
+  }
 
-  const letter = item.noun[0];
-  const verdict = document.createElement("p");
-  verdict.className = "source-verdict";
-  verdict.textContent =
-    (isRight ? gtxt("answerCorrect") : gtxt("answerWrong")) + gtxt("alAnswer", { answer: item.answer, meaning: item.th });
-
-  const rule = document.createElement("p");
-  rule.className = "source-detail";
-  rule.textContent =
-    item.rule === "sun"
-      ? gtxt("alRuleSun", { letter, answer: item.answer })
-      : gtxt("alRuleMoon", { letter, answer: item.answer });
-
-  const sentence = document.createElement("p");
-  sentence.className = "source-detail";
-  sentence.textContent = gtxt("alSentence", { answer: item.answer, predicate: item.predicate, meaning: item.meaning });
-
-  feedbackEl.append(verdict, rule, sentence);
-
-  nextBtn.textContent = quiz.index + 1 === quiz.rows.length ? gtxt("seeResult") : gtxt("nextQuestion");
-  nextBtn.classList.remove("hidden");
+  if (isRight) {
+    nextBtn.classList.add("hidden");
+    clearTimeout(autoNextTimer);
+    autoNextTimer = setTimeout(() => {
+      quiz.index += 1;
+      if (quiz.index >= quiz.rows.length) endQuiz();
+      else showQuestion();
+    }, 600);
+  } else {
+    nextBtn.textContent = quiz.index + 1 === quiz.rows.length ? gtxt("seeResult") : gtxt("nextQuestion");
+    nextBtn.classList.remove("hidden");
+  }
 }
 
 // ---------- จอสรุปผล ----------
