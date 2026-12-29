@@ -109,8 +109,12 @@
   fullscreenButton.id = "fullscreen-toggle";
   fullscreenButton.className = "fullscreen-toggle";
 
+  function fullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
   function updateFullscreenButton() {
-    const active = !!document.fullscreenElement;
+    const active = !!fullscreenElement();
     fullscreenButton.innerHTML = active ? exitIcon : enterIcon;
     const label = active ? "ออกจากเต็มจอ" : "เต็มจอ";
     fullscreenButton.setAttribute("aria-label", label);
@@ -121,40 +125,115 @@
   const fullscreenWanted = () => localStorage.getItem(FS_KEY) !== "off";
 
   function enterFullscreen() {
-    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-      document.documentElement.requestFullscreen().catch(() => {});
-    }
+    if (fullscreenElement()) return;
+    const root = document.documentElement;
+    const request = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!request) return;
+    const result = request.call(root);
+    if (result && result.catch) result.catch(() => {});
+  }
+
+  function exitFullscreen() {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!exit) return;
+    const result = exit.call(document);
+    if (result && result.catch) result.catch(() => {});
   }
 
   fullscreenButton.addEventListener("click", () => {
-    if (document.fullscreenElement) {
+    if (fullscreenElement()) {
       stateSave(FS_KEY, "off");
-      document.exitFullscreen().catch(() => {});
+      exitFullscreen();
     } else {
       stateSave(FS_KEY, "on");
       enterFullscreen();
     }
   });
 
-  document.addEventListener("fullscreenchange", () => {
-    stateSave(FS_KEY, document.fullscreenElement ? "on" : "off");
+  function handleFullscreenChange() {
+    stateSave(FS_KEY, fullscreenElement() ? "on" : "off");
     updateFullscreenButton();
-  });
+  }
+  document.addEventListener("fullscreenchange", handleFullscreenChange);
+  document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
 
   // เข้าเว็บครั้งแรก: ขอเต็มจอทันทีที่มีการแตะ/คลิกครั้งแรก (เบราว์เซอร์ไม่อนุญาตให้ขอเองตอนโหลดหน้า)
   function autoFullscreen(event) {
     if (event.target && event.target.closest && event.target.closest("#fullscreen-toggle")) return;
-    if (!fullscreenWanted() || document.fullscreenElement) return;
+    if (!fullscreenWanted() || fullscreenElement()) return;
     enterFullscreen();
   }
   document.addEventListener("click", autoFullscreen, true);
   document.addEventListener("keydown", autoFullscreen, true);
 
   updateFullscreenButton();
+
+  const FONT_MIN = 11;
+  const FONT_MAX = 50;
+  const FONT_STEP = 2;
+  const minusIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
+  const plusIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>';
+
+  const zoomControls = document.createElement("div");
+  zoomControls.className = "zoom-controls";
+  const zoomOutButton = document.createElement("button");
+  zoomOutButton.type = "button";
+  zoomOutButton.id = "zoom-out";
+  zoomOutButton.className = "icon-button zoom-button";
+  zoomOutButton.innerHTML = minusIcon;
+  zoomOutButton.setAttribute("aria-label", "ย่อหน้าจอ");
+  zoomOutButton.title = "ย่อหน้าจอ";
+  const zoomInButton = document.createElement("button");
+  zoomInButton.type = "button";
+  zoomInButton.id = "zoom-in";
+  zoomInButton.className = "icon-button zoom-button";
+  zoomInButton.innerHTML = plusIcon;
+  zoomInButton.setAttribute("aria-label", "ขยายหน้าจอ");
+  zoomInButton.title = "ขยายหน้าจอ";
+  zoomControls.append(zoomOutButton, zoomInButton);
+
+  function clampFontSize(value) {
+    const num = Number(value);
+    if (!Number.isFinite(num)) return 16;
+    return Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(num)));
+  }
+
+  function syncZoomButtons() {
+    const size = clampFontSize(normalize(localStorage.getItem(KEY)));
+    zoomOutButton.disabled = size <= FONT_MIN;
+    zoomInButton.disabled = size >= FONT_MAX;
+  }
+
+  function changeFontSize(delta) {
+    const range = document.getElementById("font-size-range");
+    const current = clampFontSize(range ? range.value : normalize(localStorage.getItem(KEY)));
+    const next = clampFontSize(current + delta);
+    if (next === current) return syncZoomButtons();
+    if (range) {
+      range.value = String(next);
+      range.dispatchEvent(new Event("input", { bubbles: true }));
+      range.dispatchEvent(new Event("change", { bubbles: true }));
+    } else {
+      stateSave(KEY, String(next));
+      document.documentElement.dataset.font = String(next);
+      document.documentElement.style.setProperty("--font-scale", String(next / 16));
+    }
+    syncZoomButtons();
+  }
+
+  zoomOutButton.addEventListener("click", () => changeFontSize(-FONT_STEP));
+  zoomInButton.addEventListener("click", () => changeFontSize(FONT_STEP));
+  document.addEventListener("input", (event) => {
+    if (event.target && event.target.id === "font-size-range") syncZoomButtons();
+  });
+  syncZoomButtons();
+
   const topbarSlot = document.querySelector(".home-topbar .topbar-right") || document.querySelector(".hadith-topbar") || document.querySelector(".signup-card");
   if (topbarSlot) {
+    topbarSlot.appendChild(zoomControls);
     topbarSlot.appendChild(fullscreenButton);
   } else {
+    document.body.appendChild(zoomControls);
     document.body.appendChild(fullscreenButton);
   }
 
@@ -259,6 +338,7 @@
       ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
       : savedTheme;
     document.documentElement.dataset.theme = resolvedTheme;
+    syncZoomButtons();
   }
 
   if (window.alfarisLoggedIn()) {

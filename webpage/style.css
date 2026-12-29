@@ -770,15 +770,18 @@ body.home-body {
 .home-topbar {
   width: 100%;
   display: flex;
+  flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
 }
 
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  margin-inline-start: auto;
+  flex-shrink: 0;
 }
 
 /* รูปโปรไฟล์มุมขวาบน (กดแล้วไปหน้าข้อมูลผู้ใช้) */
@@ -4448,6 +4451,16 @@ textarea.settings-input {
   cursor: not-allowed;
 }
 
+:root[data-theme="light"] .game-start {
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] .game-start {
+    color: #ffffff;
+  }
+}
+
 .game-best {
   margin: 12px 0 0;
   font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
@@ -5392,6 +5405,51 @@ textarea.settings-input {
   height: 20px;
 }
 
+/* ===== ปุ่มขยาย/ย่อหน้าจอ (ใช้ได้ทุกหน้า) ===== */
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.zoom-button {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+}
+
+.zoom-button svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.zoom-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.home-topbar .zoom-button,
+.hadith-topbar .zoom-button {
+  background: transparent;
+  border-color: var(--bar-border);
+  color: var(--bar-ink);
+}
+
+.home-topbar .zoom-button:hover,
+.hadith-topbar .zoom-button:hover {
+  border-color: var(--bar-ink-hover);
+  color: var(--bar-ink-hover);
+}
+
+.home-topbar .zoom-button:disabled,
+.hadith-topbar .zoom-button:disabled {
+  border-color: var(--bar-border);
+  color: var(--bar-ink);
+}
+
 /* แถบด้านบนโปร่งแสง */
 .home-topbar,
 .hadith-topbar {
@@ -5452,6 +5510,29 @@ textarea.settings-input {
 .signup-card .fullscreen-toggle svg {
   width: 15px;
   height: 15px;
+}
+
+.signup-card .zoom-controls {
+  position: absolute;
+  top: 16px;
+  inset-inline-start: 60px;
+  gap: 4px;
+}
+
+.signup-card .zoom-controls .icon-button {
+  position: static;
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  background: transparent;
+  border-color: var(--card-border);
+  color: var(--text-label);
+  box-shadow: none;
+}
+
+.signup-card .zoom-controls .icon-button svg {
+  width: 14px;
+  height: 14px;
 }
 
 /* ===== เลือกตำแหน่งรูปโปรไฟล์ (ลากรูปในวงกลม) ===== */
@@ -5951,5 +6032,106 @@ button,
     --bar-border: rgba(233, 240, 234, 0.35);
     --bar-ink: #e9f0ea;
     --bar-ink-hover: #e2c186;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-topbar {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .home-topbar .lang-switch {
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .home-topbar .lang-switch button {
+    height: 30px;
+    min-height: 30px;
+    padding: 4px 7px;
+    font-size: calc(12px * var(--font-scale));
+  }
+
+  .topbar-right {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .home-topbar .icon-button,
+  .home-topbar .avatar-button,
+  .home-topbar .fullscreen-toggle {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+  }
+
+  .hadith-topbar {
+    gap: 8px;
+  }
+
+  .zoom-controls {
+    gap: 3px;
+  }
+
+  .zoom-button {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+  }
+
+  .signup-card .zoom-controls {
+    inset-inline-start: 56px;
+  }
+
+  .signup-card .zoom-controls .icon-button {
+    width: 27px;
+    height: 30px;
+    min-height: 30px;
+  }
+
+  .signup-card .lang-switch {
+    gap: 4px;
+  }
+
+  .signup-card .lang-switch button {
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-topbar .lang-switch button {
+    padding: 3px 5px;
+    font-size: calc(11px * var(--font-scale));
+  }
+
+  .topbar-right {
+    gap: 2px;
+  }
+
+  .home-topbar .icon-button,
+  .home-topbar .avatar-button,
+  .home-topbar .fullscreen-toggle {
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+
+  .zoom-button {
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+
+  .signup-card .zoom-controls {
+    inset-inline-start: 52px;
+  }
+
+  .signup-card .zoom-controls .icon-button {
+    width: 24px;
+  }
+
+  .signup-card .lang-switch button {
+    padding: 0 6px;
   }
 }
