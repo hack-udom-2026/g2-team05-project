@@ -120,6 +120,11 @@ const formSubtitle = document.getElementById("form-subtitle");
 const TOKEN_KEY = "alfaris_token";
 const LANG_KEY = "alfaris_lang";
 
+function saveLocalState(key, value) {
+  if (window.alfarisState) window.alfarisState.save(key, value);
+  else localStorage.setItem(key, value);
+}
+
 // ธีมเว็บ: ตามระบบ → สว่าง → มืด (กดปุ่มไอคอนมุมซ้ายบนเพื่อสลับ)
 const THEME_KEY = "alfaris_theme";
 const themeOrder = ["system", "light", "dark"];
@@ -147,7 +152,7 @@ function applyTheme() {
 
 document.getElementById("theme-button").addEventListener("click", () => {
   currentTheme = themeOrder[(themeOrder.indexOf(currentTheme) + 1) % themeOrder.length];
-  localStorage.setItem(THEME_KEY, currentTheme);
+  saveLocalState(THEME_KEY, currentTheme);
   applyTheme();
 });
 
@@ -195,7 +200,7 @@ function updateModeTexts() {
 
 function setLang(lang) {
   currentLang = lang;
-  localStorage.setItem(LANG_KEY, lang);
+  saveLocalState(LANG_KEY, lang);
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = translations[lang][el.dataset.i18n];
   });

@@ -283,6 +283,17 @@ function rowToItem(row) {
   try {
     payload = JSON.parse(row.payload || "{}");
   } catch {}
+  if (row.type === "state") {
+    return {
+      id: row.id,
+      type: "state",
+      owner: row.owner_id,
+      key: row.arabic,
+      value: payload.value,
+      created_at: row.created_at,
+      updated_at: row.updated_at,
+    };
+  }
   return {
     id: row.id,
     type: row.type,
@@ -300,8 +311,29 @@ function rowToItem(row) {
 async function ownItems(req) {
   const session = await readSession(req);
   if (!session) return [];
-  const rows = await env.DB.prepare("SELECT * FROM items WHERE owner_id = ? ORDER BY id").bind(session.user_id).all();
+  const rows = await env.DB.prepare("SELECT * FROM items WHERE owner_id = ? AND type != 'state' ORDER BY id").bind(session.user_id).all();
   return rows.results.map(rowToItem);
+}
+
+async function ownStateItems(req) {
+  const session = await readSession(req);
+  if (!session) return [];
+  const rows = await env.DB.prepare("SELECT * FROM items WHERE owner_id = ? AND type = 'state' ORDER BY id").bind(session.user_id).all();
+  return rows.results.map(rowToItem);
+}
+
+function cleanStateItem(body, existing) {
+  const source = body && typeof body === "object" && !Array.isArray(body) ? body : {};
+  const key = source.key !== undefined ? String(source.key).trim().slice(0, 100) : existing?.key || "";
+  if (!key) return null;
+  const value = source.value !== undefined ? source.value : existing?.value;
+  if (value === undefined) return null;
+  try {
+    if (JSON.stringify(value).length > 200000) return null;
+  } catch {
+    return null;
+  }
+  return { key, value };
 }
 
 // แปลงเนื้อหาบทเรียนในไฟล์ JSON เป็นรายการรูปแบบเดียวกัน เพื่อค้นหา/กรองได้ทั้งเว็บ
@@ -429,6 +461,9 @@ app.get("/api/items", async (req, res) => {
   if (req.query.view === "site") {
     return res.json(contentPayload());
   }
+  if (req.query.type === "state") {
+    return res.json(await ownStateItems(req));
+  }
   const own = await ownItems(req);
   const hasFilter = req.query.type !== undefined || req.query.category !== undefined || req.query.q !== undefined;
   if (!hasFilter) {
@@ -467,6 +502,25 @@ app.get("/api/items/:id", async (req, res) => {
 app.post("/api/items", async (req, res) => {
   const session = await readSession(req);
   if (!session) return requireSession(res);
+  if (req.body?.type === "state") {
+    const data = cleanStateItem(req.body);
+    if (!data) return res.status(400).json({ error: "invalid_input" });
+    const existing = await env.DB.prepare(
+      "SELECT id FROM items WHERE owner_id = ? AND type = 'state' AND arabic = ? ORDER BY id LIMIT 1"
+    ).bind(session.user_id, data.key).first();
+    const payload = JSON.stringify({ value: data.value });
+    if (existing) {
+      const updated = await env.DB.prepare(
+        "UPDATE items SET payload = ?, updated_at = datetime('now') WHERE id = ? RETURNING *"
+      ).bind(payload, existing.id).first();
+      return res.json(rowToItem(updated));
+    }
+    const row = await env.DB.prepare(
+      `INSERT INTO items (owner_id, type, category, arabic, translation, note, payload)
+       VALUES (?, 'state', NULL, ?, '', '', ?) RETURNING *`
+    ).bind(session.user_id, data.key, payload).first();
+    return res.status(201).json(rowToItem(row));
+  }
   const data = cleanItem(req.body);
   if (!data || data.arabic === "" || data.translation === "") {
     return res.status(400).json({ error: "invalid_input" });
@@ -491,6 +545,14 @@ app.put("/api/items/:id", async (req, res) => {
     return res.status(404).json({ error: "not_found" });
   }
   if (row.owner_id !== session.user_id) return res.status(403).json({ error: "forbidden" });
+  if (row.type === "state") {
+    const data = cleanStateItem(req.body, rowToItem(row));
+    if (!data) return res.status(400).json({ error: "invalid_input" });
+    const updated = await env.DB.prepare(
+      "UPDATE items SET arabic = ?, payload = ?, updated_at = datetime('now') WHERE id = ? RETURNING *"
+    ).bind(data.key, JSON.stringify({ value: data.value }), id).first();
+    return res.json(rowToItem(updated));
+  }
   const data = cleanItem(req.body, rowToItem(row));
   if (!data || data.arabic === "" || data.translation === "") {
     return res.status(400).json({ error: "invalid_input" });

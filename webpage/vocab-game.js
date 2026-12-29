@@ -262,7 +262,11 @@ function endRound() {
   stopTimer();
   clearSelection();
   const seconds = Math.floor((Date.now() - round.startTs) / 1000);
-  if (round.score > bestScore()) localStorage.setItem(BEST_KEY, String(round.score));
+  if (round.score > bestScore()) {
+    const value = String(round.score);
+    if (window.alfarisState) window.alfarisState.save(BEST_KEY, value);
+    else localStorage.setItem(BEST_KEY, value);
+  }
 
   playCard.classList.add("hidden");
   resultCard.classList.remove("hidden");
@@ -328,6 +332,7 @@ document.querySelectorAll("#level-chips .hadith-chip").forEach((chip) => {
 // ---------- โหลดข้อมูลจากคลัง ----------
 
 async function load() {
+  if (window.alfarisState) await window.alfarisState.load([BEST_KEY]);
   document.getElementById("best-score").textContent = bestScore();
   try {
     const response = await fetch("/api/items?view=site");

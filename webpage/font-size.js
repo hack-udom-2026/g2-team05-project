@@ -33,6 +33,74 @@
     return !!localStorage.getItem("alfaris_token");
   };
 
+  let statePromise = null;
+  let stateMap = {};
+
+  function setLocalValue(key, value) {
+    if (value === undefined) return;
+    localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
+  }
+
+  function stateHeaders() {
+    const token = localStorage.getItem("alfaris_token");
+    if (!token) return null;
+    return { "Content-Type": "application/json", Authorization: "Bearer " + token };
+  }
+
+  function fetchStateRows() {
+    const token = localStorage.getItem("alfaris_token");
+    if (!token) return Promise.resolve({});
+    if (!statePromise) {
+      statePromise = fetch("/api/items?type=state", { headers: { Authorization: "Bearer " + token } })
+        .then((response) => (response.ok ? response.json() : []))
+        .then((rows) => {
+          const map = {};
+          if (Array.isArray(rows)) {
+            rows.forEach((row) => {
+              if (row && row.type === "state" && typeof row.key === "string") {
+                map[row.key] = row.value;
+                setLocalValue(row.key, row.value);
+              }
+            });
+          }
+          stateMap = map;
+          return map;
+        })
+        .catch(() => ({}));
+    }
+    return statePromise;
+  }
+
+  async function stateLoad(keys) {
+    const map = await fetchStateRows();
+    const list = Array.isArray(keys) ? keys : keys ? [keys] : [];
+    for (const key of list) {
+      if (Object.prototype.hasOwnProperty.call(map, key)) continue;
+      const local = localStorage.getItem(key);
+      if (local !== null) {
+        stateMap[key] = local;
+        await stateSave(key, local);
+      }
+    }
+    return map;
+  }
+
+  function stateSave(key, value) {
+    setLocalValue(key, value);
+    const headers = stateHeaders();
+    if (!headers) return Promise.resolve(false);
+    stateMap[key] = value;
+    return fetch("/api/items", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ type: "state", key, value }),
+    })
+      .then((response) => response.ok)
+      .catch(() => false);
+  }
+
+  window.alfarisState = { load: stateLoad, save: stateSave };
+
   const enterIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
   const exitIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>';
 
@@ -60,16 +128,16 @@
 
   fullscreenButton.addEventListener("click", () => {
     if (document.fullscreenElement) {
-      localStorage.setItem(FS_KEY, "off");
+      stateSave(FS_KEY, "off");
       document.exitFullscreen().catch(() => {});
     } else {
-      localStorage.setItem(FS_KEY, "on");
+      stateSave(FS_KEY, "on");
       enterFullscreen();
     }
   });
 
   document.addEventListener("fullscreenchange", () => {
-    localStorage.setItem(FS_KEY, document.fullscreenElement ? "on" : "off");
+    stateSave(FS_KEY, document.fullscreenElement ? "on" : "off");
     updateFullscreenButton();
   });
 
@@ -180,5 +248,20 @@
     const main = document.querySelector("main");
     if (main) main.inert = true;
     window.showSignupRequired(true);
+  }
+
+  function applyStoredPreferences() {
+    const size = normalize(localStorage.getItem(KEY));
+    document.documentElement.dataset.font = String(size);
+    document.documentElement.style.setProperty("--font-scale", String(size / 16));
+    const savedTheme = localStorage.getItem("alfaris_theme") || "system";
+    const resolvedTheme = savedTheme === "system"
+      ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+      : savedTheme;
+    document.documentElement.dataset.theme = resolvedTheme;
+  }
+
+  if (window.alfarisLoggedIn()) {
+    stateLoad(["alfaris_theme", "alfaris_lang", "alfaris_font_size", "alfaris_fullscreen"]).then(applyStoredPreferences);
   }
 })();

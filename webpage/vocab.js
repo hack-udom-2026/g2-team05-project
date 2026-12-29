@@ -7,7 +7,9 @@ const FAV_KEY = "alfaris_vocab_favorites";
 let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
 
 function saveFavorites() {
-  localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+  const value = JSON.stringify([...favorites]);
+  if (window.alfarisState) window.alfarisState.save(FAV_KEY, value);
+  else localStorage.setItem(FAV_KEY, value);
 }
 
 function makeFavButton(word) {
@@ -34,6 +36,14 @@ function makeFavButton(word) {
 }
 
 async function load() {
+  if (window.alfarisState) {
+    await window.alfarisState.load([FAV_KEY]);
+    try {
+      favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+    } catch {
+      favorites = new Set();
+    }
+  }
   try {
     const response = await fetch("/api/items?view=site");
     if (!response.ok) throw new Error();

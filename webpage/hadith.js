@@ -32,7 +32,9 @@ function showToast(text) {
 }
 
 function saveMemorized() {
-  localStorage.setItem(MEM_KEY, JSON.stringify([...memorized]));
+  const value = JSON.stringify([...memorized]);
+  if (window.alfarisState) window.alfarisState.save(MEM_KEY, value);
+  else localStorage.setItem(MEM_KEY, value);
 }
 
 function updateProgress() {
@@ -210,11 +212,22 @@ searchEl.addEventListener("input", renderList);
 
 toggleBtn.addEventListener("click", () => {
   hideTh = !hideTh;
-  localStorage.setItem(HIDE_KEY, hideTh ? "1" : "0");
+  const value = hideTh ? "1" : "0";
+  if (window.alfarisState) window.alfarisState.save(HIDE_KEY, value);
+  else localStorage.setItem(HIDE_KEY, value);
   applyHideTh();
 });
 
 async function load() {
+  if (window.alfarisState) {
+    await window.alfarisState.load([MEM_KEY, HIDE_KEY]);
+    hideTh = localStorage.getItem(HIDE_KEY) === "1";
+    try {
+      memorized = new Set(JSON.parse(localStorage.getItem(MEM_KEY) || "[]"));
+    } catch {
+      memorized = new Set();
+    }
+  }
   try {
     const response = await fetch("/api/items?view=site");
     if (!response.ok) throw new Error();

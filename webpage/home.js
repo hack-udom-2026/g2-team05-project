@@ -674,6 +674,11 @@ const TOKEN_KEY = "alfaris_token";
 const GUEST_KEY = "alfaris_guest";
 const LANG_KEY = "alfaris_lang";
 
+function saveLocalState(key, value) {
+  if (window.alfarisState) window.alfarisState.save(key, value);
+  else localStorage.setItem(key, value);
+}
+
 const card = document.getElementById("home-card");
 const membersList = document.getElementById("members-list");
 const navButtons = document.querySelectorAll(".float-nav button");
@@ -711,7 +716,7 @@ function updateStreak() {
     const gap = daysBetween(record.last, today);
     record = { last: today, count: gap === 1 ? record.count + 1 : 1 };
   }
-  localStorage.setItem(STREAK_KEY, JSON.stringify(record));
+  saveLocalState(STREAK_KEY, JSON.stringify(record));
   return record.count;
 }
 
@@ -753,7 +758,7 @@ function applyTheme() {
 
 document.getElementById("theme-button").addEventListener("click", () => {
   currentTheme = themeOrder[(themeOrder.indexOf(currentTheme) + 1) % themeOrder.length];
-  localStorage.setItem(THEME_KEY, currentTheme);
+  saveLocalState(THEME_KEY, currentTheme);
   applyTheme();
   if (currentUser) saveSetting("theme", currentTheme);
 });
@@ -1797,7 +1802,7 @@ function normalizeFontSize(value) {
 
 function applyFontSize(value) {
   const size = normalizeFontSize(value);
-  localStorage.setItem("alfaris_font_size", String(size));
+  saveLocalState("alfaris_font_size", String(size));
   document.documentElement.dataset.font = String(size);
   document.documentElement.style.setProperty("--font-scale", String(size / 16));
   const range = document.getElementById("font-size-range");
@@ -1813,7 +1818,7 @@ function applyAccountAppearance() {
   const theme = settings.theme || "system";
   if (theme !== currentTheme) {
     currentTheme = theme;
-    localStorage.setItem(THEME_KEY, theme);
+    saveLocalState(THEME_KEY, theme);
   }
   applyTheme();
   document.documentElement.dataset.accent = settings.accent || "gold";
@@ -2185,7 +2190,7 @@ document.querySelectorAll("[data-setting]").forEach((input) => {
 document.querySelectorAll("[data-set-theme]").forEach((button) => {
   button.addEventListener("click", async () => {
     currentTheme = button.dataset.setTheme;
-    localStorage.setItem(THEME_KEY, currentTheme);
+    saveLocalState(THEME_KEY, currentTheme);
     applyTheme();
     document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.toggle("active", b === button));
     await saveSetting("theme", currentTheme);
@@ -2569,7 +2574,7 @@ function renderContent() {
 
 function setLang(lang) {
   currentLang = lang;
-  localStorage.setItem(LANG_KEY, lang);
+  saveLocalState(LANG_KEY, lang);
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = translations[lang][el.dataset.i18n];
   });
@@ -2651,6 +2656,16 @@ async function loadUser() {
     }
     const data = await response.json();
     currentUser = data.user;
+    if (window.alfarisState) {
+      await window.alfarisState.load(["alfaris_theme", "alfaris_lang", "alfaris_font_size", "alfaris_fullscreen"]);
+      const storedTheme = localStorage.getItem(THEME_KEY) || "system";
+      if (storedTheme !== currentTheme) {
+        currentTheme = storedTheme;
+        applyTheme();
+      }
+      const storedLang = localStorage.getItem(LANG_KEY);
+      if (storedLang && storedLang !== currentLang) setLang(storedLang);
+    }
     // ใช้ค่าที่ผู้ใช้ตั้งไว้ในบัญชี: ธีม / สี / ขนาดอักษร / ภาษา
     applyAccountAppearance();
     if (currentUser.settings && currentUser.settings.lang && currentUser.settings.lang !== currentLang) {
@@ -2662,6 +2677,7 @@ async function loadUser() {
     loadStats();
     const notifData = await fetchNotifications();
     if (notifData) updateNotifBadge(notifData.count);
+    if (window.alfarisState) await window.alfarisState.load([STREAK_KEY]);
     streakCount = updateStreak();
     renderStreak(streakCount);
   } catch {}
