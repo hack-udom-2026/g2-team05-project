@@ -83,12 +83,7 @@
   document.addEventListener("keydown", autoFullscreen, true);
 
   updateFullscreenButton();
-  const topbarSlot = document.querySelector(".home-topbar .topbar-right") || document.querySelector(".hadith-topbar") || document.querySelector(".signup-card");
-  if (topbarSlot) {
-    topbarSlot.appendChild(fullscreenButton);
-  } else {
-    document.body.appendChild(fullscreenButton);
-  }
+  document.body.appendChild(fullscreenButton);
 
   let modal = null;
 
