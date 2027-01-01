@@ -14,6 +14,9 @@ const translations = {
     ayahTag: "AYAH OF THE DAY",
     hadithTag: "HADITH OF THE DAY",
     wordTag: "WORD OF THE DAY",
+    wordMeaningLabel: "MEANING",
+    wordExampleLabel: "EXAMPLE",
+    wordMoreLink: "VIEW ALL WORDS →",
     readMore: "READ MORE",
     categoriesTitle: "LEARNING CATEGORIES",
     catArabicTitle: "ARABIC LEARNING",
@@ -244,6 +247,9 @@ const translations = {
     ayahTag: "อายะฮ์ประจำวัน",
     hadithTag: "หะดีษประจำวัน",
     wordTag: "คำศัพท์ประจำวัน",
+    wordMeaningLabel: "ความหมาย",
+    wordExampleLabel: "ตัวอย่างประโยค",
+    wordMoreLink: "ดูคำศัพท์ทั้งหมด →",
     readMore: "อ่านเพิ่มเติม",
     categoriesTitle: "หมวดหมู่การเรียน",
     catArabicTitle: "เรียนภาษาอาหรับ",
@@ -474,6 +480,9 @@ const translations = {
     ayahTag: "آية اليوم",
     hadithTag: "حديث اليوم",
     wordTag: "كلمة اليوم",
+    wordMeaningLabel: "المعنى",
+    wordExampleLabel: "مثال",
+    wordMoreLink: "← عرض جميع الكلمات",
     readMore: "اقرأ المزيد",
     categoriesTitle: "أقسام التعلم",
     catArabicTitle: "تعلم العربية",
@@ -1015,9 +1024,11 @@ function renderHomeBoard() {
   empty.classList.add("hidden");
   const top3 = homeBoardMembers.slice(0, 3);
   const order = top3.length === 3 ? [top3[1], top3[0], top3[2]] : top3;
-  order.forEach((member) => {
+  order.forEach((member, index) => {
     const rank = homeBoardMembers.indexOf(member) + 1;
-    podium.appendChild(makeHomePodiumCard(member, rank));
+    const card = makeHomePodiumCard(member, rank);
+    card.style.setProperty("--board-i", index);
+    podium.appendChild(card);
   });
 }
 
@@ -1125,6 +1136,14 @@ function setTab(name, slideDir) {
   if (guestMode && (name === "profile" || name === "settings")) {
     window.showSignupRequired();
     return;
+  }
+  if (tabOrder.includes(name)) {
+    try {
+      const url = new URL(window.location.href);
+      if (name === "home") url.searchParams.delete("tab");
+      else url.searchParams.set("tab", name);
+      window.history.replaceState(null, "", url);
+    } catch {}
   }
   if (slideDir === undefined) {
     const current = document.querySelector(".tab-panel.active");
@@ -1503,6 +1522,7 @@ function renderDaily() {
 }
 
 document.querySelectorAll(".daily-card").forEach((cardEl) => {
+  if (cardEl.id === "daily-word-card") return;
   cardEl.addEventListener("click", () => cardEl.classList.toggle("open"));
 });
 
@@ -2951,9 +2971,9 @@ function renderContent() {
   });
 }
 
-function setLang(lang) {
+function setLang(lang, persist = true) {
   currentLang = lang;
-  saveLocalState(LANG_KEY, lang);
+  if (persist) saveLocalState(LANG_KEY, lang);
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = translations[lang][el.dataset.i18n];
   });
@@ -2980,7 +3000,7 @@ function setLang(lang) {
   renderSearch(searchInput.value);
   if (openFeature) renderDrawer(openFeature);
   // บันทึกภาษาลงบัญชีผู้ใช้ (ถ้าล็อกอินอยู่)
-  if (currentUser) saveSetting("lang", lang);
+  if (persist && currentUser) saveSetting("lang", lang);
   if (document.getElementById("panel-settings").classList.contains("active")) initSettingsPage();
   updateHeaderTitle();
   queueScrollFrames();
@@ -3056,12 +3076,17 @@ async function loadUser() {
         applyTheme();
       }
       const storedLang = localStorage.getItem(LANG_KEY);
-      if (storedLang && storedLang !== currentLang) setLang(storedLang);
+      if (storedLang && storedLang !== currentLang) setLang(storedLang, false);
     }
     // ใช้ค่าที่ผู้ใช้ตั้งไว้ในบัญชี: ธีม / สี / ขนาดอักษร / ภาษา
     applyAccountAppearance();
-    if (currentUser.settings && currentUser.settings.lang && currentUser.settings.lang !== currentLang) {
-      setLang(currentUser.settings.lang);
+    const localLang = localStorage.getItem(LANG_KEY);
+    const accountLang = currentUser.settings && currentUser.settings.lang;
+    if (localLang) {
+      if (localLang !== currentLang) setLang(localLang, false);
+    } else if (accountLang && accountLang !== currentLang) {
+      setLang(accountLang, false);
+      saveLocalState(LANG_KEY, accountLang);
     }
     fillWelcome();
     renderProfilePage();

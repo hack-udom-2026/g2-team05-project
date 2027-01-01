@@ -6,9 +6,9 @@
   --page-bg: #070f0c;
   --page-bg-center: #163a2e;
   --fade-end: 68%;
-  --card-bg: rgba(20, 36, 31, 0.64);
-  --card-bg-deep: rgba(12, 25, 19, 0.6);
-  --card-border: rgba(255, 255, 255, 0.15);
+  --card-bg: rgba(30, 62, 49, 0.78);
+  --card-bg-deep: rgba(12, 25, 19, 0.55);
+  --card-border: rgba(255, 255, 255, 0.22);
   --text-strong: #e9f0ea;
   --text-soft: #a9c2b4;
   --text-muted: #8faea0;
@@ -54,8 +54,8 @@
     --page-bg: #d7e6d5;
     --page-bg-center: #1b4433;
     --fade-end: 62%;
-    --card-border: #24453a;
-  }
+  --card-border: rgba(255, 255, 255, 0.5);
+}
 
   :root[data-theme="system"] .home-page .site-name {
     color: #f5f4ef;
@@ -170,7 +170,7 @@ body::before {
   width: 100%;
   max-width: 420px;
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 26px;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
   padding: 42px 36px 30px;
@@ -190,7 +190,7 @@ body::before {
 }
 
 .lang-switch button {
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   background: transparent;
   color: var(--text-label);
   font-family: inherit;
@@ -218,7 +218,7 @@ body::before {
   justify-content: center;
   width: 34px;
   height: 27px;
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   background: transparent;
   color: var(--text-label);
   border-radius: 999px;
@@ -341,7 +341,7 @@ body::before {
   display: flex;
   gap: 4px;
   background: var(--card-bg-deep);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 18px;
   padding: 4px;
   margin: 0 0 22px;
@@ -395,7 +395,7 @@ form {
 .field input:not([type="checkbox"]) {
   width: 100%;
   background: var(--card-bg-deep);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 16px;
   color: var(--text-strong);
   font-family: inherit;
@@ -715,7 +715,8 @@ form {
   .tab-panel.active,
   .streak-badge svg,
   .user-menu,
-  .match-card {
+  .match-card,
+  .home-board .board-podium-card {
     animation: none;
   }
 
@@ -1048,7 +1049,7 @@ body.hadith-body {
 
 .content-card {
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 22px;
   padding: 16px;
   text-align: start;
@@ -1199,7 +1200,7 @@ button.content-card {
 
 .lesson-list li {
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 20px;
   padding: 14px 16px;
   text-align: start;
@@ -1320,7 +1321,7 @@ a.row-link:hover .row-cta {
   align-items: flex-start;
   gap: 3px;
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 18px;
   padding: 12px 16px;
 }
@@ -1439,7 +1440,7 @@ a.row-link:hover .row-cta {
   padding: 0;
   border-radius: 20px;
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
 }
 
@@ -1532,7 +1533,7 @@ a.row-link:hover .row-cta {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 50%;
   background: var(--card-bg-deep);
   color: var(--text-soft);
@@ -1789,7 +1790,7 @@ a.row-link:hover .row-cta {
   height: 8px;
   border-radius: 999px;
   background: var(--card-bg-deep);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   overflow: hidden;
 }
 
@@ -1881,7 +1882,7 @@ a.row-link:hover .row-cta {
 
 .feature-tile {
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 20px;
   padding: 14px 8px 12px;
   display: flex;
@@ -2430,7 +2431,7 @@ a.cat-row:active {
   align-items: center;
   gap: 10px;
   background: var(--card-bg-deep);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 18px;
   padding: 4px 14px;
 }
@@ -2930,7 +2931,7 @@ a.cat-row:active {
 .sheet-card {
   width: min(92vw, 400px);
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 26px;
   padding: 22px;
   text-align: start;
@@ -2969,7 +2970,7 @@ a.cat-row:active {
 .sheet-card textarea {
   width: 100%;
   background: var(--card-bg-deep);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 16px;
   color: var(--text-strong);
   font-family: inherit;
@@ -3153,7 +3154,7 @@ a.cat-row:active {
 
 .sheet-cancel {
   background: transparent;
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   color: var(--text-muted);
 }
 
@@ -3178,7 +3179,7 @@ a.cat-row:active {
   inset-inline-end: 0;
   width: min(320px, 100%);
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 22px;
   padding: 8px;
   z-index: 50;
@@ -3236,7 +3237,7 @@ a.cat-row:active {
   align-items: center;
   gap: 5px;
   border-radius: 999px;
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   background: transparent;
   color: var(--text-label);
   font-family: inherit;
@@ -3484,7 +3485,7 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   background: var(--card-bg);
   color: var(--text-label);
   display: flex;
@@ -3568,7 +3569,7 @@ body {
 }
 
 .settings-chip {
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   background: var(--card-bg);
   color: var(--text-label);
   font-family: inherit;
@@ -3620,7 +3621,7 @@ body {
 .settings-input {
   width: 100%;
   background: var(--card-bg-deep);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 16px;
   color: var(--text-strong);
   font-family: inherit;
@@ -3767,7 +3768,7 @@ textarea.settings-input {
   height: 56px;
   border-radius: 16px;
   background: linear-gradient(135deg, #0d2b1f 0%, #1b4433 55%, #2e6b4f 100%);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   flex-shrink: 0;
   background-size: cover;
   background-position: center;
@@ -3785,7 +3786,7 @@ textarea.settings-input {
   flex: 1;
   border-radius: 999px;
   background: var(--card-bg-deep);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   transition: background 0.25s, border-color 0.25s;
 }
 
@@ -3907,7 +3908,7 @@ textarea.settings-input {
   inset: 0;
   border-radius: 999px;
   background: var(--card-bg-deep);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   transition: background 0.25s, border-color 0.25s;
 }
 
@@ -3949,7 +3950,7 @@ textarea.settings-input {
 }
 
 .theme-card {
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   background: var(--card-bg-deep);
   border-radius: 18px;
   padding: 12px 8px;
@@ -4059,7 +4060,7 @@ textarea.settings-input {
 .font-number {
   width: 52px;
   background: var(--card-bg-deep);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 10px;
   padding: 5px 6px;
   color: var(--gold);
@@ -4082,7 +4083,7 @@ textarea.settings-input {
 }
 
 .lang-card {
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   background: var(--card-bg-deep);
   border-radius: 18px;
   padding: 14px 8px;
@@ -4361,7 +4362,7 @@ textarea.settings-input {
 
 .hadith-chip,
 .hadith-toggle {
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   background: transparent;
   color: var(--text-label);
   font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
@@ -4415,7 +4416,7 @@ textarea.settings-input {
 
 .hcard {
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 22px;
   padding: 16px;
 }
@@ -4489,7 +4490,7 @@ textarea.settings-input {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   background: transparent;
   color: var(--text-label);
   font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
@@ -4690,7 +4691,7 @@ textarea.settings-input {
   justify-content: space-between;
   align-items: center;
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 20px;
   padding: 10px 14px;
   margin-bottom: 12px;
@@ -4721,7 +4722,7 @@ textarea.settings-input {
   display: block;
   width: 100%;
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 20px;
   padding: 12px 13px;
   text-align: start;
@@ -4861,7 +4862,7 @@ textarea.settings-input {
 }
 
 .game-back-link {
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   background: transparent;
   color: var(--text-label);
   font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
@@ -4927,7 +4928,7 @@ textarea.settings-input {
 
 .source-option {
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 20px;
   padding: 12px 14px;
   font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
@@ -5262,7 +5263,7 @@ textarea.settings-input {
 .field select.study-select {
   width: 100%;
   background: var(--card-bg-deep);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 16px;
   color: var(--text-strong);
   font-family: inherit;
@@ -5334,7 +5335,7 @@ textarea.settings-input {
 
 .study-item {
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 18px;
   padding: 12px 14px;
   display: flex;
@@ -5372,7 +5373,7 @@ textarea.settings-input {
 .study-mini-button {
   background: transparent;
   color: var(--text-strong);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 14px;
   padding: 5px 10px;
   font-family: inherit;
@@ -5455,7 +5456,7 @@ textarea.settings-input {
 
 .my-item {
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 18px;
   padding: 12px 14px;
   display: flex;
@@ -5826,7 +5827,7 @@ body.home-body {
   display: flex;
   flex-direction: column;
   padding: 18px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 0.5px solid rgba(255, 255, 255, 0.18);
   border-radius: 20px;
   box-shadow: none;
 }
@@ -5897,15 +5898,64 @@ body.home-body {
   color: var(--text-muted);
 }
 
-/* คำศัพท์ประจำวัน: ภาษาอาหรับเด่นสุด */
+/* คำศัพท์ประจำวัน: การ์ดกว้าง แบ่งซ้ายคำอาหรับ / ขวาความหมายกับตัวอย่าง */
+.home-page .daily-card.word-card {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.85fr) 1.5fr;
+  align-items: stretch;
+  gap: 16px;
+  cursor: default;
+}
+
+.home-page .word-card .word-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 18px 14px;
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(210, 174, 114, 0.26), transparent 70%),
+    rgba(210, 174, 114, 0.1);
+  text-align: center;
+}
+
+.home-page .word-card .word-head .card-tag {
+  margin-bottom: 6px;
+}
+
+.home-page .word-card .word-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  text-align: start;
+}
+
+.home-page .word-card .word-label {
+  margin: 12px 0 3px;
+  font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
+  font-size: calc(11px * var(--font-scale));
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--text-label);
+}
+
+.home-page .word-card .word-label:first-child {
+  margin-top: 0;
+}
+
 .home-page .word-card .daily-ar {
-  font-size: calc(30px * var(--font-scale));
-  line-height: 1.7;
+  font-size: calc(34px * var(--font-scale));
+  line-height: 1.6;
   color: var(--gold-bright);
 }
 
 .home-page .word-card .daily-translit {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
   font-size: calc(13px * var(--font-scale));
   font-style: italic;
@@ -5913,9 +5963,49 @@ body.home-body {
 }
 
 .home-page .word-card .daily-translation {
-  margin-top: 8px;
-  font-size: calc(16px * var(--font-scale));
+  margin: 0;
+  font-size: calc(17px * var(--font-scale));
+  font-weight: 600;
   color: var(--text-strong);
+}
+
+.home-page #daily-word-card .daily-detail {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(210, 174, 114, 0.1);
+  font-size: calc(13px * var(--font-scale));
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.home-page .word-card .daily-detail:empty {
+  display: none;
+}
+
+.home-page .word-card .word-more-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12px;
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.home-page .word-card .word-more-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .home-page .daily-card.word-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -6050,9 +6140,9 @@ button,
   --page-bg: #edf2e7;
   --page-bg-center: #f8f5ec;
   --fade-end: 85%;
-  --card-bg: rgba(255, 255, 255, 0.72);
-  --card-bg-deep: rgba(255, 255, 255, 0.58);
-  --card-border: rgba(24, 62, 48, 0.16);
+  --card-bg: rgba(255, 255, 255, 0.78);
+  --card-bg-deep: rgba(240, 245, 236, 0.78);
+    --card-border: rgba(255, 255, 255, 0.5);
   --text-strong: #14241f;
   --text-soft: #335046;
   --text-muted: #5f776b;
@@ -6328,7 +6418,7 @@ button,
 
 .board-podium {
   display: flex;
-  align-items: flex-end;
+  align-items: stretch;
   justify-content: center;
   gap: 10px;
   margin-bottom: 14px;
@@ -6349,7 +6439,6 @@ button,
 .board-podium-card.rank-1 {
   border-color: var(--gold);
   box-shadow: 0 0 0 1px rgba(210, 174, 114, 0.45), 0 10px 24px rgba(0, 0, 0, 0.25);
-  transform: translateY(-6px);
 }
 
 .board-podium-card.rank-2 {
@@ -6401,20 +6490,26 @@ button,
 
 .board-podium-name {
   margin: 2px 0 0;
+  max-width: 100%;
   font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
   font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   color: var(--text-strong);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .board-podium-handle {
   margin: 0;
-  min-height: 1em;
+  max-width: 100%;
+  min-height: 1.65em;
   font-family: "Inter", "IBM Plex Sans Thai", sans-serif;
   font-size: calc(11px * var(--font-scale));
   color: var(--text-muted);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .board-podium-points {
@@ -6435,7 +6530,7 @@ button,
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 16px;
   background: var(--card-bg);
 }
@@ -6513,7 +6608,7 @@ button,
 }
 
 .board-tab {
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   background: var(--card-bg);
   color: var(--text-label);
   font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
@@ -6578,10 +6673,38 @@ button,
 
 .home-board .board-podium {
   margin-bottom: 0;
+  min-height: calc(110px + 67px * var(--font-scale));
+}
+
+.home-board .board-podium-card {
+  min-height: calc(110px + 67px * var(--font-scale));
+}
+
+@keyframes board-card-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.92;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+.home-board .board-podium-card {
+  animation: board-card-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--board-i, 0) * 0.08s);
 }
 
 .home-board-empty {
-  margin: 8px 0 0;
+  margin: 0;
+  min-height: calc(110px + 67px * var(--font-scale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   font-family: "Inter", "IBM Plex Sans Thai", "Amiri", sans-serif;
   font-size: calc(13px * var(--font-scale));
   color: var(--text-muted);
@@ -6661,10 +6784,6 @@ button,
 
 .board-podium-card.board-clickable:hover {
   transform: translateY(-2px);
-}
-
-.board-podium-card.rank-1.board-clickable:hover {
-  transform: translateY(-8px);
 }
 
 .board-profile-card {
@@ -6762,7 +6881,7 @@ button,
 
 .board-profile-stats > div {
   background: var(--card-bg-deep);
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 14px;
   padding: 10px 4px;
 }
@@ -8531,7 +8650,7 @@ a.row-link:focus-visible .row-cta,
   gap: 6px;
   margin: 14px 0 0;
   padding: 7px 12px;
-  border: 1px solid var(--card-border);
+  border: 0.5px solid var(--card-border);
   border-radius: 999px;
   background: var(--card-bg-deep);
   font-size: calc(13px * var(--font-scale));

@@ -58,6 +58,7 @@
           if (Array.isArray(rows)) {
             rows.forEach((row) => {
               if (row && row.type === "state" && typeof row.key === "string") {
+                if (row.key === "alfaris_lang" && localStorage.getItem(row.key) !== null) return;
                 map[row.key] = row.value;
                 setLocalValue(row.key, row.value);
               }
