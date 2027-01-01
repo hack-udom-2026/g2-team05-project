@@ -7863,17 +7863,104 @@ body.admin-login-body {
 }
 
 /* ===== กล่องรายงานปัญหาและกล่องเสนอแนะ (หน้าช่วยเหลือ) ===== */
-.feedback-form {
+.feedback-grid {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.feedback-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+}
+
+.feedback-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.feedback-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(210, 174, 114, 0.14);
+  border: 0.5px solid rgba(210, 174, 114, 0.35);
+  color: var(--gold);
+}
+
+.feedback-icon svg {
+  width: 19px;
+  height: 19px;
 }
 
 .feedback-card .settings-card-title {
-  margin-bottom: 4px;
+  margin: 0 0 2px;
+}
+
+.feedback-desc {
+  margin: 0;
+  font-size: calc(12px * var(--font-scale));
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.feedback-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-content: start;
+}
+
+.feedback-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 600;
+  color: var(--text-label);
+}
+
+.feedback-label span {
+  font-size: calc(11px * var(--font-scale));
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .feedback-form .settings-input {
   width: 100%;
+  border-radius: 12px;
+}
+
+.feedback-form textarea.settings-input {
+  min-height: 96px;
+}
+
+.feedback-form .settings-save {
+  margin-top: auto;
+  width: 100%;
+  padding: 11px 20px;
+  font-size: calc(13px * var(--font-scale));
+  letter-spacing: 1px;
+}
+
+.feedback-card .settings-msg {
+  margin: 0;
+  min-height: 18px;
+}
+
+@media (max-width: 720px) {
+  .feedback-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .admin-item.resolved {

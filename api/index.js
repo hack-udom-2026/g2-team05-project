@@ -1250,11 +1250,17 @@ app.delete("/api/account", async (req, res) => {
   }
 
   const id = session.user_id;
-  await env.DB.prepare("DELETE FROM likes WHERE user_id = ? OR target_id = ?").bind(id, id).run();
-  await env.DB.prepare("DELETE FROM follows WHERE follower_id = ? OR followee_id = ?").bind(id, id).run();
-  await env.DB.prepare("DELETE FROM login_events WHERE user_id = ?").bind(id).run();
-  await env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id).run();
-  await env.DB.prepare("DELETE FROM users WHERE id = ?").bind(id).run();
+  await env.DB.prepare("DELETE FROM user_items WHERE owner_id = ?").bind(id).run().catch(() => {});
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM likes WHERE user_id = ? OR target_id = ?").bind(id, id),
+    env.DB.prepare("DELETE FROM follows WHERE follower_id = ? OR followee_id = ?").bind(id, id),
+    env.DB.prepare("DELETE FROM login_events WHERE user_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM items WHERE owner_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM moderation_logs WHERE user_id = ?").bind(id),
+    env.DB.prepare("UPDATE feedback_reports SET user_id = NULL WHERE user_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM users WHERE id = ?").bind(id),
+  ]);
 
   res.json({ ok: true });
 });

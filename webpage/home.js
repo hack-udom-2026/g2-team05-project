@@ -2702,6 +2702,8 @@ document.getElementById("delete-btn").addEventListener("click", async () => {
     });
     if (response.ok) {
       localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(STREAK_KEY);
+      localStorage.removeItem(CHECKIN_KEY);
       goToLoginPage();
       return;
     }
